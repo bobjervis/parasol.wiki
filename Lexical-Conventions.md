@@ -24,6 +24,44 @@ Between grave accents, backslash may appear as an escape and the resulting chara
 
 Identifiers enclosed in grave accent characters that are lexically identical to unenclosed identifiers are treated as the same identifier.
 
+An unescaped newline character may not appear within an escaped identifier.
+
+### Keywords
+
+The following identifiers are treated as keywords and may not appear as normal identifiers unless they are escaped (using grave accents):
+
+* abstract
+* break
+* bytes
+* case
+* class
+* continue
+* default
+* delete
+* do
+* else
+* enum
+* extends
+* false
+* for
+* function
+* if
+* implements
+* import
+* namespace
+* new
+* null
+* private
+* protected
+* public
+* return
+* static
+* super
+* switch
+* this
+* true
+* while
+
 ## Numbers
 
 Numbers are sequences of one or more digits and other characters that comprise a single numeric value.
@@ -53,6 +91,19 @@ The value of the constant is the value of the digits in octal number system.
 A sequence of two or more decimal digits with a period (decimal point) contained between two of the digits followed by an optional exponent and/or an optional type specifier is a _floating point number_.
 An exponent is the letter **e** or **E** followed by an optional plus (+) or minus (-) sign and one or more decimal digits.
 A type specifier is the letter **f** or **F**.
+
+## String Literals
+
+A sequence of characters enclosed in quotation marks is a string literal.
+Unescaped newline characters may not appear within a string literal.
+
+## Character Literals
+
+A sequence of characters enclosed in apostrophes is a character literal.
+Unescaped newline characters may not appear within a character literal.
+
+The text within a character literal may only represent a single character.
+Thus the text can be a single character itself, or a single escape sequence that represents a character.
 
 ## Escape Sequences
 
@@ -86,6 +137,9 @@ Longer escape sequences begin with the following pair:
 * \5 _or_
 * \6 _or_
 * \7 Octal escape. The initial characters are followed by zero or more octal digits. The value of the octal number must be between 0 and 255 decimal.
+
+A backslash character followed by a newline itself is a special escape sequence that represents no character at all.
+Instead, it may appear within a literal to allow the literal to span two or more lines of text.
 
 All other characters following a backslash are invalid escape sequences.
 
