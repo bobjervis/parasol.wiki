@@ -19,19 +19,19 @@ An identifier can be of any length and all characters are significant.
 
 ## Escaped Identifiers
 
-An arbitrary string of characters can be enclosed in grave accent (`) characters to represent an identifier.
+An arbitrary string of characters can be enclosed in grave accent (\`) characters to represent an identifier.
 Between grave accents, backslash may appear as an escape and the resulting character is exactly as if the same escape sequence appeared in a string or character literal.
 
 Identifiers enclosed in grave accent characters that are lexically identical to unenclosed identifiers are treated as the same identifier.
 
 # Escape Sequences
 
-Within string literals, character literals or escaped identifiers, the backslash character (\) may be used to initiate an _escape sequence_.
+Within string literals, character literals or escaped identifiers, the backslash character (\\) may be used to initiate an _escape sequence_.
 Each escape sequence represents a single character.
 Two escape sequences that produce the same Unicode code point are equivalent.
 
 The following are the defined two-character escape sequences (and their equivalent ASCII character value):
-* \\ Backslash
+* \\\\ Backslash
 * \a Audible Bell
 * \b Backspace
 * \f Form Feed
@@ -41,7 +41,7 @@ The following are the defined two-character escape sequences (and their equivale
 * \v Vertical Tab
 * \" Quotation Mark
 * \' Apostrophe
-* \` Grave Accent
+* \\` Grave Accent
 
 Longer escape sequences begin with the following pair:
 * \u _or_
