@@ -10,3 +10,5 @@ In fact, the choice of 'var' as a dynamically typed 'variant' type mimics Javasc
 While compiling to a binary image is possible with Parasol (for maximum launch speed with large applications) the eventual goal is to devise techniques to allow run-time 'eval' as a feature.
 
 [Lexical Conventions](https://github.com/bobjervis/parasol/wiki/Lexical-Conventions)
+
+[Grammar](https://github.com/bobjervis/parasol/wiki/Parasol-Grammar)
