@@ -1,0 +1,62 @@
+Parasol programs consist of a set of one or more text source files, one of which is designated as the 'main file'.
+Each source file consists of a stream of _tokens_ identified by a single forward pass over the source text possibly separated by runs of white space.
+With a handful of exceptions, white space has no effect on tokenization other than to separate otherwise indistinguishable tokens.
+
+Text may appear in any encoding, but the following documentation assumes some form of Unicode.
+If your compiler does not support Unicode, it must describe how its supported character set is mapped to Unicode.
+Parasol only assigns special meaning to Unicode characters in the 7-bit US-ASCII character range.
+Currently all other Unicode characters are treated as identifier characters, allowing you to use extended alphabets and ideographs in your identifiers.
+
+Use of Unicode code points that are classified as white space, digits or otherwise might share a glyph with an ASCII character is unwise.
+Future revisions of this language specification may re-classify extended Unicode code points.
+
+# Identifiers
+
+An identifier is a sequence of one or more characters beginning with a letter or underline character.
+Subsequent characters may be letters, digits or underlines.
+
+An identifier can be of any length and all characters are significant.
+
+## Escaped Identifiers
+
+An arbitrary string of characters can be enclosed in grave accent (`) characters to represent an identifier.
+Between grave accents, backslash may appear as an escape and the resulting character is exactly as if the same escape sequence appeared in a string or character literal.
+
+Identifiers enclosed in grave accent characters that are lexically identical to unenclosed identifiers are treated as the same identifier.
+
+# Escape Sequences
+
+Within string literals, character literals or escaped identifiers, the backslash character (\) may be used to initiate an _escape sequence_.
+Each escape sequence represents a single character.
+Two escape sequences that produce the same Unicode code point are equivalent.
+
+The following are the defined two-character escape sequences (and their equivalent ASCII character value):
+* \\ Backslash
+* \a Audible Bell
+* \b Backspace
+* \f Form Feed
+* \n Newline
+* \r Carriage Return
+* \t Horizontal Tab
+* \v Vertical Tab
+* \" Quotation Mark
+* \' Apostrophe
+* \` Grave Accent
+
+Longer escape sequences begin with the following pair:
+* \u _or_
+* \U Unicode code point escape. The initial characters are followed by one or more hexadecimal digits. The value of the hexadecimal number must be a valid Unicode code point.
+* \x _or_
+* \X Hexadecimal escape. The initial characters are followed by one or more hexadecimal digits. The value of the hexadecimal number must be between 0 and 255 decimal.
+* \0 _or_
+* \1 _or_
+* \2 _or_
+* \3 _or_
+* \4 _or_
+* \5 _or_
+* \6 _or_
+* \7 Octal escape. The initial characters are followed by zero or more octal digits. The value of the octal number must be between 0 and 255 decimal.
+
+All other characters following a backslash are invalid escape sequences.
+
+Any token containing an invalid escape sequence or a sequence whose value is out of range is an invalid token.
