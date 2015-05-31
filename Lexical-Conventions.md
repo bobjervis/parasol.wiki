@@ -202,3 +202,39 @@ Instead, it may appear within a literal to allow the literal to span two or more
 All other characters following a backslash are invalid escape sequences.
 
 Any token containing an invalid escape sequence or a sequence whose value is out of range is an invalid token.
+
+## Comments
+
+Text beginning with a // sequence up to the end of the same line is a _single-line comment_.
+All text on the line following the // pair is ignored.
+
+Text beginning with a /* and ending with an */, possibly spanning multiple lines, is a _block comment_ and all enclosed text is ignored, except for nested block comments within.
+If a /* sequence appears within a block comment, it is treated as a nested comment and must be followed by a corresponding */ pair within the comment.
+
+A block comment without a closing */ pair within the same file is an error.
+
+## White Space
+
+Space, horizontal tab, form feed, newline or carriage return characters are collectively termed _white space_.
+
+Any amount of white space can appear between two tokens, with a few exceptions described below.
+
+In general, tokens must be separated by white space only to disambiguate otherwise indistinguishable tokens.
+For example in the following:
+
+`int i;`
+
+The white space between 'int' and 'i' is needed, because otherwise this would be the single token 'inti'.
+The lack of white space between the 'i' and the semi-colon token does not alter the tokenization, and so is optional.
+
+### White Space Exceptions
+
+White space _must_ appear adjacent to certain tokens.
+
+The less-than (<) and greater-than (>) tokens may appear as binary comparison operators or may be used a angle-brackets enclosing the arguments of a template class.
+In order for these tokens to be interpreted as operators, they must appear with white space immediately preceding them.
+If no white space precedes these tokens, they are assumed to be angle brackets enclosing template parameters.
+
+The increment (++) or decrement (\-\-) operators may appear as either prefix or suffix operators.
+In contexts where two expressions may appear adjacent, increment or decrement operators must be preceded by white space to be treated as prefix operators for the second expression.
+If no white space appears before the operators and they could be suffix operators, they will be treated that way even if the resulting parsed expressions have some semantic error.
