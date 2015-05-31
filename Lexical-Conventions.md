@@ -233,7 +233,7 @@ White space _must_ appear adjacent to certain tokens in some contexts.
 Note that this is contrary to how these tokens are treated in C++, Java or other languages.
 The goal is to enable Parasol code to be parsed independently of semantic analysis.
 
-The less-than (<) and greater-than (>) tokens may appear as binary comparison operators or may be used a angle-brackets enclosing the arguments of a template class.
+The less-than (<) and greater-than (>) tokens may appear as binary comparison operators or may be used as angle-brackets enclosing the arguments of a template class.
 In order for these tokens to be interpreted as operators, they must appear with white space immediately preceding them.
 If no white space precedes these tokens, they are assumed to be angle brackets enclosing template parameters.
 
