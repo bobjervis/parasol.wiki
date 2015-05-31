@@ -237,7 +237,7 @@ The less-than (<) and greater-than (>) tokens may appear as binary comparison op
 In order for these tokens to be interpreted as operators, they must appear with white space immediately preceding them.
 If no white space precedes these tokens, they are assumed to be angle brackets enclosing template parameters.
 
-Unlike C++ or Java, for example, Parasol has no restrictions on declaration order and therefore cannot determine whether a given identifier is a type name, and so cannot disambiguate in at parse time between comparison operators and template expressions.
+Unlike C++ or Java, for example, Parasol has no restrictions on declaration order, cannot determine whether a given identifier is a type name at parse time, and so cannot disambiguate between comparison operators and template expressions.
 
 The increment (++) or decrement (\-\-) operators may appear as either prefix or suffix operators.
 In contexts where two expressions may appear adjacent, increment or decrement operators must be preceded by white space to be treated as prefix operators for the second expression.
