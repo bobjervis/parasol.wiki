@@ -10,21 +10,51 @@ Currently all other Unicode characters are treated as identifier characters, all
 Use of Unicode code points that are classified as white space, digits or otherwise might share a glyph with an ASCII character is unwise.
 Future revisions of this language specification may re-classify extended Unicode code points.
 
-# Identifiers
+## Identifiers
 
 An identifier is a sequence of one or more characters beginning with a letter or underline character.
 Subsequent characters may be letters, digits or underlines.
 
 An identifier can be of any length and all characters are significant.
 
-## Escaped Identifiers
+### Escaped Identifiers
 
 An arbitrary string of characters can be enclosed in grave accent (\`) characters to represent an identifier.
 Between grave accents, backslash may appear as an escape and the resulting character is exactly as if the same escape sequence appeared in a string or character literal.
 
 Identifiers enclosed in grave accent characters that are lexically identical to unenclosed identifiers are treated as the same identifier.
 
-# Escape Sequences
+## Numbers
+
+Numbers are sequences of one or more digits and other characters that comprise a single numeric value.
+The type of a number depends on the form, value and context of the number itself.
+Integer constants have some integral type and floating point numbers have some floating type.
+Integer constants have the smallest signed integral type that can represent the constant's value.
+Floating point numbers have the smallest floating type that can represent the constant's magnitude and will have a representation in the native numeric format closest in value to the exact value of the constant.
+A floating point number with a type specifier (letter f) has float type and must be representable as a float.
+
+### Decimal Integers
+
+A sequence of one or more decimal digits beginning with a non-zero digits is a _decimal integer_.
+The value of the constant is the decimal value of the digits.
+
+### Hexadecimal Integers
+
+A sequence of one or more hexadecimal digits (0-9, a-f or A-F) preceded by a 0x is a _hexadecimal integer_.
+The value of the constant is the value of the digits following the 0x in the hexadecimal number system.
+
+### Octal Integers
+
+A sequence of one or more octal digits (0-7) beginning with a zero digit is an _octal integer_.
+The value of the constant is the value of the digits in octal number system.
+
+### Floating Point Numbers
+
+A sequence of two or more decimal digits with a period (decimal point) contained between two of the digits followed by an optional exponent and/or an optional type specifier is a _floating point number_.
+An exponent is the letter **e** or **E** followed by an optional plus (+) or minus (-) sign and one or more decimal digits.
+A type specifier is the letter **f** or **F**.
+
+## Escape Sequences
 
 Within string literals, character literals or escaped identifiers, the backslash character (\\) may be used to initiate an _escape sequence_.
 Each escape sequence represents a single character.
