@@ -82,7 +82,7 @@ These tokens are composed of one or more printable non-alphanumeric characters (
 * ++ Increment
 * - Minus
 * -= Minus assignment
-* -- Decrement
+* \-\- Decrement
 * / Division
 * /= Divide assignment
 * % Remainder
