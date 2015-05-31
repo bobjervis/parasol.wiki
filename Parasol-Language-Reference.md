@@ -9,3 +9,4 @@ In this respect, Parasol is more like scripting languages like Javascript, even 
 In fact, the choice of 'var' as a dynamically typed 'variant' type mimics Javascript's declaration syntax for variables.
 While compiling to a binary image is possible with Parasol (for maximum launch speed with large applications) the eventual goal is to devise techniques to allow run-time 'eval' as a feature.
 
+[Lexical Conventions](https://github.com/bobjervis/parasol/wiki/Lexical-Conventions)
