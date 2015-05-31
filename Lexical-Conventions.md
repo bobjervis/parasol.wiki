@@ -62,6 +62,64 @@ The following identifiers are treated as keywords and may not appear as normal i
 * true
 * while
 
+## Annotations
+
+An unescaped identifier preceded by an at-sign (@) is an annotation.
+
+## Special Tokens
+
+These tokens are composed of one or more printable non-alphanumeric characters (the name of the token follows each character sequence):
+
+* & Ampersand - either Address-of or Bitwise And
+* && Logical And
+* &= And assignment
+* | Bitwise inclusive or
+* |= Inclusive or assignment
+* ^ Bitwise exclusive or
+* ^= Exclusive or assignment
+* + Plus
+* += Plus assignment
+* ++ Increment
+* - Minus
+* -= Minus assignment
+* -- Decrement
+* / Division
+* /= Divide assignment
+* % Remainder
+* %= Remainder assignment
+* * Asterisk - either Indirection or multiplication
+* *= Multiply assignment
+* , Comma
+* ; Semi-colon
+* : Colon
+* ~ Bit complement
+* . Dot
+* .. Range
+* ... Ellipsis
+* == Equal
+* === Identical
+* < Less than
+* <= Less than or equal
+* <> Less than or greater than
+* <>= Less than, greater than or equal (not a NaN)
+* > Greater than
+* >= Greater than or equal
+* ! Logical Not
+* != Not equal
+* !== Not identical
+* !< Not less than
+* !<= Not less than or equal
+* !<> Not less than or greater than
+* !<>= Not less than, greater than or equal (is a NaN)
+* !> Not greater than
+* !>= Not greater than or equal
+* ( Left parenthesis
+* ) Right parenthesis
+* [ Left square bracket
+* ] Right square bracket
+* { Left curly brace
+* } Right curly brace
+
 ## Numbers
 
 Numbers are sequences of one or more digits and other characters that comprise a single numeric value.
