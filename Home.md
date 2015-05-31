@@ -18,3 +18,4 @@ As yet, no project plan exists, nor any process for creating one.
 
 Documentation is obviously almost non-existent as well, so expect to see more of that over time.
 
+[Language Reference](https://github.com/bobjervis/parasol/wiki/Parasol-Language-Reference)
