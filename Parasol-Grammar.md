@@ -28,7 +28,6 @@ The parameters do not include the name of the program being invoked.
 ---- | ----
 _statement_:	|  **;**  
 		| _expression_ **;**  
-		| _expression catch_clause_  
 		| _block_  
 		| [ _visibility_ ]  _declaration_  
 		| **break ;**  
@@ -50,6 +49,24 @@ _statement_:	|  **;**
 _catch_clause_: | ( **catch (** _identifier_ _identifier_ **)** _block_ ) ...
 
 The statements of Parasol correspond closely to those of C++, Java and related languages.
+
+### Empty Statement
+
+A semi-colon by itself is a statement.
+The statement has no effect.
+
+### Expression Statements
+
+An expression followed by a semi-colon is a statement.
+When the statement is executed, the expression is evaluated.
+
+### Blocks
+
+ | Production
+_block_: | **{** [ ( _statement_ ) ... ] **}**
+
+A _block_ is a sequence of zero or more statements enclosed in curly braces.
+The statements of a block are executed in sequence from first to last.
 
 ## Namespaces
 
