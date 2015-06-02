@@ -1,6 +1,7 @@
 _Forgive the styling of the grammar productions below, I am still learning how to use the GitHub wiki syntax._
 
 In the grammar productions below, a clause or clauses enclosed in square brackets signifies optional elements. Productions written in italic represent non=terminal symbols while bold words or punctuation indicates literal tokens.
+Productions enclosed in non-bolded parentheses and followed by an ellipsis represent a repeating phrase.
 
 ## File Structure
 
@@ -49,7 +50,7 @@ _statement_:	|  **;**
 		| **namespace** _namespace_ **;**  
 _catch_clause_: | [ _catch_list_ ] [ _finally_clause_ ]
 _finally_clause_: | **finally** _block_
-_catch_list_: | ( **catch (** _identifier_ _identifier_ **)** _block_
+_catch_list_: | ( **catch (** _identifier_ _identifier_ **)** _block_ ) ...
 
 The statements of Parasol correspond closely to those of C++, java and related languages.
 
