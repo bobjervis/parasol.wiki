@@ -28,7 +28,7 @@ Rule | Production
 ---- | ----
 _statement_:	|  **;**  
 		| _expression_ **;**  
-		| _expression_ _catch-clause_  
+		| _expression catch_clause_  
 		| _block_  
 		| [ _visibility_ ]  _declaration_  
 		| **break ;**  
@@ -43,11 +43,11 @@ _statement_:	|  **;**
 		| **return** [ _expression_ ] **;**  
 		| **switch (** _expression_ **)** _statement_  
 		| **throw** _expression_ **;**  
-		| **try** _block catch-clause_  
+		| **try** _block catch_clause_  
 		| **while (** _expression_ **)** _statement_  
 		| _import_  
 		| **namespace** _namespace_ **;**  
-catch-clause: | _catch-list_ [ _finally-clause_ ]
+catch_clause: | _catch-list_ [ _finally_clause_ ]
 
 The statements of Parasol correspond closely to those of C++, java and related languages.
 
