@@ -26,7 +26,7 @@ The parameters do not include the name of the program being invoked.
 
 _statement_:	  **;**  
 		| _expression_ **;**  
-		| _expression_ _catch_clause_  
+		| _expression_ _catch-clause_  
 		| _block_  
 		| _visibility declaration_  
 		| _declaration_  
@@ -36,15 +36,15 @@ _statement_:	  **;**
 		| **default :** _statement_  
 		| **do** _statement_ **while (** _expression_ **) ;**  
 		| **for (** _expression opt_ **;** _expression opt_ **;** _expression opt_ **)** _statement_  
-		| FOR LEFT_PARENTHESIS expression IDENTIFIER COLON expression RIGHT_PARENTHESIS statement  
-		| FOR LEFT_PARENTHESIS expression IDENTIFIER EQUALS expression SEMI_COLON expression_opt   SEMI_COLON expression_opt RIGHT_PARENTHESIS statement
-		| IF LEFT_PARENTHESIS expression RIGHT_PARENTHESIS statement else_opt  
-		| RETURN expression_opt SEMI_COLON  
-		| SWITCH LEFT_PARENTHESIS expression RIGHT_PARENTHESIS statement  
-		| THROW expression SEMI_COLON  
-		| TRY block catch_clause  
-		| WHILE LEFT_PARENTHESIS expression RIGHT_PARENTHESIS statement  
-		| import  
+		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
+		| **for (** _expression identifier_ **=** _expression_ **;** _expression opt_ **;** _expression opt_ **)** _statement_  
+		| **if (** _expression_ **)** _statement else opt_  
+		| **return** _expression opt_ **;**  
+		| **switch (** _expression_ **)** _statement_  
+		| **throw** _expression_ **;**  
+		| **try** _block catch-clause_  
+		| **while (** _expression_ **)** _statement_  
+		| _import_  
 		| **namespace** _namespace_ **;**  
 
 
