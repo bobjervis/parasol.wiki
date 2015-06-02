@@ -22,7 +22,8 @@ The parameters do not include the name of the program being invoked.
 
 ## Statements
 
-| Rule | Production |
+Rule | Production 
+---- | ----
 _statement_:	|  **;**  
 		| _expression_ **;**  
 		| _expression_ _catch-clause_  
