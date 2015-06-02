@@ -1,14 +1,12 @@
 ## File Structure
 
-_file_:                   _statement_list_
-
-_statement-list_:
-			  _statement_  
-			| _statement-list_ _statement_
-
-_statement-list_ _opt_:
-			  /* empty */  
-			| _statement-list_
+| _file_: |                   _statement_list_ |
+| | |
+| _statement-list_: |	  _statement_  |
+|	|		\| _statement-list_ _statement_ \
+| | |
+| _statement-list_ _opt_: | |
+|	|		\| _statement-list_ |
 			
 The top-level structure of a Parasol source file is a sequence of _statements_.
 
