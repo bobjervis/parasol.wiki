@@ -1,3 +1,5 @@
+Forgive the styling of the grammar productions below, I am still learning how to use the GitHub wiki syntax.
+
 ## File Structure
 
 Rule | Production
@@ -5,8 +7,6 @@ Rule | Production
 _file_:   |                _statement-list_
 _statement-list_: |	  _statement_  
 		| _statement-list_ _statement_ 
- _statement-list_ _opt_: | _\*empty\*_
-			| _statement-list_ 
 			
 The top-level structure of a Parasol source file is a sequence of _statements_.
 
@@ -28,18 +28,17 @@ _statement_:	|  **;**
 		| _expression_ **;**  
 		| _expression_ _catch-clause_  
 		| _block_  
-		| _visibility declaration_  
-		| _declaration_  
+		| [ _visibility_ ]  _declaration_  
 		| **break ;**  
 		| **case** _expression_ **:** _statement_  
 		| **continue ;**  
 		| **default :** _statement_  
 		| **do** _statement_ **while (** _expression_ **) ;**  
-		| **for (** _expression opt_ **;** _expression opt_ **;** _expression opt_ **)** _statement_  
+		| **for (** [ _expression_ ] **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
 		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
-		| **for (** _expression identifier_ **=** _expression_ **;** _expression opt_ **;** _expression opt_ **)** _statement_  
-		| **if (** _expression_ **)** _statement else opt_  
-		| **return** _expression opt_ **;**  
+		| **for (** _expression identifier_ **=** _expression_ **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
+		| **if (** _expression_ **)** _statement_ [ _else_ ] 
+		| **return** [ _expression_ ] **;**  
 		| **switch (** _expression_ **)** _statement_  
 		| **throw** _expression_ **;**  
 		| **try** _block catch-clause_  
@@ -47,7 +46,7 @@ _statement_:	|  **;**
 		| _import_  
 		| **namespace** _namespace_ **;**  
 
-
+The statements of Parasol correspond closely to those of C++, java and related languages.
 
 ## Namespaces
 
