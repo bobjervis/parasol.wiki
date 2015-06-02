@@ -1,5 +1,6 @@
 ## File Structure
 
+Rule | Production
 ------ | ------
 _file_:   |                _statement_list_
 
