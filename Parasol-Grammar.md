@@ -2,7 +2,7 @@
 
 Rule | Production
 ------ | ------
-_file_:   |                _statement_list_
+_file_:   |                _statement-list_
 _statement-list_: |	  _statement_  
 		| _statement-list_ _statement_ 
  _statement-list_ _opt_: | _\*empty\*_
@@ -22,7 +22,8 @@ The parameters do not include the name of the program being invoked.
 
 ## Statements
 
-_statement_:	  **;**  
+| Rule | Production |
+_statement_:	|  **;**  
 		| _expression_ **;**  
 		| _expression_ _catch-clause_  
 		| _block_  
