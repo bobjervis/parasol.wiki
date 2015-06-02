@@ -8,9 +8,7 @@ When a left-side rule expands to multiple alternatives, each alternative is writ
 
  | Production
 ------ | ------
-_file_:   |                _statement-list_
-_statement-list_: |	  _statement_  
-		| _statement-list_ _statement_ 
+_file_:   |  ( _statement_ ) ...
 			
 The top-level structure of a Parasol source file is a sequence of _statements_.
 
