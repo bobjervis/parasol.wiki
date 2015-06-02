@@ -4,9 +4,9 @@ Rule | Production
 ------ | ------
 _file_:   |                _statement_list_
 _statement-list_: |	  _statement_ 
-	|	\| _statement-list_ _statement_ 
- _statement-list_ _opt_: | _*empty*_
-			| \| _statement-list_ 
+	|	_statement-list_ _statement_ 
+ _statement-list_ _opt_: | _\*empty\*_
+			| _statement-list_ 
 			
 The top-level structure of a Parasol source file is a sequence of _statements_.
 
