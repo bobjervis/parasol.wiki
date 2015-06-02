@@ -3,8 +3,8 @@
 Rule | Production
 ------ | ------
 _file_:   |                _statement_list_
-_statement-list_: |	  _statement_ 
-	|	_statement-list_ _statement_ 
+_statement-list_: |	  _statement_  
+		_statement-list_ _statement_ 
  _statement-list_ _opt_: | _\*empty\*_
 			| _statement-list_ 
 			
