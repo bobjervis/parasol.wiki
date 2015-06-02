@@ -6,7 +6,7 @@ When a left-side rule expands to multiple alternatives, each alternative is writ
 
 ## File Structure
 
- | Production
+ | 
 ------ | ------
 _file_:   |                _statement-list_
 _statement-list_: |	  _statement_  
@@ -26,7 +26,7 @@ The parameters do not include the name of the program being invoked.
 
 ## Statements
 
-Rule | Production 
+ | 
 ---- | ----
 _statement_:	|  **;**  
 		| _expression_ **;**  
