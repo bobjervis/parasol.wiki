@@ -24,6 +24,31 @@ The parameters do not include the name of the program being invoked.
 
 ## Statements
 
+_statement_:	  **;**
+		| _expression_ **;**
+		| _expression_ _catch_clause_
+		| _block_
+		| _visibility declaration_
+		| _declaration_
+		| **break ;**
+		| **case** _expression_ **:** _statement_
+		| **continue ;**
+		| **default :** _statement_
+		| **do** _statement_ **while (** _expression_ **) ;**
+		| **for (** _expression opt_ **;** _expression opt_ **;** _expression opt_ **)** _statement_
+		| FOR LEFT_PARENTHESIS expression IDENTIFIER COLON expression RIGHT_PARENTHESIS statement
+		| FOR LEFT_PARENTHESIS expression IDENTIFIER EQUALS expression SEMI_COLON expression_opt SEMI_COLON expression_opt RIGHT_PARENTHESIS statement
+		| IF LEFT_PARENTHESIS expression RIGHT_PARENTHESIS statement else_opt
+		| RETURN expression_opt SEMI_COLON
+		| SWITCH LEFT_PARENTHESIS expression RIGHT_PARENTHESIS statement
+		| THROW expression SEMI_COLON
+		| TRY block catch_clause
+		| WHILE LEFT_PARENTHESIS expression RIGHT_PARENTHESIS statement
+		| import
+		| **namespace** _namespace_ **;**
+
+
+
 ## Namespaces
 
 ## Declarations
