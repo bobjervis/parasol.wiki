@@ -47,8 +47,9 @@ _statement_:	|  **;**
 		| **while (** _expression_ **)** _statement_  
 		| _import_  
 		| **namespace** _namespace_ **;**  
-_catch_clause_: | _catch-list_ [ _finally_clause_ ]
+_catch_clause_: | [ _catch_list_ ] [ _finally_clause_ ]
 _finally_clause: | **finally** _block_
+_catch_list_: | ( **catch (** _identifier_ _identifier_ **)** _block_
 
 The statements of Parasol correspond closely to those of C++, java and related languages.
 
