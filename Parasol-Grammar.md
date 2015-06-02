@@ -69,8 +69,6 @@ _block_: | **{** [ ( _statement_ ) ... ] **}**
 A _block_ is a sequence of zero or more statements enclosed in curly braces.
 The statements of a block are executed in sequence from first to last.
 
-## Namespaces
-
 ## Declarations
 
 ## Classes
@@ -78,6 +76,8 @@ The statements of a block are executed in sequence from first to last.
 ## Enums
 
 ## Control Flow
+
+## Namespaces
 
 ## Expressions
 
