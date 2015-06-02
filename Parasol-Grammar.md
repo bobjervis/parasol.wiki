@@ -44,11 +44,11 @@ _statement_:	|  **;**
 		| **return** [ _expression_ ] **;**  
 		| **switch (** _expression_ **)** _statement_  
 		| **throw** _expression_ **;**  
-		| **try** _block catch_clause_  
+		| **try** _block_ [ _catch_clause_ ] [ **finally** _block_ ]
 		| **while (** _expression_ **)** _statement_  
 		| _import_  
 		| **namespace** _namespace_ **;**  
-_catch_clause_: | [ ( **catch (** _identifier_ _identifier_ **)** _block_ ) ... ] [ **finally** _block_ ]
+_catch_clause_: | [ ( **catch (** _identifier_ _identifier_ **)** _block_ ) ... ]
 
 The statements of Parasol correspond closely to those of C++, java and related languages.
 
