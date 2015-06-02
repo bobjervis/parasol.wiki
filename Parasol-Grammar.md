@@ -1,4 +1,6 @@
-Forgive the styling of the grammar productions below, I am still learning how to use the GitHub wiki syntax.
+_Forgive the styling of the grammar productions below, I am still learning how to use the GitHub wiki syntax._
+
+In the grammar productions below, a clause or clauses enclosed in square brackets signifies optional elements. Productions written in italic represent non=terminal symbols while bold words or punctuation indicates literal tokens.
 
 ## File Structure
 
