@@ -63,6 +63,7 @@ When the statement is executed, the expression is evaluated.
 ### Blocks
 
  | Production
+---- | ----
 _block_: | **{** [ ( _statement_ ) ... ] **}**
 
 A _block_ is a sequence of zero or more statements enclosed in curly braces.
