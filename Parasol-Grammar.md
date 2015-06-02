@@ -39,7 +39,7 @@ _statement_:	|  **;**
 		| **for (** [ _expression_ ] **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
 		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
 		| **for (** _expression identifier_ **=** _expression_ **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
-		| **if (** _expression_ **)** _statement_ [ _else_ ] 
+		| **if (** _expression_ **)** _statement_ [ **else** _statement_ ] 
 		| **return** [ _expression_ ] **;**  
 		| **switch (** _expression_ **)** _statement_  
 		| **throw** _expression_ **;**  
@@ -47,6 +47,7 @@ _statement_:	|  **;**
 		| **while (** _expression_ **)** _statement_  
 		| _import_  
 		| **namespace** _namespace_ **;**  
+catch-clause: | _catch-list_ [ _finally-clause_ ]
 
 The statements of Parasol correspond closely to those of C++, java and related languages.
 
