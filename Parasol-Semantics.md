@@ -77,9 +77,9 @@ The functions included in the root objects are:
 
 The main thread then executes the following steps:
 
-1. Allocates memory for all of the static objects.
+1. Allocate memory for all of the static objects.
 1. Perform the statements of each file in the program (other than the main file). There is no ordering specified among the files, except that the statements of the main file are performed last. The statements of the file are performed in lexical order within each file.
-1. Performs the statements of the main file.
+1. Perform the statements of the main file.
 1. If the main file contains a function named **main** that takes a single array-of-string argument and returns an int value, call it. The parameters passed in the array do not include the name of the program being invoked.
 1. Perform the destructors for all static objects.
 1. Free the memory of static objects.
