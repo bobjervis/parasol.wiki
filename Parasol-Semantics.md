@@ -15,7 +15,18 @@ This is not exactly the case.
 It is the expression used to manipulate an object that has a type.
 This fine distinction comes into play when an expression involves indirect references (pointers).
 
-The main thread allocates memory for all of the static objects.
-It then executes the statements of each file in the program.
+The main thread then executes the following steps:
+
+1. allocates memory for all of the static objects.
+1. It then executes the statements of each file in the program.
 There is no ordering specified among the files, except that the statements of the main file are performed last.
 The main thread then calls.
+
+The executable code that appears at the file level is performed in lexical order within each file.
+
+The designated _main file_ of a Parasol application will have its top-level code performed last of all files.
+Otherwise, the order of execution of top-level code in supporting files is unspecified.
+In general, top-level code should not rely on initialization code having run in another file.
+
+If the main file contains a function named **main** that takes a single array-of-string argument and returns an int value, that function is called after all top-level code has been executed.
+The parameters do not include the name of the program being invoked.
