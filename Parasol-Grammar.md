@@ -80,11 +80,21 @@ The statements of a block are executed in sequence from first to last.
 A block also always defines a scope.
 All identifiers defined within a block are visible throughout the block.
 
+## Visibility
+
+ | Production
+---- | ----
+_visibility_: | **public**
+   | **private**
+   | **protected**
+
+If a visibility specifier appears at the beginning of a declaration, then all identifiers defined by that declaration share that visibility.
+
 ## Declarations
 
  | Production
 ---- | ----
-_declaration_: | 	  [ **static** ] _expression initializer_ [ **,** _initializer_ ] ... **;**
+_declaration_: | 	  _object_declaration_
 			| [ _qualifiers_ ] ... **class** _identifier_ _class_body_
 			| [ _qualifiers_ ] ... **enum** _identifier_ **{** _enum_body_ **}**
 			| [ _qualifiers_ ] _expression name parameter_list function_body_
@@ -98,6 +108,9 @@ _class_name_: | _identifier_
 
 ### Object Declarations
 
+ | Production
+---- | ----
+_object_declaration_: | 	  [ **static** ] _expression initializer_ [ **,** _initializer_ ] ... **;**
 
 ### Classes
 
