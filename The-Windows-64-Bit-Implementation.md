@@ -11,4 +11,9 @@ The form of the command line is:
 
 `    bin\pc `_options_ _main_file_
 
+If you type the command-line:
+
+`    bin\pc --help`
+
+The command will print a help page describing each of the command-line options.
 
