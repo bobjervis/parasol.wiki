@@ -15,4 +15,7 @@ This is not exactly the case.
 It is the expression used to manipulate an object that has a type.
 This fine distinction comes into play when an expression involves indirect references (pointers).
 
-The main thread initializes all of the static objects.
+The main thread allocates memory for all of the static objects.
+It then executes the statements of each file in the program.
+There is no ordering specified among the files, except that the statements of the main file are performed last.
+The main thread then calls.
