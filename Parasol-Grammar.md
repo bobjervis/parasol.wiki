@@ -26,8 +26,8 @@ The parameters do not include the name of the program being invoked.
 
  | Production
 ---- | ----
-_statement_:	|  **;**  
-		| _expression_ **;**  
+_statement_:	| _empty_statement_  
+		| _expression_statement_  
 		| _block_  
 		| [ _visibility_ ]  _declaration_  
 		| **break ;**  
@@ -52,10 +52,18 @@ The statements of Parasol correspond closely to those of C++, Java and related l
 
 ### Empty Statement
 
+ | Production
+---- | ----
+_empty_statement_:	|  **;**  
+
 A semi-colon by itself is a statement.
 The statement has no effect.
 
 ### Expression Statements
+
+ | Production
+---- | ----
+_expression_statement_:	| _expression_ **;**  
 
 An expression followed by a semi-colon is a statement.
 When the statement is executed, the expression is evaluated.
@@ -77,18 +85,31 @@ All identifiers defined within a block are visible throughout the block.
  | Production
 ---- | ----
 _declaration_: | 	  [ **static** ] _expression initializer_ [ **,** _initializer_ ] ... **;**
+			| [ _qualifiers_ ] ... **class** _identifier_ _class_body_
+			| [ _qualifiers_ ] ... **enum** _identifier_ **{** _enum_body_ **}**
+			| [ _qualifiers_ ] _expression name parameter_list function_body_
+			| **abstract** _expression name parameter_list **;**
 			| _class_name parameter_list function_body_
 			| **~** _class_name parameter_list function_body_
-			| [ **final** ] **class** _identifier_ _class_body_
-			| **enum** _identifier_ **{** _enum_body_ **}**
-			| [ **final** ] _expression name parameter_list function_body_
-			| [ **static** ] _expression name parameter_list function_body_
-			| **abstract** _expression name parameter_list **;**
 _parameter_list_: | **(** [ _parameter_ [ **,** _parameter_ ] ... ] **)**
+_qualifiers_: | **final**
+   | **static**
+_class_name_: | _identifier_
 
-## Classes
+### Object Declarations
 
-## Enums
+
+### Classes
+
+### Enums
+
+### Function Definitions
+
+### Abstract Functions
+
+### Constructors
+
+### Destructors
 
 ## Control Flow
 
