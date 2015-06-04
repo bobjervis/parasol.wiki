@@ -12,3 +12,5 @@ While compiling to a binary image is possible with Parasol (for maximum launch s
 [Lexical Conventions](https://github.com/bobjervis/parasol/wiki/Lexical-Conventions)
 
 [Grammar](https://github.com/bobjervis/parasol/wiki/Parasol-Grammar)
+
+[Semantics](https://github.com/bobjervis/parasol/wiki/Parasol-Semantics)
