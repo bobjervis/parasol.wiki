@@ -69,7 +69,22 @@ _block_: | **{** [ ( _statement_ ) ... ] **}**
 A _block_ is a sequence of zero or more statements enclosed in curly braces.
 The statements of a block are executed in sequence from first to last.
 
+A block also always defines a scope.
+All identifiers defined within a block are visible throughout the block.
+
 ## Declarations
+
+ | Production
+---- | ----
+_declaration_: | 	  [ **static** ] _expression initializer_ [ **,** _initializer_ ] ... **;**
+			| _class_name parameter_list function_body_
+			| **~** _class_name parameter_list function_body_
+			| [ **final** ] **class** _identifier_ _class_body_
+			| **enum** _identifier_ **{** _enum_body_ **}**
+			| [ **final** ] _expression name parameter_list function_body_
+			| [ **static** ] _expression name parameter_list function_body_
+			| **abstract** _expression name parameter_list **;**
+_parameter_list_: | **(** [ _parameter_ [ **,** _parameter_ ] ... ] **)**
 
 ## Classes
 
