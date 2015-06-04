@@ -9,7 +9,7 @@ In the current build of the runtime, your current working directory must be the 
 Running `bin\pc` will launch the runtime.
 The form of the command line is:
 
-`    bin\pc `_options_ _main_file_
+`    bin\pc `_options main-file program-options_
 
 If you type the command-line:
 
@@ -17,3 +17,5 @@ If you type the command-line:
 
 The command will print a help page describing each of the command-line options.
 
+The program-options are passed to any appropriate main function in the main file.
+In Windows, wildcards are not expanded before being passed to the program.
