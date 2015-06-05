@@ -3,7 +3,7 @@
  | Production
 ---- | ----
 _declaration_: | 	  _object_declaration_
-			| [ _qualifiers_ ] ... **class** _identifier_ _class_body_
+    | _class_declaration_
 			| [ _qualifiers_ ] ... **enum** _identifier_ **{** _enum_body_ **}**
 			| [ _qualifiers_ ] _expression name parameter_list function_body_
 			| **abstract** _expression name parameter_list **;**
@@ -25,6 +25,11 @@ Each initializer defines an identifier (and optionally includes an initial value
 The initial expression declares the type of each initializer identifier.
 
 ## Classes
+
+ | Production
+---- | ----
+_class_declaration_: | 	[ _qualifiers_ ] ... **class** _identifier_ _class_body_
+_class_body_:	|  [ _template_ ] [ _base_ ] [ _implements_list_ ] _block_
 
 ## Enums
 
