@@ -72,16 +72,6 @@ The statements of a block are executed in sequence from first to last.
 A block also always defines a scope.
 All identifiers defined within a block are visible throughout the block.
 
-## Visibility
-
- | Production
----- | ----
-_visibility_: | **public**
-   | **private**
-   | **protected**
-
-If a visibility specifier appears at the beginning of a declaration, then all identifiers defined by that declaration share that visibility.
-
 [Declarations](https://github.com/bobjervis/parasol/wiki/Parasol-Declarations)
 
 ## Control Flow
