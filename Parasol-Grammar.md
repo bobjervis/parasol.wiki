@@ -82,39 +82,7 @@ _visibility_: | **public**
 
 If a visibility specifier appears at the beginning of a declaration, then all identifiers defined by that declaration share that visibility.
 
-## Declarations
-
- | Production
----- | ----
-_declaration_: | 	  _object_declaration_
-			| [ _qualifiers_ ] ... **class** _identifier_ _class_body_
-			| [ _qualifiers_ ] ... **enum** _identifier_ **{** _enum_body_ **}**
-			| [ _qualifiers_ ] _expression name parameter_list function_body_
-			| **abstract** _expression name parameter_list **;**
-			| _class_name parameter_list function_body_
-			| **~** _class_name parameter_list function_body_
-_parameter_list_: | **(** [ _parameter_ [ **,** _parameter_ ] ... ] **)**
-_qualifiers_: | **final**
-   | **static**
-_class_name_: | _identifier_
-
-### Object Declarations
-
- | Production
----- | ----
-_object_declaration_: | 	  [ **static** ] _expression initializer_ [ **,** _initializer_ ] ... **;**
-
-### Classes
-
-### Enums
-
-### Function Definitions
-
-### Abstract Functions
-
-### Constructors
-
-### Destructors
+[Declarations](https://github.com/bobjervis/parasol/wiki/Parasol-Declarations)
 
 ## Control Flow
 
