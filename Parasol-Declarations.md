@@ -20,6 +20,10 @@ _class_name_: | _identifier_
 ---- | ----
 _object_declaration_: | 	  [ **static** ] _expression initializer_ [ **,** _initializer_ ] ... **;**
 
+An object declaration define one or more object instances.
+Each initializer defines an identifier (and optionally includes an initial value).
+The initial expression declares the type of each initializer identifier.
+
 ## Classes
 
 ## Enums
