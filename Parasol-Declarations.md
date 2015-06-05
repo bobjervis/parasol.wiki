@@ -14,6 +14,16 @@ _qualifiers_: | **final**
    | **static**
 _class_name_: | _identifier_
 
+## Visibility
+
+ | Production
+---- | ----
+_visibility_: | **public**
+   | **private**
+   | **protected**
+
+If a visibility specifier appears at the beginning of a declaration, then all identifiers defined by that declaration share that visibility.
+
 ## Object Declarations
 
  | Production
