@@ -28,8 +28,7 @@ The initial expression declares the type of each initializer identifier.
 
  | Production
 ---- | ----
-_class_declaration_: | 	[ _qualifiers_ ] ... **class** _identifier_ _class_body_
-_class_body_:	|  [ _template_ ] [ _base_ ] [ _implements_list_ ] _block_
+_class_declaration_: | 	[ _qualifiers_ ] ... **class** _identifier_ [ _template_ ] [ _base_ ] [ _implements_list_ ] _block_
 
 ## Enums
 
