@@ -78,49 +78,49 @@ Token | Description
 \| | Bitwise inclusive or
 |= | Inclusive or assignment
 ^ | Bitwise exclusive or
-^= Exclusive or assignment
-+ Plus
-+= Plus assignment
-++ Increment
-- Minus
--= Minus assignment
-\-\- Decrement
-/ Division
-/= Divide assignment
-% Remainder
-%= Remainder assignment
-* Asterisk - either Indirection or multiplication
-*= Multiply assignment
-, Comma
-; Semi-colon
-: Colon
-~ Bit complement
-. Dot
-.. Range
-... Ellipsis
-== Equal
-=== Identical
-< Less than
-<= Less than or equal
-<> Less than or greater than
-<>= Less than, greater than or equal (not a NaN)
-> Greater than
->= Greater than or equal
-! Logical Not
-!= Not equal
-!== Not identical
-!< Not less than
-!<= Not less than or equal
-!<> Not less than or greater than
-!<>= Not less than, greater than or equal (is a NaN)
-!> Not greater than
-!>= Not greater than or equal
-( Left parenthesis
-) Right parenthesis
-[ Left square bracket
-] Right square bracket
-{ Left curly brace
-} Right curly brace
+^= | Exclusive or assignment
++ | Plus
++= | Plus assignment
+++ | Increment
+- | Minus
+-= | Minus assignment
+\-\- | Decrement
+/ | Division
+/= | Divide assignment
+% | Remainder
+%= | Remainder assignment
+* | Asterisk - either Indirection or multiplication
+*= | Multiply assignment
+, | Comma
+; | Semi-colon
+: | Colon
+~ | Bit complement
+. | Dot
+.. | Range
+... | Ellipsis
+== | Equal
+=== | Identical
+< | Less than
+<= | Less than or equal
+<> | Less than or greater than
+<>= | Less than, greater than or equal (not a NaN)
+> | Greater than
+>= | Greater than or equal
+! | Logical Not
+!= | Not equal
+!== | Not identical
+!< | Not less than
+!<= | Not less than or equal
+!<> | Not less than or greater than
+!<>= | Not less than, greater than or equal (is a NaN)
+!> | Not greater than
+!>= | Not greater than or equal
+( | Left parenthesis
+) | Right parenthesis
+[ | Left square bracket
+] | Right square bracket
+{ | Left curly brace
+} | Right curly brace
 
 ## Numbers
 
