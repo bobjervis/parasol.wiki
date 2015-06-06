@@ -21,3 +21,5 @@ Documentation is obviously almost non-existent as well, so expect to see more of
 [Language Reference](https://github.com/bobjervis/parasol/wiki/Parasol-Language-Reference)
 
 [The Windows 64-Bit Implementation](https://github.com/bobjervis/parasol/wiki/The-Windows-64-Bit-Implementation)
+
+[Installation and Setup](https://github.com/bobjervis/parasol/wiki/Installation-and-Setup)
