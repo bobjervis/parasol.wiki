@@ -55,7 +55,7 @@ _enum_:	|	 _identifier_ [ _parameter_list_ ]
 			
 
 An enum declaration defines the identifier of an enum class.
-
+If a enumeration declaration includes statements after the list of enumerated values, those statements define the members and methods of the enum class.
 
 ## Function Definitions
 
