@@ -50,7 +50,7 @@ The block defines the contents of the class, both members and methods.
  | Production
 ---- | ----
 _enum_declaration_:	| [ _qualifiers_ ] ... **enum** _identifier_ **{** _enum_body_ **}**
-_enum_body_:		| _enum_ [ **,** _enum_ ] ... [ **;** [ _statement_list_ ] ]
+_enum_body_:		| _enum_ [ **,** _enum_ ] ... [ **;** [ statement ] ... ]
 _enum_:	|	 _identifier_ [ _parameter_list_ ]
 			
 
