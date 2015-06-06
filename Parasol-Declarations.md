@@ -4,7 +4,7 @@
 ---- | ----
 _declaration_: | 	  _object_declaration_
     | _class_declaration_
-			| [ _qualifiers_ ] ... **enum** _identifier_ **{** _enum_body_ **}**
+    | _enum_declaration_
 			| [ _qualifiers_ ] _expression name parameter_list function_body_
 			| **abstract** _expression name parameter_list **;**
 			| _class_name parameter_list function_body_
@@ -46,6 +46,17 @@ The class body includes whether the class is a template class (if the template p
 The block defines the contents of the class, both members and methods.
 
 ## Enums
+
+ | Production
+---- | ----
+_enum_declaration_:	| [ _qualifiers_ ] ... **enum** _identifier_ **{** _enum_body_ **}**
+_enum_body_:		| _enum_ [ **,** _enum_ ] ... [ **;** [ _statement_list_ ] ]
+_enum_:	|	 _identifier_
+			| _identifier_ **(** [ _parameter_list_ ] **)**
+			
+
+An enum declaration defines the identifier of an enum class.
+
 
 ## Function Definitions
 
