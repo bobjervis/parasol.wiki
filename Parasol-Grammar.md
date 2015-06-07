@@ -67,16 +67,12 @@ All identifiers defined within a block are visible throughout the block.
 ---- | ----
 _control_flow_statements_: | _if_statements_ 
     | _switch_statements_
+     | _looping_statements_
   | **break ;**  
 		| **continue ;**  
-		| **do** _statement_ **while (** _expression_ **) ;**  
-		| **for (** [ _expression_ ] **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
-		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
-		| **for (** _expression identifier_ **=** _expression_ **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
 		| **return** [ _expression_ ] **;**  
 		| **throw** _expression_ **;**  
 		| **try** _block_ [ _catch_clause_ ] [ **finally** _block_ ]
-		| **while (** _expression_ **)** _statement_  
 
 ### If Statements
 
@@ -103,6 +99,16 @@ When evaluated, control transfers to the case statement whose expression value m
 If no case values match, control is transferred to any default statement in the switch.
 
 If no default case exists and the control expression value does not match any case values, then control is transferred to the statement after the switch.
+
+### Looping Statements
+
+ | Production
+---- | ----
+_looping_statements_:	| **while (** _expression_ **)** _statement_  
+		| **do** _statement_ **while (** _expression_ **) ;**  
+		| **for (** [ _expression_ ] **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
+		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
+		| **for (** _expression identifier_ **=** _expression_ **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
 
 ## Namespaces
 
