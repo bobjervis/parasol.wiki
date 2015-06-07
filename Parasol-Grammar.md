@@ -21,21 +21,8 @@ Note that the statements can include executable code expressions as well as decl
 _statement_:	| _empty_statement_  
 		| _expression_statement_  
 		| _block_  
-		| [ _visibility_ ]  _declaration_  
-		| **break ;**  
-		| **case** _expression_ **:** _statement_  
-		| **continue ;**  
-		| **default :** _statement_  
-		| **do** _statement_ **while (** _expression_ **) ;**  
-		| **for (** [ _expression_ ] **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
-		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
-		| **for (** _expression identifier_ **=** _expression_ **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
-		| **if (** _expression_ **)** _statement_ [ **else** _statement_ ] 
-		| **return** [ _expression_ ] **;**  
-		| **switch (** _expression_ **)** _statement_  
-		| **throw** _expression_ **;**  
-		| **try** _block_ [ _catch_clause_ ] [ **finally** _block_ ]
-		| **while (** _expression_ **)** _statement_  
+		| [ _visibility_ ]  _declaration_ 
+    | _control_flow_statements_ 
 		| _import_  
 		| **namespace** _namespace_ **;**  
 _catch_clause_: | ( **catch (** _identifier_ _identifier_ **)** _block_ ) ...
@@ -64,7 +51,7 @@ When the statement is executed, the expression is evaluated.
 
  | Production
 ---- | ----
-_block_: | **{** [ ( _statement_ ) ... ] **}**
+_block_: | **{** [ _statement_ ] ... **}**
 
 A _block_ is a sequence of zero or more statements enclosed in curly braces.
 The statements of a block are executed in sequence from first to last.
@@ -75,6 +62,23 @@ All identifiers defined within a block are visible throughout the block.
 [Declarations](https://github.com/bobjervis/parasol/wiki/Parasol-Declarations)
 
 ## Control Flow
+
+ | Production
+---- | ----
+_control_flow_statements_:		| **break ;**  
+		| **case** _expression_ **:** _statement_  
+		| **continue ;**  
+		| **default :** _statement_  
+		| **do** _statement_ **while (** _expression_ **) ;**  
+		| **for (** [ _expression_ ] **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
+		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
+		| **for (** _expression identifier_ **=** _expression_ **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
+		| **if (** _expression_ **)** _statement_ [ **else** _statement_ ] 
+		| **return** [ _expression_ ] **;**  
+		| **switch (** _expression_ **)** _statement_  
+		| **throw** _expression_ **;**  
+		| **try** _block_ [ _catch_clause_ ] [ **finally** _block_ ]
+		| **while (** _expression_ **)** _statement_  
 
 ## Namespaces
 
