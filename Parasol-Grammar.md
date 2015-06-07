@@ -22,7 +22,7 @@ _statement_:	| _empty_statement_
 		| _expression_statement_  
 		| _block_  
 		| [ _visibility_ ]  _declaration_ 
-    | _control_flow_statements_ 
+    | _control_flow_statement_ 
 		| _import_  
 		| **namespace** _namespace_ **;**  
 _catch_clause_: | ( **catch (** _identifier_ _identifier_ **)** _block_ ) ...
@@ -65,9 +65,9 @@ All identifiers defined within a block are visible throughout the block.
 
  | Production
 ---- | ----
-_control_flow_statements_: | _if_statements_ 
-    | _switch_statements_
-     | _looping_statements_
+_control_flow_statement_: | _if_statement_ 
+    | _switch_statement_
+     | _looping_statement_
   | **break ;**  
 		| **continue ;**  
 		| **return** [ _expression_ ] **;**  
@@ -78,7 +78,7 @@ _control_flow_statements_: | _if_statements_
 
  | Production
 ---- | ----
-_if_statements_: | **if (** _expression_ **)** _statement_ [ **else** _statement_ ] 
+_if_statement_: | **if (** _expression_ **)** _statement_ [ **else** _statement_ ] 
 
 An if statement provides a test expression.
 If the expression evaluates to true, the first statement is performed.
@@ -88,7 +88,7 @@ If false, then any else statement that is supplied is performed instead.
 
  | Production
 ---- | ----
-_switch_statements_: | **switch (** _expression_ **)** _statement_  
+_switch_statement_: | **switch (** _expression_ **)** _statement_  
 		| **case** _expression_ **:** _statement_  
 		| **default :** _statement_  
 
@@ -104,7 +104,7 @@ If no default case exists and the control expression value does not match any ca
 
  | Production
 ---- | ----
-_looping_statements_:	| **while (** _expression_ **)** _statement_  
+_looping_statement_:	| **while (** _expression_ **)** _statement_  
 		| **do** _statement_ **while (** _expression_ **) ;**  
 		| **for (** [ _expression_ ] **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
 		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
