@@ -5,8 +5,8 @@
 _declaration_: | 	  _object_declaration_
     | _class_declaration_
     | _enum_declaration_
-			| [ _qualifiers_ ] _expression name parameter_list function_body_
-			| **abstract** _expression name parameter_list **;**
+    | _function_declaration_
+    | _abstract_function_declaration_
 			| _class_name parameter_list function_body_
 			| **~** _class_name parameter_list function_body_
 _parameter_list_: | **(** [ _parameter_ [ **,** _parameter_ ] ... ] **)**
@@ -59,7 +59,15 @@ If a enumeration declaration includes statements after the list of enumerated va
 
 ## Function Definitions
 
+ | Production
+---- | ----
+_function_declaration_: | [ _qualifiers_ ] _expression name parameter_list function_body_
+
 ## Abstract Functions
+
+ | Production
+---- | ----
+_abstract_function_declaration_: | **abstract** _expression name parameter_list **;**
 
 ## Constructors
 
