@@ -16,6 +16,7 @@ The mingw project has much newer versions, which will probably work but your mil
 Please report any issues and I will work to get the builds updated.
 
 The .project file that is checked into the repo is for Eclipse Kepler for Windows.
+I use Eclipse to do the actual recompilation of the C++ code.
 
 The code generator for Parasol is not currently compatible with Linux.
 There is an issue filed to do this, but no work has been done on it yet.
