@@ -96,6 +96,14 @@ _switch_statements_: | **switch (** _expression_ **)** _statement_
 		| **case** _expression_ **:** _statement_  
 		| **default :** _statement_  
 
+A switch statement evaluates the control expression which must have integral or enum type.
+The statement following the controlling expression generally includes one or more case and default statements.
+
+When evaluated, control transfers to the case statement whose expression value matches that of the switch.
+If no case values match, control is transferred to any default statement in the switch.
+
+If no default case exists and the control expression value does not match any case values, then control is transferred to the statement after the switch.
+
 ## Namespaces
 
 ## Expressions
