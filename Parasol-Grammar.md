@@ -65,7 +65,8 @@ All identifiers defined within a block are visible throughout the block.
 
  | Production
 ---- | ----
-_control_flow_statements_:		| **break ;**  
+_control_flow_statements_: | _if_statements_ 
+  | **break ;**  
 		| **case** _expression_ **:** _statement_  
 		| **continue ;**  
 		| **default :** _statement_  
@@ -73,12 +74,21 @@ _control_flow_statements_:		| **break ;**
 		| **for (** [ _expression_ ] **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
 		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
 		| **for (** _expression identifier_ **=** _expression_ **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
-		| **if (** _expression_ **)** _statement_ [ **else** _statement_ ] 
 		| **return** [ _expression_ ] **;**  
 		| **switch (** _expression_ **)** _statement_  
 		| **throw** _expression_ **;**  
 		| **try** _block_ [ _catch_clause_ ] [ **finally** _block_ ]
 		| **while (** _expression_ **)** _statement_  
+
+### If Statements
+
+ | Production
+---- | ----
+_if_statements_: | **if (** _expression_ **)** _statement_ [ **else** _statement_ ] 
+
+An if statement provides a test expression.
+If the expression evaluates to true, the first statement is performed.
+If false, then any else statement that is supplied is performed instead.
 
 ## Namespaces
 
