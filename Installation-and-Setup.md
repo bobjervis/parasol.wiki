@@ -9,7 +9,7 @@ You must set your current working directory to the Parasol sub-directory of the 
 ## Rebuilding the Runtime
 
 The Parasol runtime is a C++ program that includes the logic for loading the Parasol compiler and running it.
-The runtime also include a byte=code interpreter intended for us in porting the language to a new operating environment.
+The runtime also include a byte-code interpreter intended for us in porting the language to a new operating environment.
 
 You will need the [mingw-w64](http://mingw-w64.org/doku.php) GNU C++ build toolset. The current Parasol product is built with mingw version 3.0.0.
 The mingw project has much newer versions, which will probably work but your mileage may vary.
