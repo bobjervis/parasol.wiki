@@ -63,11 +63,16 @@ If a enumeration declaration includes statements after the list of enumerated va
 ---- | ----
 _function_declaration_: | [ _qualifiers_ ] _expression name parameter_list function_body_
 
+A function declaration defines the name of a function and provides the specification of the parameters for that function as well as the function implementation.
+
 ## Abstract Functions
 
  | Production
 ---- | ----
 _abstract_function_declaration_: | **abstract** _expression name parameter_list **;**
+
+By including the keyword **abstract** in a function declaration makes an abstract function declaration.
+In this form, there is no function body provided.
 
 ## Constructors
 
