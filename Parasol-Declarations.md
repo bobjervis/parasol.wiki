@@ -62,8 +62,14 @@ If a enumeration declaration includes statements after the list of enumerated va
  | Production
 ---- | ----
 _function_declaration_: | [ _qualifiers_ ] _expression name parameter_list function_body_
+_function_body_: | _block_
+ | **;**
 
 A function declaration defines the name of a function and provides the specification of the parameters for that function as well as the function implementation.
+
+Note that if a function declaration has a semi-colon instead of a block as the function body, that declaration is a function object.
+Unlike a function supplied with a block body at compile time, a function object can be modified at runtime.
+When a function object is called, the function whose value was most recently assigned to the object is called.
 
 ## Abstract Functions
 
