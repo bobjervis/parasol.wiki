@@ -7,8 +7,8 @@ _declaration_: | 	  _object_declaration_
     | _enum_declaration_
     | _function_declaration_
     | _abstract_function_declaration_
-			| _class_name parameter_list function_body_
-			| **~** _class_name parameter_list function_body_
+    | _constructor_
+    | _destructor_
 _parameter_list_: | **(** [ _parameter_ [ **,** _parameter_ ] ... ] **)**
 _qualifiers_: | **final**
    | **static**
@@ -75,11 +75,25 @@ When a function object is called, the function whose value was most recently ass
 
  | Production
 ---- | ----
-_abstract_function_declaration_: | **abstract** _expression name parameter_list **;**
+_abstract_function_declaration_: | **abstract** _expression name parameter_list_ **;**
 
 By including the keyword **abstract** in a function declaration makes an abstract function declaration.
 In this form, there is no function body provided.
 
 ## Constructors
 
+ | Production
+---- | ----
+_constructor_: 	| _class_name parameter_list function_body_
+
+A function declared with just the enclosing class name (and no return type expression) is a constructor.
+
 ## Destructors
+
+ | Production
+---- | ----
+_destructor_: | **~** _class_name **()** function_body_
+
+A function declared with the enclosing class name preceded by a tilde token is a destructor.
+Note that destructor must be declared with no parameters in the parameter list.
+
