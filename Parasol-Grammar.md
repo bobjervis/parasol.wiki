@@ -159,7 +159,7 @@ _assignment_:	|  _conditional_
 _conditional_: |  _binary_
 			| _binary_ **?** expression **:** conditional
 _binary_:		|  unary
-			| _binary_ **\*** _binary_
+			| _binary_ **\* **_binary_
 			| _binary_ **/** _binary_
 			| _binary_ **%**  _binary_
 			| _binary_ **+** _binary_
@@ -211,7 +211,7 @@ For operators that are not found in C, special notes provide some indication of 
 
 Operator(s) | Associativity | Special Notes
 ---- | ---- | ----
-**\*** **/** **%**  | left
+**\* /** **%**  | left
 **+** **-** | left
 **<<** **>>** **>>>** | left | The **>>>** operator is an unsigned right shift, regardless of the type of the left hand operand.
 **..** | left | The result of the dot-dot operator is an vector of integers in the specified interval. Operands must have integral type.
