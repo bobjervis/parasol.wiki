@@ -135,7 +135,7 @@ The identifiers to the right of the colon name the namespace with the hierarchy 
 
 The optional identifier and equal sign prefix in an import defines an alternate name for the symbol.
 
-See the section on [Visibility, Namespaces and Files](https://github.com/bobjervis/parasol/wiki) for a discussion of how namespaces and import statements interact.
+See the section on [Visibility, Namespaces and Imports](https://github.com/bobjervis/parasol/wiki/Scopes-and-Definitions#visibility-namespaces-and-imports) for a discussion of how namespaces and import statements interact.
 
 ## Expressions
 
