@@ -210,7 +210,7 @@ All operators on the same row have the specified associativity.
 For operators that are not found in C, special notes provide some indication of what the operators mean.
 
 Operator(s) | Associativity | Special Notes
----- | ----
+---- | ---- | ----
 **\*** **/** **%**  | left
 **+** **-** | left
 **<<** **>>** **>>>** | left | The **>>>** operator is an unsigned right shift, regardless of the type of the left hand operand.
