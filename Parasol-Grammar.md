@@ -158,7 +158,7 @@ _assignment_:	|  _conditional_
 			| _assignment_ **>>>=** _assignment_
 _conditional_: |  _binary_
 			| _binary_ **?** expression **:** conditional
-_binary_:		|  unary
+_binary_:		|  _unary_
 			| _binary_ * _binary_
 			| _binary_ **/** _binary_
 			| _binary_ **%**  _binary_
@@ -223,6 +223,7 @@ Operator(s) | Associativity | Special Notes
 **&&** | left
 **\|\|** | left
 **new** **delete** | left | Binary new and delete operators take a type expression and possible constructor as a unary **new** and **delete** would, but take a left-hand argument that is a _memory allocator_.
+**=** **+=** **-=** **\*=** **/=** **%=** **&=** **^=** **\|=** **<<=** **>>=** **>>>=** | right | The **>>>=** operator is a shift-assignment in which the left-hand operand does an unsigned right shift in-place, even if the integral tpye on the left is signed.
 
 ## Terms
 
