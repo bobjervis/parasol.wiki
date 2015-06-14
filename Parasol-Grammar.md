@@ -159,7 +159,7 @@ _assignment_:	|  _conditional_
 _conditional_: |  _binary_
 			| _binary_ **?** expression **:** conditional
 _binary_:		|  unary
-			| _binary_ **\** _binary_
+			| _binary_ **\*** _binary_
 			| _binary_ **/** _binary_
 			| _binary_ **%**  _binary_
 			| _binary_ **+** _binary_
@@ -186,21 +186,21 @@ _binary_:		|  unary
 			| _binary_ **!<>=** _binary_
 			| _binary_ **&** _binary_
 			| _binary_ **^** _binary_
-			| _binary_ **|** _binary_
+			| _binary_ **\|** _binary_
 			| _binary_ **&&** _binary_
-			| _binary_ **||** _binary_
+			| _binary_ **\|\|** _binary_
 			| _binary_ **new** _binary_
 			| _binary_ **delete** _binary_
-unary:		|  term
-			| PLUS unary
-			| DASH unary
-			| TILDE unary	
-			| AMPERSAND unary
-			| EXCLAMATION unary
-			| PLUS_PLUS unary
-			| DASH_DASH unary
-			| NEW unary
-			| DELETE unary
+_unary_:		|  _term_
+			| **+** _unary_
+			| **-** _unary_
+			| **~** _unary_
+			| **&** _unary_
+			| **!** _unary_
+			| **++** _unary_
+			| **--**_unary_
+			| **new** _unary_
+			| **delete** _unary_
 		
 
 ## Terms
