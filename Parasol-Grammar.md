@@ -24,7 +24,7 @@ _statement_:	| _empty_statement_
 		| [ _visibility_ ]  _declaration_ 
     | _control_flow_statement_ 
 		| _import_  
-		| **namespace** _namespace_ **;**  
+    | _namespace_statement_
 _catch_clause_: | ( **catch (** _identifier_ _identifier_ **)** _block_ ) ...
 
 The statements of Parasol correspond closely to those of C++, Java and related languages.
@@ -111,6 +111,16 @@ _looping_statement_:	| **while (** _expression_ **)** _statement_
 		| **for (** _expression identifier_ **=** _expression_ **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
 
 ## Namespaces
+
+ | Production
+---- | ----
+_namespace_statement_:		| **namespace** _namespace_ **;**  
+_import_:	| **import** _identifier_ **=** _qualified_reference_ **;**
+		| **import** _qualfiied_reference_ **;**
+_namespace_:	| _dotted_name_ **:** _dotted_name_
+_qualified_reference_:	| _namespace_
+   | _namespace_ **.** _identifier_
+
 
 ## Expressions
 
