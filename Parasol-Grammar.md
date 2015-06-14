@@ -139,6 +139,70 @@ See the section on [Visibility, Namespaces and Imports](https://github.com/bobje
 
 ## Expressions
 
+ | Production
+---- | ----
+_expression_:	|  _assignment_
+			| _expression_ **,** _assignment_
+_assignment_:	|  _conditional_
+			| assignment EQUALS assignment
+			| assignment PLUS_EQ assignment
+			| assignment DASH_EQ assignment
+			| assignment ASTERISK_EQ assignment
+			| assignment SLASH_EQ assignment
+			| assignment PERCENT_EQ assignment
+			| assignment AMPERSAND_EQ assignment
+			| assignment CARET_EQ assignment
+			| assignment VERTICAL_BAR_EQ assignment
+			| assignment LA_LA_EQ assignment
+			| assignment RA_RA_EQ assignment
+			| assignment RA_RA_RA_EQ assignment
+conditional: |  binary
+			| binary QUESTION_MARK expression COLON conditional
+binary:		|  unary
+			| binary ASTERISK binary
+			| binary SLASH binary
+			| binary PERCENT binary
+			| binary PLUS binary
+			| binary DASH binary
+			| binary LA_LA binary
+			| binary RA_RA binary
+			| binary RA_RA_RA binary
+			| binary DOT_DOT binary
+			| binary EQ_EQ binary
+			| binary EXCLAMATION_EQ binary
+			| binary EQ_EQ_EQ binary
+			| binary EX_EQ_EQ binary
+			| binary LEFT_ANGLE binary
+			| binary RIGHT_ANGLE binary
+			| binary RA_EQ binary
+			| binary LA_EQ binary
+			| binary LA_RA binary
+			| binary LA_RA_EQ binary
+			| binary EX_RA binary
+			| binary EX_LA binary
+			| binary EX_RA_EQ binary
+			| binary EX_LA_EQ binary
+			| binary EX_LA_RA binary
+			| binary EX_LA_RA_EQ binary
+			| binary AMPERSAND binary
+			| binary CARET binary
+			| binary VERTICAL_BAR binary
+			| binary AMP_AMP binary
+			| binary VBAR_VBAR binary
+			| binary NEW binary
+			| binary DELETE binary
+unary:		|  term
+			| PLUS unary
+			| DASH unary
+			| TILDE unary	
+			| AMPERSAND unary
+			| EXCLAMATION unary
+			| PLUS_PLUS unary
+			| DASH_DASH unary
+			| NEW unary
+			| DELETE unary
+		
+
 ## Terms
 
 ## Atoms
