@@ -202,22 +202,27 @@ _unary_:		|  _term_
 			| **new** _unary_
 			| **delete** _unary_
 		
-Binary operators obey precedence that is not expressed in the above grammar:
+Binary operators obey precedence that is not expressed in the above grammar.
+The following table includes each binary operator.
+Operators that appear in the same row have the same precedence.
+All operators on the same row have the specified associativity.
 
-Operator(s) | Associativity
+For operators that are not found in C, special notes provide some indication of what the operators mean.
+
+Operator(s) | Associativity | Special Notes
 ---- | ----
 **\*** **/** **%**  | left
 **+** **-** | left
-**<<** **>>** **>>>** | left
-**..** | left
-**<** **>** **>=** **<=** **!>** **!<** **!>=** **!<=** **<>** **<>=** **!<>** **!<>=** | left
-**==** **!=** **===** **!==** | left
+**<<** **>>** **>>>** | left | The **>>>** operator is an unsigned right shift, regardless of the type of the left hand operand.
+**..** | left | The result of the dot-dot operator is an vector of integers in the specified interval. Operands must have integral type.
+**<** **>** **>=** **<=** **!>** **!<** **!>=** **!<=** **<>** **<>=** **!<>** **!<>=** | left | The **!** (not) variants of each operator means the opposite of the corresponding operator without the exclamation. If either operand is a floating-point NaN, the positive operators report false. If either operand of the not operators is a NaN, then the operator reports true.
+**==** **!=** **===** **!==** | left | The **===** is identity, for pointer types to distinguish between a class-defined equality and an actual pointer compare. The **!==** operator is _not identical_.
 **&** | left
 **^** | left
 **\|** | left
 **&&** | left
 **\|\|** | left
-**new** **delete** | left
+**new** **delete** | left | Binary new and delete operators take a type expression and possible constructor as a unary **new** and **delete** would, but take a left-hand argument that is a _memory allocator_.
 
 ## Terms
 
