@@ -115,14 +115,27 @@ _looping_statement_:	| **while (** _expression_ **)** _statement_
  | Production
 ---- | ----
 _namespace_statement_:		| **namespace** _namespace_ **;**  
-_import_:	| **import** _identifier_ **=** _qualified_reference_ **;**
-		| **import** _qualfiied_reference_ **;**
+_import_:	| **import** [ _identifier_ **=** ] _qualified_reference_ **;**
 _namespace_:	| _dotted_name_ **:** _dotted_name_
 _qualified_reference_:	| _namespace_
    | _namespace_ **.** _identifier_
 _dotted_name_: | _identifier_
   | _dotted_name_ **.** _identifier_
 
+A _namespace statement_ may occur at the file level only.
+All objects in the file belong to the named namespace.
+
+You may import defined names from other namespaces through the _import statement_.
+An import statement always includes a qualified reference to a defined name.
+The named entity is either a namespace or a public defined identifier in that namespace.
+
+The form of a namespace is two sets of identifiers, separated by dots. 
+The set of identifiers to the left of the colon is the organization that defined the namespace.
+The identifiers to the right of the colon name the namespace with the hierarchy of namespaces that have been defined by that organization.
+
+The optional identifier and equal sign prefix in an import defines an alternate name for the symbol.
+
+See the section on [Visibility, Namespaces and Files](https://github.com/bobjervis/parasol/wiki) for a discussion of how namespaces and import statements interact.
 
 ## Expressions
 
