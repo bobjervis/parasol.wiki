@@ -1,3 +1,5 @@
+[Scopes and Definitions](https://github.com/bobjervis/parasol/wiki/Scopes-and-Definitions)
+
 # Program Structure
 
 A Parasol program describes a computation in an abstract machine.
