@@ -120,6 +120,8 @@ _import_:	| **import** _identifier_ **=** _qualified_reference_ **;**
 _namespace_:	| _dotted_name_ **:** _dotted_name_
 _qualified_reference_:	| _namespace_
    | _namespace_ **.** _identifier_
+_dotted_name_: | _identifier_
+  | _dotted_name_ **.** _identifier_
 
 
 ## Expressions
