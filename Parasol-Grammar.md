@@ -202,6 +202,22 @@ _unary_:		|  _term_
 			| **new** _unary_
 			| **delete** _unary_
 		
+Binary operators obey precedence that is not expressed in the above grammar:
+
+Operator(s) | Associativity
+---- | ----
+**\*** **/** **%**  | left
+**+** **-** | left
+**<<** **>>** **>>>** | left
+**..** | left
+**<** **>** **>=** **<=** **!>** **!<** **!>=** **!<=** **<>** **<>=** **!<>** **!<>=** | left
+**==** **!=** **===** **!==** | left
+**&** | left
+**^** | left
+**\|** | left
+**&&** | left
+**\|\|** | left
+**new** **delete** | left
 
 ## Terms
 
