@@ -150,47 +150,47 @@ _assignment_:	|  _conditional_
 			| _assignment_ **\*=** _assignment_
 			| _assignment_ **/=** _assignment_
 			| _assignment_ **%=**  _assignment_
-			| _assignment_ **&-** _assignment_
-			| _assignment_ **^-** _assignment_
+			| _assignment_ **&=** _assignment_
+			| _assignment_ **^=** _assignment_
 			| _assignment_ **\|=** _assignment_
 			| _assignment_ **<<=** _assignment_
 			| _assignment_ **>>=** _assignment_
 			| _assignment_ **>>>=** _assignment_
 _conditional_: |  _binary_
-			| _binary_ QUESTION_MARK expression COLON conditional
+			| _binary_ **?** expression **:** conditional
 _binary_:		|  unary
-			| _binary_ ASTERISK _binary_
-			| _binary_ SLASH _binary_
-			| _binary_ PERCENT _binary_
-			| _binary_ PLUS _binary_
-			| _binary_ DASH _binary_
-			| _binary_ LA_LA _binary_
-			| _binary_ RA_RA _binary_
-			| _binary_ RA_RA_RA _binary_
-			| _binary_ DOT_DOT _binary_
-			| _binary_ EQ_EQ _binary_
-			| _binary_ EXCLAMATION_EQ _binary_
-			| _binary_ EQ_EQ_EQ _binary_
-			| _binary_ EX_EQ_EQ _binary_
-			| _binary_ LEFT_ANGLE _binary_
-			| _binary_ RIGHT_ANGLE _binary_
-			| _binary_ RA_EQ _binary_
-			| _binary_ LA_EQ _binary_
-			| _binary_ LA_RA _binary_
-			| _binary_ LA_RA_EQ _binary_
-			| _binary_ EX_RA _binary_
-			| _binary_ EX_LA _binary_
-			| _binary_ EX_RA_EQ _binary_
-			| _binary_ EX_LA_EQ _binary_
-			| _binary_ EX_LA_RA _binary_
-			| _binary_ EX_LA_RA_EQ _binary_
-			| _binary_ AMPERSAND _binary_
-			| _binary_ CARET _binary_
-			| _binary_ VERTICAL_BAR _binary_
-			| _binary_ AMP_AMP _binary_
-			| _binary_ VBAR_VBAR _binary_
-			| _binary_ NEW _binary_
-			| _binary_ DELETE _binary_
+			| _binary_ **\** _binary_
+			| _binary_ **/** _binary_
+			| _binary_ **%**  _binary_
+			| _binary_ **+** _binary_
+			| _binary_ **-** _binary_
+			| _binary_ **<<** _binary_
+			| _binary_ **>>** _binary_
+			| _binary_ **>>>** _binary_
+			| _binary_ **..** _binary_
+			| _binary_ **==** _binary_
+			| _binary_ **!=** _binary_
+			| _binary_ **===** _binary_
+			| _binary_ **!==** _binary_
+			| _binary_ **<** _binary_
+			| _binary_ **>** _binary_
+			| _binary_ **>=** _binary_
+			| _binary_ **<=** _binary_
+			| _binary_ **<>** _binary_
+			| _binary_ **<>=** _binary_
+			| _binary_ **!>** _binary_
+			| _binary_ **!<** _binary_
+			| _binary_ **!>=** _binary_
+			| _binary_ **!<=** _binary_
+			| _binary_ **!<>** _binary_
+			| _binary_ **!<>=** _binary_
+			| _binary_ **&** _binary_
+			| _binary_ **^** _binary_
+			| _binary_ **|** _binary_
+			| _binary_ **&&** _binary_
+			| _binary_ **||** _binary_
+			| _binary_ **new** _binary_
+			| _binary_ **delete** _binary_
 unary:		|  term
 			| PLUS unary
 			| DASH unary
