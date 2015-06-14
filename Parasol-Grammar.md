@@ -159,7 +159,7 @@ _assignment_:	|  _conditional_
 _conditional_: |  _binary_
 			| _binary_ **?** expression **:** conditional
 _binary_:		|  unary
-			| _binary_ **\* ** _binary_
+			| _binary_ * _binary_
 			| _binary_ **/** _binary_
 			| _binary_ **%**  _binary_
 			| _binary_ **+** _binary_
