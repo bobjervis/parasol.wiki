@@ -144,53 +144,53 @@ See the section on [Visibility, Namespaces and Imports](https://github.com/bobje
 _expression_:	|  _assignment_
 			| _expression_ **,** _assignment_
 _assignment_:	|  _conditional_
-			| assignment EQUALS assignment
-			| assignment PLUS_EQ assignment
-			| assignment DASH_EQ assignment
-			| assignment ASTERISK_EQ assignment
-			| assignment SLASH_EQ assignment
-			| assignment PERCENT_EQ assignment
-			| assignment AMPERSAND_EQ assignment
-			| assignment CARET_EQ assignment
-			| assignment VERTICAL_BAR_EQ assignment
-			| assignment LA_LA_EQ assignment
-			| assignment RA_RA_EQ assignment
-			| assignment RA_RA_RA_EQ assignment
-conditional: |  binary
-			| binary QUESTION_MARK expression COLON conditional
-binary:		|  unary
-			| binary ASTERISK binary
-			| binary SLASH binary
-			| binary PERCENT binary
-			| binary PLUS binary
-			| binary DASH binary
-			| binary LA_LA binary
-			| binary RA_RA binary
-			| binary RA_RA_RA binary
-			| binary DOT_DOT binary
-			| binary EQ_EQ binary
-			| binary EXCLAMATION_EQ binary
-			| binary EQ_EQ_EQ binary
-			| binary EX_EQ_EQ binary
-			| binary LEFT_ANGLE binary
-			| binary RIGHT_ANGLE binary
-			| binary RA_EQ binary
-			| binary LA_EQ binary
-			| binary LA_RA binary
-			| binary LA_RA_EQ binary
-			| binary EX_RA binary
-			| binary EX_LA binary
-			| binary EX_RA_EQ binary
-			| binary EX_LA_EQ binary
-			| binary EX_LA_RA binary
-			| binary EX_LA_RA_EQ binary
-			| binary AMPERSAND binary
-			| binary CARET binary
-			| binary VERTICAL_BAR binary
-			| binary AMP_AMP binary
-			| binary VBAR_VBAR binary
-			| binary NEW binary
-			| binary DELETE binary
+			| _assignment_ **=** _assignment_
+			| _assignment_ **+=** _assignment_
+			| _assignment_ **-=** _assignment_
+			| _assignment_ **\*=** _assignment_
+			| _assignment_ **/=** _assignment_
+			| _assignment_ **%=**  _assignment_
+			| _assignment_ **&-** _assignment_
+			| _assignment_ **^-** _assignment_
+			| _assignment_ **\|=** _assignment_
+			| _assignment_ **<<=** _assignment_
+			| _assignment_ **>>=** _assignment_
+			| _assignment_ **>>>=** _assignment_
+_conditional_: |  _binary_
+			| _binary_ QUESTION_MARK expression COLON conditional
+_binary_:		|  unary
+			| _binary_ ASTERISK _binary_
+			| _binary_ SLASH _binary_
+			| _binary_ PERCENT _binary_
+			| _binary_ PLUS _binary_
+			| _binary_ DASH _binary_
+			| _binary_ LA_LA _binary_
+			| _binary_ RA_RA _binary_
+			| _binary_ RA_RA_RA _binary_
+			| _binary_ DOT_DOT _binary_
+			| _binary_ EQ_EQ _binary_
+			| _binary_ EXCLAMATION_EQ _binary_
+			| _binary_ EQ_EQ_EQ _binary_
+			| _binary_ EX_EQ_EQ _binary_
+			| _binary_ LEFT_ANGLE _binary_
+			| _binary_ RIGHT_ANGLE _binary_
+			| _binary_ RA_EQ _binary_
+			| _binary_ LA_EQ _binary_
+			| _binary_ LA_RA _binary_
+			| _binary_ LA_RA_EQ _binary_
+			| _binary_ EX_RA _binary_
+			| _binary_ EX_LA _binary_
+			| _binary_ EX_RA_EQ _binary_
+			| _binary_ EX_LA_EQ _binary_
+			| _binary_ EX_LA_RA _binary_
+			| _binary_ EX_LA_RA_EQ _binary_
+			| _binary_ AMPERSAND _binary_
+			| _binary_ CARET _binary_
+			| _binary_ VERTICAL_BAR _binary_
+			| _binary_ AMP_AMP _binary_
+			| _binary_ VBAR_VBAR _binary_
+			| _binary_ NEW _binary_
+			| _binary_ DELETE _binary_
 unary:		|  term
 			| PLUS unary
 			| DASH unary
