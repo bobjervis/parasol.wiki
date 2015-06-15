@@ -227,6 +227,36 @@ Operator(s) | Associativity | Special Notes
 
 ## Terms
 
+ | Production
+---- | ----
+_term_:	|	  _atom_
+			| _term_ **++**
+			| _term_ **--**
+			| _term_ **(**[ _parameter_list_ ] **)**
+			| _term_ **[** [ _expression_ ] **]** [ _value_initializer_list_ ]
+			| _term_ **[** _expression_ **:** [ _expression_ ] **]**
+			| _term_ **...**
+			| _term_ **.** _identifier_
+			| _term_ **. bytes**
+_value_initializer_list_: **{** [ _value_initializer_ [ **,** _value_initializer_ ] ... ] **}**
+_value_initializer_: |	  _assignment_
+
 ## Atoms
+
+ | Production
+---- | ----
+_atom_: |		  _identifier_
+			| _integer_
+			| _character_
+			| _string_
+			| _float_point_
+			| **this**
+			| **super**
+			| **true**
+			| **false**
+			| **null**
+			| **(** _expression_ **)**
+			| **class** _class_body_
+			| **function** _term_ [ _block_ ]
 
 ## Annotations
