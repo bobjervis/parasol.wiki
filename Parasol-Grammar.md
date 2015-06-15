@@ -269,7 +269,7 @@ _hex_digit_: | _digit_
  | **a** \| **b** \| **c** \| **d** \| **e** \| **f** \| **A** \| **B** \| **C** \| **D** \| **E** \| **F**
 _character_: | **'** _any_character_ **'**
  | **'** _escape_ **'**
-_string_" | **"** [ _any_character_ \| _escape_ ] ... **"**
+_string_: | **"** [ _any_character_ \| _escape_ ] ... **"**
 _escape_: | **\\a**
  | **\\b**
  | **\\f**
