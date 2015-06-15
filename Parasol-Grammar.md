@@ -232,7 +232,7 @@ Operator(s) | Associativity | Special Notes
 _term_:	|	  _atom_
 			| _term_ **++**
 			| _term_ **--**
-			| _term_ **(**[ _parameter_list_ ] **)**
+			| _term_ **(** [ _parameter_list_ ] **)**
 			| _term_ **[** [ _expression_ ] **]** [ _value_initializer_list_ ]
 			| _term_ **[** _expression_ **:** [ _expression_ ] **]**
 			| _term_ **...**
@@ -249,7 +249,7 @@ _atom_: |		  _identifier_
 			| _integer_
 			| _character_
 			| _string_
-			| _float_point_
+			| _floating_point_
 			| **this**
 			| **super**
 			| **true**
@@ -258,5 +258,29 @@ _atom_: |		  _identifier_
 			| **(** _expression_ **)**
 			| **class** _class_body_
 			| **function** _term_ [ _block_ ]
+_integer_: | _nonzero_ [ _digit_ ] ...
+ | **0** [ _octal_ ] ...
+ | **0x** _hex_digit_ [ _hex_digit_ ] ...
+_nonzero_: | **1** \| **2** \| **3** \| **4** \| **5** \| **6** \| **7** \| *8** \| **9**
+_digit_: | _nonzero_
+| **0**
+_octal_: | **0** \| **1** \| **2** \| **3** \| **4** \| **5** \| **6** \| **7**
+_hex_digit_: | _digit_
+ | **a** \| **b** \| **c** \| **d** \| **e** \| **f** \| **A** \| **B** \| **C** \| **D** \| **E** \| **F**
+_character_: | **'** _any_character_ **'**
+ | **'** _escape_ **'**
+_string_" | **"** [ _any_character_ \| _escape_ ] ... **"**
+_escape_: | **\\a**
+ | **\\b**
+ | **\\f**
+ | **\\n**
+ | **\\r**
+ | **\\t**
+ | **\\v**
+ | **\\0** _octal_
+ | **\\0x** _hex_digit_ [ _hex_digit_ ] ...
+ | **\\0X** _hex_digit_ [ _hex_digit_ ] ...
+ | **\\u** _hex_digit_ [ _hex_digit_ ] ...
+ | **\\U** _hex_digit_ [ _hex_digit_ ] ...
 
 ## Annotations
