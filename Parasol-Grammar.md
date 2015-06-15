@@ -238,7 +238,7 @@ _term_:	|	  _atom_
 			| _term_ **...**
 			| _term_ **.** _identifier_
 			| _term_ **. bytes**
-_value_initializer_list_: **{** [ _value_initializer_ [ **,** _value_initializer_ ] ... ] **}**
+_value_initializer_list_: | **{** [ _value_initializer_ [ **,** _value_initializer_ ] ... ] **}**
 _value_initializer_: |	  _assignment_
 
 ## Atoms
