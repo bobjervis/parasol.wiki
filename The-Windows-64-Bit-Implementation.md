@@ -5,7 +5,7 @@ Other versions of 64-bit Windows will probably work, but as of this writing only
 
 # Starting a Parasol Program
 
-In the current build of the runtime, your current working directory must be the one where you installed the folder from https://github.com/bobjervis/parasol/tree/master/Parasol.
+In the current build of the runtime, your current working directory must be the one where you installed the folder from https://github.com/bobjervis/parasol/tree/master.
 Running `bin\pc` will launch the runtime.
 The form of the command line is:
 
