@@ -25,3 +25,5 @@ Documentation is obviously almost non-existent as well, so expect to see more of
 [Installation and Setup](https://github.com/bobjervis/parasol/wiki/Installation-and-Setup)
 
 [Building and Testing](https://github.com/bobjervis/parasol/wiki/Building-and-Testing)
+
+[Project Diary](https://github.com/bobjervis/parasol/wiki/Project-Diary)
