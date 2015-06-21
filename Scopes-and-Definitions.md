@@ -18,3 +18,14 @@ There are three levels of visibility (leaving aside **protected** for the time b
 1. Namespace private. An unadorned symbol declaration has namespace private visibility. A symbol declared at file scope with namespace private visibility is visible to code in any file of the same namespace. A symbol declared in a class scope with namespace private visibility is visible to any code in the same namespace that can access the enclosing class name or an instance of that class.
 1. **private**. A private symbol must be explicitly declared private. Private symbols defined at file scope are only visible to code in the same file. Private symbols defined inside classes are visible only within the enclosing class body.
 
+An import statement creates an alias in one file for a public symbol defined in another namespace. This alias behaves as if it were declared to be private (thus imported symbols to one namespace can never be re-imported to another. Thus in the following example, the final import is not allowed:
+
+    namespace foo.com:bar;
+    import foo.com:sub.something;
+
+    namespace foo.com:sub;
+    public int something;
+
+    namespace foo.com:bad;
+    import foo.com:bar.something;
+
