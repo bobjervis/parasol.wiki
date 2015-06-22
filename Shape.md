@@ -15,3 +15,15 @@ So far, these classes have minimal implementations and are not related in any wa
 Whatever special recognition they receive is entirely hard-coded into the compiler.
 
 The current phase of the Parasol project finally entails getting real about how to build out shapes.
+
+# Shape Conformance
+
+One of the key design issues with arrays going back to the days of Pascal and beyond is the question of how well libraries can be built to handle various sizes and shapes of array.
+Pascal made the wrong choice by insisting that for arrays to be conformant (for Pascal meant that they could be passed as parameters to a function) they had to have not only the same element type, but the same size as well.
+C had such a weak notion of array as an entity that it was easy to write a conformant library.
+The only real problem is that the array wasn't self-describing so the programmer had to communicate the array size explicitly as a different parameter.
+And C still had the problem that for multi-dimensional arrays, you only got a free pass on the first one.
+
+Earlier languages such as Algol had gone to great lengths to record array dimension information at runtime to allow libraries to process arrays of arbitrary dimension and size.
+Of course, the array indexing code was not that fast because the runtime information had to be consulted at runtime.
+Such is the trade-off involved in dynamic array element calculation.
