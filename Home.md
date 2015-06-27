@@ -5,6 +5,8 @@ It was a research language designed to create distributed and parallel applicati
 The ALYS operating system was written in Parasol and was a full 32-bit multi-tasking kernel.
 It made extensive use of messages to communicate between services, exploiting Parasol's RPC feature. 
 
+You can read an old article about this version of Parasol at [Dr. Dobb's](http://www.drdobbs.com/tools/the-parasol-programming-language/184409086).
+
 Rapidly changing technology in the mid 1990's stranded ALYS and work on Parasol was suspended.
 
 In December, 2011, Bob resumed work on a parallel programming language and re-designed Parasol from the ground up.
