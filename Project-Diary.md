@@ -17,10 +17,12 @@ There's also a slew of analytic math libraries that will be needed at various po
 
 The idea is to write such libraries with an eye toward using the language features, so I need to study some of the more new-fangled algorithms to look for good candidates.
 
-Right now, I have a single very small scale unit test that basically reads (it fails):
+Right now, I have a single very small scale unit test that basically reads:
 
 `int[] a, b;`
 `b = -a;`
+
+Right now it fails.
 
 When I've figured out this little example, that will mean I have finished up much of the refactoring project.
 It will also give me more time to evaluate proof-of-concept projects.
