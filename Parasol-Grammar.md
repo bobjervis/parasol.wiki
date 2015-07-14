@@ -25,7 +25,6 @@ _statement_:	| _empty_statement_
     | _control_flow_statement_ 
 		| _import_  
     | _namespace_statement_
-_catch_clause_: | ( **catch (** _identifier_ _identifier_ **)** _block_ ) ...
 
 The statements of Parasol correspond closely to those of C++, Java and related languages.
 
@@ -73,6 +72,7 @@ _control_flow_statement_: | _if_statement_
 		| **return** [ _expression_ ] **;**  
 		| **throw** _expression_ **;**  
 		| **try** _block_ [ _catch_clause_ ] [ **finally** _block_ ]
+_catch_clause_: | ( **catch (** _identifier_ _identifier_ **)** _block_ ) ...
 
 ### If Statements
 
