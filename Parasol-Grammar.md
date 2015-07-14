@@ -72,7 +72,9 @@ The statements of a block are executed in sequence from first to last.
 A block also always defines a scope.
 All identifiers defined within a block are visible throughout the block.
 
-[Declarations](https://github.com/bobjervis/parasol/wiki/Parasol-Declarations)
+## Declarations
+
+See [Declarations](https://github.com/bobjervis/parasol/wiki/Parasol-Declarations)
 
 ## Control Flow
 
@@ -150,3 +152,7 @@ The identifiers to the right of the colon name the namespace with the hierarchy 
 The optional identifier and equal sign prefix in an import defines an alternate name for the symbol.
 
 See the section on [Visibility, Namespaces and Imports](https://github.com/bobjervis/parasol/wiki/Scopes-and-Definitions#visibility-namespaces-and-imports) for a discussion of how namespaces and import statements interact.
+
+## Expressions
+
+See [Expressions](https://github.com/bobjervis/parasol/wiki/Parasol-Expressions)
