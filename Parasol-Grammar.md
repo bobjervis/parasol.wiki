@@ -18,7 +18,7 @@ Note that the statements can include executable code expressions as well as decl
 
  | Production
 ---- | ----
-_statement_:	| _annotation base_statement_
+_statement_:	| [ _annotation_list_ ] _base_statement_
 _base_statement_: | _empty_statement_  
 		| _expression_statement_  
 		| _block_  
@@ -33,7 +33,14 @@ The statements of Parasol correspond closely to those of C++, Java and related l
 
  | Production
 ---- | ----
-_annotation_: | ( **@** _identifier_ [ **(** **)** ) ...
+_annotation_list_: | ( **@** _identifier_ [ **(** _expression_ **)** ] ) ...
+
+Annotations may be placed at the beginning of some statements.
+
+Note that the full role of annotations is not very extensively thought out.
+At present, the notion is that you can annotate statements that define an identifier and the annotations apply to the defined object.
+
+Whether annotations will be extended to be allowed on non-definition statements is an open question.
 
 ### Empty Statement
 
