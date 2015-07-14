@@ -18,7 +18,8 @@ Note that the statements can include executable code expressions as well as decl
 
  | Production
 ---- | ----
-_statement_:	| _empty_statement_  
+_statement_:	| _annotation base_statement_
+_base_statement_: | _empty_statement_  
 		| _expression_statement_  
 		| _block_  
 		| [ _visibility_ ]  _declaration_ 
@@ -27,6 +28,12 @@ _statement_:	| _empty_statement_
     | _namespace_statement_
 
 The statements of Parasol correspond closely to those of C++, Java and related languages.
+
+### Annotations
+
+ | Production
+---- | ----
+_annotation_: | ( **@** _identifier_ [ **(** **)** ) ...
 
 ### Empty Statement
 
@@ -136,4 +143,3 @@ The identifiers to the right of the colon name the namespace with the hierarchy 
 The optional identifier and equal sign prefix in an import defines an alternate name for the symbol.
 
 See the section on [Visibility, Namespaces and Imports](https://github.com/bobjervis/parasol/wiki/Scopes-and-Definitions#visibility-namespaces-and-imports) for a discussion of how namespaces and import statements interact.
-
