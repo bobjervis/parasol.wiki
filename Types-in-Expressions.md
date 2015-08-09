@@ -9,6 +9,10 @@ Because pointers can be used to alias memory, and because pointers can be cast t
 
 ## Type versus Class
 
+This note is mostly of interest to anyone trying to align the Parasol compiler code with the documentation that describes the syntax and semantics.
+The Parasol compiler type code is a mishmash that really needs to have a more comprehensive re-design at some future date. 
+This section describes what the compiler uses to describe expression and symbol types and how that relates to the abstract Parasol language semantics.
+
 The Parasol compiler uses a class hierarchy rooted at the `Type` class to represent the _type_ of an expression or defined symbol.
 This hierarchy distinguishes the following categories of Type (and Type Families):
 
@@ -37,6 +41,8 @@ So, a Typedef type includes a pointer to the actual named class.
 For example, in the following statement, the expression `int` from a formal perspective has `class` type and has a value which is the class named `int`:
 
 `   int x;`
+
+When the compiler takes the type expression part of the declaration and binds it to the symbol definition for `x`, having the Typedef object handy makes it easy to get the expression value.
 
 
 
