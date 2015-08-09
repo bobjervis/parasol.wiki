@@ -12,8 +12,7 @@ Because pointers can be used to alias memory, and because pointers can be cast t
 The Parasol compiler uses a class hierarchy rooted at the `Type` class to represent the _type_ of an expression or defined symbol.
 This hierarchy distinguishes the following categories of Type (and Type Families):
 
-* BuiltInType extends Type
-+ SIGNED_8
+* BuiltInType extends Type (`SIGNED_8`
 + SIGNED_16
 + SIGNED_32
 + SIGNED_64
