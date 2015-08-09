@@ -1,3 +1,9 @@
+# August 8th, 2015
+
+Back from vacation and posted back the vector-binary shift operators. This completes the basic unary and binary operators. What remains are all the various coercions, compound-assignment operators, vectorized function calls and complex operands (including side-effects). A lot of issues, but each one can be addressed in isolation. The hardest is probably the function overloading rules. They are plenty complicated as it is, and having to deal with partial vector operands, yikes.
+
+What about var? Var operations should be completely dynamic at run-time, including vectorization. Full implementation of variant hasn't even been written up as a work item yet, so it is a ways off. I'll deal with variant support for vector operands then.
+
 # July 1st, 2015
 
 I've been pursuing parallel paths the last week or more.
