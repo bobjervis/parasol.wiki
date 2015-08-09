@@ -25,6 +25,20 @@ Another way to look at this, however, makes the set of types described above loo
 
 * The `class` is the fundamental kind of object type. 
 All object types are in fact some kind of `class`. The built-in types are just a 'magical' set of classes that have special meaning to the compiler. In particular, the compiler makes numerous assumptions about the implementation of these classes.
+* Templates are compile-time abstractions. They do not exist at run-time. Instead, a generated `class`, the `TemplateInstanceType` does exist. Other than the ways in which the generated class is completed by its instance parameters, a template instance is just like any other class.
+* An `enum` declaration generates a `class` that includes the fields declared as part of the enum. In effect, each of the named enumeration variables is just a static instance of the generated `class`.
+* Functions are either stateless (most functions and methods) or are connected to a _closure_ (some nested functions). Parasol code written to manipulate pointers to nested functions (a popular idiom in many dynamic languages) must account for the possibility of closures. As a result, there is an abstract Function class that helps talk about these issues and has some implementation aspects that makes it almost a class.
+
+The Parasol compiler makes use of Typedef types.
+Typedef types are in fact the same type as the built-in type `CLASS_VARIABLE`.
+It is expedient for the compiler to annotate parse trees using Typedef types because most expressions that name a class occur in contexts where the named class is really important to have at hand. 
+So, a Typedef type includes a pointer to the actual named class.
+
+For example, in the following statement, the expression `int` from a formal perspective has `class` type and has a value which is the class named `int`:
+
+`   int x;`
+
+
 
 
 ## Overloaded Definitions
