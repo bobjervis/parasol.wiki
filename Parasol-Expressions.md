@@ -86,6 +86,10 @@ Operator(s) | Associativity | Special Notes
 **new** **delete** | left | Binary new and delete operators take a type expression and possible constructor as a unary **new** and **delete** would, but take a left-hand argument that is a _memory allocator_.
 **=** **+=** **-=** **\*=** **/=** **%=** **&=** **^=** **\|=** **<<=** **>>=** **>>>=** | right | The **>>>=** operator is a shift-assignment in which the left-hand operand does an unsigned right shift in-place, even if the integral type on the left is signed.
 
+For an explanation of how types are assigned to expressions, see:
+
+[Types in Expressions](https://github.com/bobjervis/parasol/wiki/Types-in-Expressions)
+
 # Terms
 
  | Production
