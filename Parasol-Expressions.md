@@ -84,7 +84,7 @@ Operator(s) | Associativity | Special Notes
 **&&** | left
 **\|\|** | left
 **new** **delete** | left | Binary new and delete operators take a type expression and possible constructor as a unary **new** and **delete** would, but take a left-hand argument that is a _memory allocator_.
-**=** **+=** **-=** **\*=** **/=** **%=** **&=** **^=** **\|=** **<<=** **>>=** **>>>=** | right | The **>>>=** operator is a shift-assignment in which the left-hand operand does an unsigned right shift in-place, even if the integral tpye on the left is signed.
+**=** **+=** **-=** **\*=** **/=** **%=** **&=** **^=** **\|=** **<<=** **>>=** **>>>=** | right | The **>>>=** operator is a shift-assignment in which the left-hand operand does an unsigned right shift in-place, even if the integral type on the left is signed.
 
 # Terms
 
