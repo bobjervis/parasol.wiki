@@ -5,6 +5,7 @@
 _declaration_: | 	  _object_declaration_
     | _class_declaration_
     | _enum_declaration_
+    | _flags_declararion_
     | _function_declaration_
     | _abstract_function_declaration_
     | _constructor_
@@ -40,6 +41,7 @@ The initial expression declares the type of each initializer identifier.
 ---- | ----
 _class_declaration_: | 	[ _qualifiers_ ] ... **class** _identifier_ _class_body_
 _class_body_: | [ _template_ ] [ _base_ ] [ _implements_list_ ] _block_
+_base_: | **extends** _expression_
 
 A class declaration defines the identifier as a class name.
 The class body includes whether the class is a template class (if the template part is included), has a base class (if the base part is included) or implements any interfaces (if the interfaces list is included).
@@ -56,6 +58,18 @@ _enum_:	|	 _identifier_ [ _parameter_list_ ]
 
 An enum declaration defines the identifier of an enum class.
 If a enumeration declaration includes statements after the list of enumerated values, those statements define the members and methods of the enum class.
+
+## Flags
+
+ | Production
+---- | ----
+_flags_declaration_: | [ _qualifiers_ ] ... **flags** _identifier_ [ _base_ ] **{** [ _flag_ [ **,** _flag_ ] ... ] **}**
+_flag_: | _identifier_
+
+A flags declaration defines the identifier of a flags class.
+The list of flag values are each assigned one bit, up to 64 in number.
+
+Each instance of a flags class contains enough bits to hold all the defined flags for the class.
 
 ## Function Definitions
 
