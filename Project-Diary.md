@@ -1,6 +1,24 @@
+# August 30th, 2015
+
+I got simple Linear Regression checked in yesterday. 
+I had to get the add-reduce operator implemented as well as mixed shaped/scalar operations (so now you can add 5 to each element of a vector with a simple 'v + 5' expression).
+The LinearRegression class also exposed some bugs in template code generation as well as some basic holes in floating-point generation.
+
+I still have to implement vectorized function calls, vector assignment operators, vectorized conditional and loop statements and vector coercions to get the core vector functions implemented.
+That's still a fair amount of work remaining.
+Nonetheless, it feels like the hardest problems are solved (other than maybe vectorized function calls).
+Vector coercions are just a gazillion special cases, no one of which is particularly hard.
+
+I'm starting to think about the shape of the roadmap past the current work items.
+There are so many pieces I want to implement that it's hard to pick what to do next.
+
 # August 8th, 2015
 
-Back from vacation and posted back the vector-binary shift operators. This completes the basic unary and binary operators. What remains are all the various coercions, compound-assignment operators, vectorized function calls and complex operands (including side-effects). A lot of issues, but each one can be addressed in isolation. The hardest is probably the function overloading rules. They are plenty complicated as it is, and having to deal with partial vector operands, yikes.
+Back from vacation and posted back the vector-binary shift operators. 
+This completes the basic unary and binary operators. 
+What remains are all the various coercions, compound-assignment operators, vectorized function calls and complex operands (including side-effects). 
+A lot of issues, but each one can be addressed in isolation. The hardest is probably the function overloading rules. 
+They are plenty complicated as it is, and having to deal with partial vector operands, yikes.
 
 What about var? Var operations should be completely dynamic at run-time, including vectorization. Full implementation of variant hasn't even been written up as a work item yet, so it is a ways off. I'll deal with variant support for vector operands then.
 
