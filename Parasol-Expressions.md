@@ -50,7 +50,7 @@ _binary_:		|  _unary_
 			| _binary_ **\|** _binary_
 			| _binary_ **&&** _binary_
 			| _binary_ **\|\|** _binary_
-			| _binary_ **new** _binary_
+			| _binary_ **new** [ _placement_ ] _binary_
 			| _binary_ **delete** _binary_
 _unary_:		|  _term_
 			| **+** _unary_
