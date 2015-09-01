@@ -52,7 +52,7 @@ The block defines the contents of the class, both members and methods.
  | Production
 ---- | ----
 _enum_declaration_:	| [ _qualifiers_ ] ... **enum** _identifier_ **{** _enum_body_ **}**
-_enum_body_:		| _enum_ [ **,** _enum_ ] ... [ **;** [ statement ] ... ]
+_enum_body_:		| _enum_ [ **,** _enum_ ] ... [ **,** ] [ **;** [ statement ] ... ]
 _enum_:	|	 _identifier_ [ _parameter_list_ ]
 			
 
@@ -63,7 +63,7 @@ If a enumeration declaration includes statements after the list of enumerated va
 
  | Production
 ---- | ----
-_flags_declaration_: | [ _qualifiers_ ] ... **flags** _identifier_ [ _base_ ] **{** [ _flag_ [ **,** _flag_ ] ... ] **}**
+_flags_declaration_: | [ _qualifiers_ ] ... **flags** _identifier_ [ _base_ ] **{** [ _flag_ [ **,** _flag_ ] ... ] [ **,** ] **}**
 _flag_: | _identifier_
 
 A flags declaration defines the identifier of a flags class.
