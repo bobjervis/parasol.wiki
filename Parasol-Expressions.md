@@ -53,6 +53,7 @@ _binary_:		|  _unary_
 			| _binary_ **new** [ _placement_ ] _binary_
 			| _binary_ **delete** _binary_
 _unary_:		|  _term_
+ | _reduction_
 			| **+** _unary_
 			| **-** _unary_
 			| **~** _unary_
@@ -63,6 +64,7 @@ _unary_:		|  _term_
 			| **new** [ _placement_ ] _unary_
 			| **delete** _unary_
 _placement_:		| **(** _expression_ **)**
+_reduction_: | **+=** _unary_
 
 Binary operators obey precedence that is not expressed in the above grammar.
 The following table includes each binary operator.
