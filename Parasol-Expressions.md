@@ -60,9 +60,10 @@ _unary_:		|  _term_
 			| **!** _unary_
 			| **++** _unary_
 			| **--**_unary_
-			| **new** _unary_
+			| **new** [ _placement_ ] _unary_
 			| **delete** _unary_
-		
+_placement_:		| **(** _expression_ **)**
+
 Binary operators obey precedence that is not expressed in the above grammar.
 The following table includes each binary operator.
 Operators that appear in the same row have the same precedence.
