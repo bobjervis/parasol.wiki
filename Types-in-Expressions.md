@@ -47,5 +47,56 @@ When the compiler takes the type expression part of the declaration and binds it
 
 
 
+## Vectorization
+
+Parasol supports arrays as first-class objects.
+
+Other than for reduction operators, discussed below, the operands of any operator may be _shaped_ objects of any scalar type that could appear in the same position in the expression.
+
+For example:
+
+    int[] x;
+    double[] y;
+    double[] z;
+
+    z = 3 * y + x;
+
+In the above expression, the sub-expression **3 * y** is valid. 
+The value of this expression is the **double[]** product of each element of y and the constant 3.
+Note that the addition is then the sum of the first array and the array of **int**'s **x**, after it has been converted to **double**.
+
+For function calls, any argument expression may be a _shaped_ object whose element type would correctly apply to an overloaded definition of that function.
+
+For example:
+
+    int f(double);
+    double[] x, y;
+
+    x = f(y);
+
+### Reduction Operators
+
+Parasol supports a unary version of the add-assignment operator (**+=**).
+Support for the remaining assignment operators as unary operators will be added.
+
+The operand of a reduction operator must be a _shaped_ object whose element type is valid for the operator. Thus, for example, the **+=** operator may be applied to an array of **int** or **double** objects, but not **boolean**.
+
+The resulting type of the reduction expression is the element type of the array.
+The value is computed as if an expression with each element of the array separated by an instance of the corresponding binary operator were there.
+
+Thus, in the following code:
+
+    float[] f;
+    ...
+    float sum = +=f;
+
+If the array f has, say three elements, then the +=f expression is the same as:
+
+    float sum = f[0] + f[1] + f[2];
+
+Note that unlike this, compile time expression, the reduction operator composes the (in this case) sum with the actual number of elements given.
+
+The order in which element values are evaluated is unspecified.
+A Parasol implementation may choose to implement this code as a simple for-loop, a multi-threaded parallel loop or even using special vector hardware, if that is available.
 
 ## Overloaded Definitions
