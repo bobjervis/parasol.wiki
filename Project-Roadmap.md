@@ -29,6 +29,16 @@ This phase used the byte-code compiler to create a native Intel 64-bit code gene
 From the beginning I've wanted Parasol to support vector operations natively.
 The initial implementation is intended to be functional, but not especially performant.
 
+## Miscellaneous Cleanup (Feature)
+
+### Scanner
+
+The tokenization logic is generally complete.
+The only issue that remains is to review the extended Unicode code pages and make some decisions about tokenization of alternate letter glyphs (half-width/double-width), alternate digits (e.g. Arabic), extended white space (e.g. zero-width, non-breaking space, etc.).
+
+### Parser
+
+
 # Future Work
 
 ## Debugger (Tools) 
