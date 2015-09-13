@@ -40,6 +40,13 @@ In some cases, the tokenization and parsing work is already done, but later phas
 The tokenization logic is generally complete.
 The only issue that remains is to review the extended Unicode code pages and make some decisions about tokenization of alternate letter glyphs (half-width/double-width), alternate digits (e.g. Arabic), extended white space (e.g. zero-width, non-breaking space, etc.).
 
+#### Digits
+
+In addition to the ascii digits (\u30 - \u39), the full-width ascii digits (\uff10 - \uff19), the common indic digits (\ua830 - \ua839), Arabic digits (\u660- \u669 and \u6f0 - \u6f9), Thai digits (\ue50 - \ue59) and others from the following list should be accepted as digit strings for the purpose of recognizing (at least) integer values: [Unicode digit code points](http://www.fileformat.info/info/unicode/category/Nd/list.htm).
+
+The intention is to accept any digit forms that fall into a full decimal representation, as classified by the Unicode consortium).
+Systems such as Roman numerals, for which special numeric codes do exist, fall outside this (already quite numerous) set of digit characters.
+
 ### Parser
 
 #### try/catch/finally plus throw
