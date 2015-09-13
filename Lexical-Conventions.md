@@ -4,11 +4,15 @@ With a handful of exceptions, white space has no effect on tokenization other th
 
 Text may appear in any encoding, but the following documentation assumes some form of Unicode.
 If your compiler does not support Unicode, it must describe how its supported character set is mapped to Unicode.
-Parasol only assigns special meaning to Unicode characters in the 7-bit US-ASCII character range.
-Currently all other Unicode characters are treated as identifier characters, allowing you to use extended alphabets and ideographs in your identifiers.
+Parasol assigns special meaning to most of the characters in the ASCII (\u00 - \u7f) range.
+Unicode characters that lie outside that range and which are classified as letters or decimal digits may be used in identifiers, numeric constants.
+Unicode white space characters may be used as white space.
+The exact set of characters which are so classified does vary from revision to revision of Unicode.
+Currently the Parasol compiler is targeting the Unicode 8.0 version of the specification.
 
-Use of Unicode code points that are classified as white space, digits or otherwise might share a glyph with an ASCII character is unwise.
-Future revisions of this language specification may re-classify extended Unicode code points.
+The goal is to provide non-English speaking programmers with facilities that make their own source code more readable to them.
+Within the constraints of the character set that it supports, a Parasol compiler must allow combinations that would be confusing to a human reader (such as mixing ASCII digits with Thai digits in the same numeric constant).
+Digits from any valid code point range can be used in Parasol decimal fractions, even though the decimal point (.), exponent (e or E) and exponent sign (+ or -) are restricted to the ASCII characters.
 
 ## Identifiers
 
