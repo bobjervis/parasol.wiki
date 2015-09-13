@@ -31,6 +31,10 @@ The initial implementation is intended to be functional, but not especially perf
 
 ## Miscellaneous Cleanup (Feature)
 
+Note that in the following, I lay out the changes by compilation phase, even though some of the features requires changes in multiple phases.
+The breakdown is intended to show how the existing code needs to be extended.
+In some cases, the tokenization and parsing work is already done, but later phases block any usefulness.
+
 ### Scanner
 
 The tokenization logic is generally complete.
@@ -38,6 +42,115 @@ The only issue that remains is to review the extended Unicode code pages and mak
 
 ### Parser
 
+#### try/catch/finally plus throw
+
+The primary missing parsing code is around the **try**/**catch** and *8throw** statements.
+
+#### Class Name Aliases (i.e. C/C++ style typedef's)
+
+There is also no way to currently say:
+
+    class T1 = T2;
+
+or
+
+    class T1 = T2<A1>;
+
+These would mean that T1 is an alias for the right-hand argument.
+
+#### Aggregate Initializers
+
+The parser also does not recognize array or class initializers. The syntax here should be very similar to JSON (except that I probably won't allow quotation marks around member names in initializers.
+
+#### Interfaces
+
+The parser does not recognize **implements** clauses and **interface** declarations.
+
+### Type analysis
+
+#### catch and throw
+
+The compiler must recognize a built-in Exception class (to which all catch and throw operands must belong).
+
+#### Class Name Aliases
+
+The compiler must recognize the construct and appropriately annotate the definitions.
+Note that class names are regarded as compile-time constants, so aliases cannot be renamed at runtime.
+
+One can imagine some pretty wild dynamic typing that could result if this were allowed.
+These extensions, however, are not in the immediate plan as they stress the runtime in ways that are not the top priority.
+
+#### Aggregate Initializers
+
+The sub-expressions of such initializers must be validated and tagged with the correct types.
+
+#### Interfaces
+
+The **implements** clauses must be checked for correct references and the **interface** definitions must be validated and tagged.
+
+Symbol table entries must be created for interfaces.
+
+#### Reductions
+
+Operator-based reductions are partially implemented.
+Vector reductions overload the slash operator (in homage to APL) with a boolean vector on the left and a compatibly shaped right-hand vector.
+The result is the subset of elements of the right-hand vector that correspond to a true element of the left-hand vector.
+
+#### Nested Functions
+
+The parser allows nested functions, including anonymous functions.
+There is no code that validates references to local variables, so a nested function can make a reference to an outer variable, but the generated code will be incorrect.
+The type analysis phase must recognize these situations.
+
+The plan would be to allow for such references (anonymous functions get particularly emasculated if you can't make such references).
+The plan is to allow for automatic generation of closures, with some impositions on the programmer to explicitly delete a closure when it is no longer needed.
+Garbage collecting closures gets really messy, but then the whole business of nested functions can get nasty even without garbage collection as a requirement.
+
+#### Reflection
+
+In order for reflection to work, the type analysis needs to recognize class object references and to properly handle method calls.
+
+#### eval
+
+While the semantics of **eval** are problematic, the goal is to support some variation of run-time eval to allow arbitrary embedding of plug-ins via source code directly into the run-time.
+
+### Code Generation
+
+#### try/catch/finally and throw
+
+The basic exception table format and stack walking logic is already implemented for hardware exceptions.
+
+What remains is to generate new exception table entries for **try** and **finally** clauses, along with generating the **throw** call.
+
+#### Aggregate Initializers
+
+The code to generate run-time fixups is partially implemented (for string values).
+This must be filled out to handle references to static variables.
+
+Some decision also has to be made about the exact sequence of initializations, since having to copy an aggregate initializer at runtime seems excessively expensive and largely pointless.
+However, the semantics of initialization declare that initializers within a file are carried out in declaration order, so anywhere above an initializer expression in a source file, the value of the variable must behave as if it is not yet initialized.
+Something needs to be done to allow a compiler to hoist compile=time constant initializers above runtime evaluations.
+
+#### Interfaces
+
+The code for interface vtables must be written and code to generate thunks to map interfaces to the underlying class object.
+
+#### Reductions
+
+Obviously, this operator would have code generation implications.
+
+#### Nested Functions
+
+Knowing when closures are needed and doing the right thing for them for them is necessary.
+Also, knowing when a simple display could do the trick is needed as well.
+
+#### Reflection
+
+The main problem here is generating a copy of the symbol table into a PXI, so that the information is available at runtime.
+
+#### eval
+
+Much of the infrastructure of eval is in place as part of the normal compile and launch sequence, so the primary issue that must be resolved is to make the outer-program symbol table available to the inner-program compilation.
 
 # Future Work
 
