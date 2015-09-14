@@ -17,7 +17,10 @@ Digits from any valid code point range can be used in Parasol decimal fractions,
 ## Identifiers
 
 An identifier is a sequence of one or more characters beginning with a letter or underline character.
-Subsequent characters may be letters, digits or underlines.
+Subsequent characters may be letters, decimal number or underlines.
+A letter is any Unicode code point whose General Category is some form of Letter.
+A decimal number is any Unicode code point whose General Category is Decimal_Number.
+The current Parasol compiler uses the [Unicode,  Version 8 Standard](http://www.unicode.org/versions/Unicode8.0.0/).
 
 An identifier can be of any length and all characters are significant.
 
