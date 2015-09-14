@@ -41,6 +41,7 @@ The following identifiers are treated as keywords and may not appear as normal i
 * break
 * bytes
 * case
+* catch
 * class
 * continue
 * default
@@ -50,11 +51,16 @@ The following identifiers are treated as keywords and may not appear as normal i
 * enum
 * extends
 * false
+* final
+* finally
+* flags
 * for
 * function
 * if
 * implements
 * import
+* lock
+* monitor
 * namespace
 * new
 * null
@@ -66,7 +72,9 @@ The following identifiers are treated as keywords and may not appear as normal i
 * super
 * switch
 * this
+* throw
 * true
+* try
 * while
 
 ## Annotations
