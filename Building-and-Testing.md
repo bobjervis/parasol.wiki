@@ -6,6 +6,27 @@ The Eclipse project is set up so that you should not submit any of the .o files,
 
 When a port of the runtime to Linux is undertaken (it's one of the outstanding tickets), the build get a little more complicated.
 
+## SectionType and ByteCodes enums
+
+These two enums are actually defined in the Parasol sources.
+The corresponding C++ header file (parasol_enums.h) is built from the Parasol sources using the following command:
+
+    bin\pc src/util/genHeader.p compiler/main.p runtime/Parasol/parasol_enums.h
+
+This **genHeader.p** script will parse the compiler sources, extract declarations marked with the @Header annotation and writes them using C++ syntax. 
+Each enum member is ritten with a prefix given in the @Header annotation.
+For example, in src/lib/pxi.p, the SectionType declaration looks like:
+
+    @Header("ST_")
+    enum SectionType {
+
+If you omit the argument entirely, each enum member will have the prefix "<null>" attached. 
+This is a bug.
+The @Header annotation with no argument should be equivalent to @Header("").
+
+Currently, you cannot annotate a class declaration with a @Header annotation.
+The intention is to extend this in the future, in particular to facilitate the implementation of exception handling (since at least some exception handling code has to be written in C++).
+
 # Building the Parasol.pxi Runtime
 
 The script **bin\rebuild** will build a new pxi file and test it.
