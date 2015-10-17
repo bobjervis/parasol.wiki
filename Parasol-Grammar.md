@@ -64,13 +64,19 @@ When the statement is executed, the expression is evaluated.
 
  | Production
 ---- | ----
-_block_: | **{** [ _statement_ ] ... **}**
+_block_: | [ _lock_prefix_ ] **{** [ _statement_ ] ... **}**
+_lock_prefix_: | **lock** **(** _expression_ **)**
 
 A _block_ is a sequence of zero or more statements enclosed in curly braces.
 The statements of a block are executed in sequence from first to last.
 
 A block also always defines a scope.
 All identifiers defined within a block are visible throughout the block.
+
+A lock prefix on a block specifies an lvalue expression of type Lock.
+If present, the block is performed while holding the specified Lock object.
+If multiple threads attempt to execute locked blocks that designate the same Lock object,
+only one thread will enter a locked block at a time.
 
 ## Declarations
 
@@ -87,6 +93,7 @@ _control_flow_statement_: | _if_statement_
 		| **continue ;**  
 		| **return** [ _expression_ ] **;**  
 		| **throw** _expression_ **;**  
+  | **monitor** **(** _expression_ **)** _statement_
 		| **try** _block_ [ _catch_clause_ ] [ **finally** _block_ ]
 _catch_clause_: | ( **catch (** _identifier_ _identifier_ **)** _block_ ) ...
 
