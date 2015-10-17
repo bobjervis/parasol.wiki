@@ -5,7 +5,7 @@ With a handful of exceptions, white space has no effect on tokenization other th
 Text may appear in any encoding, but the following documentation assumes some form of Unicode.
 If your compiler does not support Unicode, it must describe how its supported character set is mapped to Unicode.
 Parasol assigns special meaning to most of the characters in the ASCII (\u00 - \u7f) range.
-Unicode characters that lie outside that range and which are classified as letters or decimal digits may be used in identifiers, numeric constants.
+Unicode characters that lie outside that range and which are classified as letters or decimal digits may be used in identifiers and numeric constants.
 Unicode white space characters may be used as white space.
 The exact set of characters which are so classified does vary from revision to revision of Unicode.
 Currently the Parasol compiler is targeting the Unicode 8.0 version of the specification.
@@ -31,7 +31,7 @@ Between grave accents, backslash may appear as an escape and the resulting chara
 
 Identifiers enclosed in grave accent characters that are lexically identical to unenclosed identifiers are treated as the same identifier.
 
-An unescaped newline character may not appear within an escaped identifier.
+An un-escaped newline character may not appear within an escaped identifier.
 
 ### Keywords
 
@@ -150,22 +150,27 @@ A floating point number with a type specifier (letter f) has float type and must
 
 A sequence of one or more decimal digits beginning with a non-zero digits is a _decimal integer_.
 The value of the constant is the decimal value of the digits.
+Any extended Unicode decimal digit character is allowed and is interpreted according to the value assigned it in the Unicode version 8.0 specification.
 
 ### Hexadecimal Integers
 
-A sequence of one or more hexadecimal digits (0-9, a-f or A-F) preceded by a 0x is a _hexadecimal integer_.
+A sequence of one or more hexadecimal digits (0-9, a-f or A-F) preceded by a 0x or 0X is a _hexadecimal integer_.
 The value of the constant is the value of the digits following the 0x in the hexadecimal number system.
+While the letters of a hexadecimal digit string are constrained to the ASCII range, digit characters can be any Unicode version 8.0 decimal digit and is interpreted according to the value assigned it in the specification.
 
 ### Octal Integers
 
 A sequence of one or more octal digits (0-7) beginning with a zero digit is an _octal integer_.
 The value of the constant is the value of the digits in octal number system.
+Any extended Unicode decimal digit character whose value is between 0 and 7, inclusive, is allowed and is interpreted according to the value assigned it in the Unicode version 8.0 specification.
+
 
 ### Floating Point Numbers
 
 A sequence of two or more decimal digits with a period (decimal point) contained between two of the digits followed by an optional exponent and/or an optional type specifier is a _floating point number_.
 An exponent is the letter **e** or **E** followed by an optional plus (+) or minus (-) sign and one or more decimal digits.
 A type specifier is the letter **f** or **F**.
+Any extended Unicode decimal digit character is allowed and is interpreted according to the value assigned it in the Unicode version 8.0 specification.
 
 ## String Literals
 
@@ -232,7 +237,7 @@ A block comment without a closing */ pair within the same file is an error.
 
 ## White Space
 
-Space, horizontal tab, form feed, newline or carriage return characters are collectively termed _white space_.
+Any Unicode white space character, horizontal tab, form feed, newline or carriage return characters are collectively termed _white space_.
 
 Any amount of white space can appear between two tokens, with a few exceptions described below.
 
@@ -254,7 +259,7 @@ The less-than (<) and greater-than (>) tokens may appear as binary comparison op
 In order for these tokens to be interpreted as operators, they must appear with white space immediately preceding them.
 If no white space precedes these tokens, they are assumed to be angle brackets enclosing template parameters.
 
-Unlike C++ or Java, for example, Parasol has no restrictions on declaration order, cannot determine whether a given identifier is a type name at parse time, and so cannot disambiguate between comparison operators and template expressions.
+Unlike C++ or Java, for example, Parasol has no restrictions on declaration order, cannot determine whether a given identifier is a type name at parse time, and so cannot in all cases disambiguate between comparison operators and template expressions.
 
 The increment (++) or decrement (\-\-) operators may appear as either prefix or suffix operators.
 In contexts where two expressions may appear adjacent, increment or decrement operators must be preceded by white space to be treated as prefix operators for the second expression.
