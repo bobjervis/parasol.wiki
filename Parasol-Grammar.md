@@ -94,8 +94,8 @@ _control_flow_statement_: | _if_statement_
 		| **return** [ _expression_ ] **;**  
 		| **throw** _expression_ **;**  
   | **monitor** **(** _expression_ **)** _statement_
-		| **try** _block_ [ _catch_clause_ ] [ **finally** _block_ ]
-_catch_clause_: | ( **catch (** _identifier_ _identifier_ **)** _block_ ) ...
+		| **try** _statement_ [ _catch_clause_ ] [ **finally** _statement_ ]
+_catch_clause_: | ( **catch (** _identifier_ _identifier_ **)** _statement_ ) ...
 
 ### If Statements
 
