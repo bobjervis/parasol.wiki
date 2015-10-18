@@ -39,13 +39,26 @@ The initial expression declares the type of each initializer identifier.
 
  | Production
 ---- | ----
-_class_declaration_: | 	[ _qualifiers_ ] ... **class** _identifier_ _class_body_
+_class_declaration_: | 	[ _qualifiers_ ] ... _class_core_declaration_
+_class_core_declaration_: | **class** _identifier_ _class_body_
+ | **class** _identifier_ [ **=** _expression_ ] **;**
 _class_body_: | [ _template_ ] [ _base_ ] [ _implements_list_ ] _block_
 _base_: | **extends** _expression_
 
 A class declaration defines the identifier as a class name.
 The class body includes whether the class is a template class (if the template part is included), has a base class (if the base part is included) or implements any interfaces (if the interfaces list is included).
 The block defines the contents of the class, both members and methods.
+
+A simple class declaration that uses an initializer expression does not declare a new type.
+Instead the declared identifier has _the same class_ as the initializer expression.
+
+A class declaration with neither a class body nor an initializer is a class-valued variable object.
+Currently, this form of declaration is not well supported.
+Eventually, when the symbol table is fully generated at run-time, objects of this type will appear in the symbol table information.
+
+In addition, at some future date, a class object such as this can be used in a manner similar to a **var** object.
+Essentially, this will expand the ways in which dynamic code can be generated.
+It may well be possible to produce better code than **var** variables might, because the code can be generated _at the time of processing_ when the precise class value is known.
 
 ## Enums
 
