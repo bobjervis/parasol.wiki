@@ -94,8 +94,7 @@ _control_flow_statement_: | _if_statement_
 		| **return** [ _expression_ ] **;**  
 		| **throw** _expression_ **;**  
   | **monitor** **(** _expression_ **)** _statement_
-		| **try** _statement_ [ _catch_clause_ ] ... [ **finally** _statement_ ]
-_catch_clause_: | ( **catch (** _expression_ _identifier_ **)** _statement_ ) ...
+ | _try_statement_
 
 ### If Statements
 
@@ -132,6 +131,13 @@ _looping_statement_:	| **while (** _expression_ **)** _statement_
 		| **for (** [ _expression_ ] **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
 		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
 		| **for (** _expression identifier_ **=** _expression_ **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
+
+### Try Statements
+
+ | Production
+---- | ----
+_try_statement_:		| **try** _statement_ [ _catch_clause_ ] ... [ **finally** _statement_ ]
+_catch_clause_: | ( **catch (** _expression_ _identifier_ **)** _statement_ ) ...
 
 ## Namespaces
 
