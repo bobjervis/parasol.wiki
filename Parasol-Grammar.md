@@ -73,10 +73,10 @@ The statements of a block are executed in sequence from first to last.
 A block also always defines a scope.
 All identifiers defined within a block are visible throughout the block.
 
-A lock prefix on a block specifies an lvalue expression of type Lock.
-If present, the block is performed while holding the specified Lock object.
-If multiple threads attempt to execute locked blocks that designate the same Lock object,
-only one thread will enter a locked block at a time.
+A lock prefix on a block specifies an lvalue expression of a monitor object.
+If present, the block is performed while holding the specified monitor object.
+If multiple threads attempt to execute locked blocks that designate the same monitor object,
+only one thread will enter one of the locked blocks at a time.
 
 ## Declarations
 
