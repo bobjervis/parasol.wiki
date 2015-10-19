@@ -44,18 +44,6 @@ The tokenization logic is generally complete.
 
 The primary missing parsing code is around the **try**/**catch** and *8throw** statements.
 
-#### Class Name Aliases (i.e. C/C++ style typedef's)
-
-There is also no way to currently say:
-
-    class T1 = T2;
-
-or
-
-    class T1 = T2<A1>;
-
-These would mean that T1 is an alias for the right-hand argument.
-
 #### Aggregate Initializers
 
 The parser also does not recognize array or class initializers. The syntax here should be very similar to JSON (except that I probably won't allow quotation marks around member names in initializers.
