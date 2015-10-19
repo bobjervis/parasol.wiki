@@ -93,7 +93,6 @@ _control_flow_statement_: | _if_statement_
 		| **continue ;**  
 		| **return** [ _expression_ ] **;**  
 		| **throw** _expression_ **;**  
-  | **monitor** **(** _expression_ **)** _statement_
  | _try_statement_
 
 ### If Statements
