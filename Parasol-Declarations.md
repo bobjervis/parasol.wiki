@@ -4,6 +4,7 @@
 ---- | ----
 _declaration_: | 	  _object_declaration_
     | _class_declaration_
+    | _monitor_declaration_
     | _enum_declaration_
     | _flags_declararion_
     | _function_declaration_
@@ -59,6 +60,19 @@ Eventually, when the symbol table is fully generated at run-time, objects of thi
 In addition, at some future date, a class object such as this can be used in a manner similar to a **var** object.
 Essentially, this will expand the ways in which dynamic code can be generated.
 It may well be possible to produce better code than **var** variables might, because the code can be generated _at the time of processing_ when the precise class value is known.
+
+## Monitors
+
+ | Production
+---- | ----
+_monitor_declaration_: | **monitor** _identifier_ _block_
+ | **monitor** _identifier_ **;**
+
+A monitor declaration defines the identifier of a monitor object.
+The optional block may contain declarations of any number of contained member objects.
+A monitor object may be locked by using a **lock** statement that designates a monitor object.
+Once locked, the code within the body of the **lock** statement may reference the members of the monitor.
+In addition, there are methods on the monitor object itself that can be used to provide a variety of thread synchronization mechanisms.
 
 ## Enums
 
