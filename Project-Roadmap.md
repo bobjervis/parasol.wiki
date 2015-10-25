@@ -41,9 +41,7 @@ The tokenization logic is generally complete.
 
 ### Parser
 
-#### Interfaces
-
-The parser does not recognize **implements** clauses and **interface** declarations.
+The parsing logic is generally complete.
 
 ### Type analysis
 
