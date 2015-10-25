@@ -38,11 +38,8 @@ In some cases, the tokenization and parsing work is already done, but later phas
 ### Scanner
 
 The tokenization logic is generally complete.
+
 ### Parser
-
-#### Aggregate Initializers
-
-The parser also does not recognize array or class initializers. The syntax here should be very similar to JSON (except that I probably won't allow quotation marks around member names in initializers).
 
 #### Interfaces
 
