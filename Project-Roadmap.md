@@ -45,9 +45,9 @@ The parsing logic is generally complete.
 
 ### Type analysis
 
-#### catch and throw
+#### Aggregate Initializers
 
-The compiler must recognize a built-in Exception class (to which all catch and throw operands must belong).
+The sub-expressions of such initializers must be validated and tagged with the correct types.
 
 #### Class Name Aliases
 
@@ -57,9 +57,9 @@ Note that class names are regarded as compile-time constants, so aliases cannot 
 One can imagine some pretty wild dynamic typing that could result if this were allowed.
 These extensions, however, are not in the immediate plan as they stress the runtime in ways that are not the top priority.
 
-#### Aggregate Initializers
+#### catch and throw
 
-The sub-expressions of such initializers must be validated and tagged with the correct types.
+The compiler must recognize a built-in Exception class (to which all catch and throw operands must belong).
 
 #### Interfaces
 
@@ -93,12 +93,6 @@ While the semantics of **eval** are problematic, the goal is to support some var
 
 ### Code Generation
 
-#### try/catch/finally and throw
-
-The basic exception table format and stack walking logic is already implemented for hardware exceptions.
-
-What remains is to generate new exception table entries for **try** and **finally** clauses, along with generating the **throw** call.
-
 #### Aggregate Initializers
 
 The code to generate run-time fixups is partially implemented (for string values).
@@ -107,6 +101,16 @@ This must be filled out to handle references to static variables.
 Some decision also has to be made about the exact sequence of initializations, since having to copy an aggregate initializer at runtime seems excessively expensive and largely pointless.
 However, the semantics of initialization declare that initializers within a file are carried out in declaration order, so anywhere above an initializer expression in a source file, the value of the variable must behave as if it is not yet initialized.
 Something needs to be done to allow a compiler to hoist compile=time constant initializers above runtime evaluations.
+
+#### try/catch/finally and throw
+
+The basic exception table format and stack walking logic is already implemented for hardware exceptions.
+
+What remains is to generate new exception table entries for **try** and **finally** clauses, along with generating the **throw** call.
+
+#### monitors/destructors
+
+In concert with exception handling, the stack management and lifetime arrangements also need to be worked out. This should permit some improved garbage collection from the compiler.
 
 #### Interfaces
 
