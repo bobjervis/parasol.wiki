@@ -20,6 +20,8 @@ Since that release a number of new features have been added. For example, treatm
 Some of vector arithmetic has been implemented and at least the parsing of a number of smaller features have been implemented. 
 It isn't exactly agile, since I am in a number of cases only partially implementing a feature such as vector arithmetic or exception handling.
 The intention is to have substantially all of the features currently described under the syntax implemented as part of the next 'release' of the language.
+Until then, each committed build has passed the full Parasol test suite.
+
 
 Interested developers are invited to participate.
 
