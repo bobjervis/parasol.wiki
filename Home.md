@@ -12,13 +12,10 @@ Rapidly changing technology in the mid 1990's stranded ALYS and work on Parasol 
 In December, 2010, Bob resumed work on a parallel programming language and re-designed Parasol from the ground up.
 At the end of May, 2015 he completed work on a self-hosted 64-bit native compiler running on Windows 7.
 This was deployed as version 0.1, essentially an early alpha copy of the project.
-The language has almost no parallel programming features in this release.
+The language had almost no parallel programming features in this release.
 The goal of the release was to create a performant self-hosted compiler so that features could be directly developed in Parasol itself.
 
-The next phase of development will take place more publicly, and interested developers are invited to participate.
-As yet, no project plan exists, nor any process for creating one.
-
-Documentation is obviously almost non-existent as well, so expect to see more of that over time.
+Development has taken place more publicly, and interested developers are invited to participate.
 
 [Project Roadmap](https://github.com/bobjervis/parasol/wiki/Project-Roadmap)
 
