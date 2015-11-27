@@ -15,7 +15,13 @@ This was deployed as version 0.1, essentially an early alpha copy of the project
 The language had almost no parallel programming features in this release.
 The goal of the release was to create a performant self-hosted compiler so that features could be directly developed in Parasol itself.
 
-Development has taken place more publicly, and interested developers are invited to participate.
+Since that release a number of new features have been added. For example, treatment of extended Unicode characters has been refined to provide for appropriate treatment of non-ASCII letters, digits and white-space. In the original release, all non-ASCII characters were treated as identifier characters, which is really not in the spirit of Unicode. The current implementation is much more careful.
+
+Some of vector arithmetic has been implemented and at least the parsing of a number of smaller features have been implemented. 
+It isn't exactly agile, since I am in a number of cases only partially implementing a feature such as vector arithmetic or exception handling.
+The intention is to have substantially all of the features currently described under the syntax implemented as part of the next 'release' of the language.
+
+Interested developers are invited to participate.
 
 [Project Roadmap](https://github.com/bobjervis/parasol/wiki/Project-Roadmap)
 
