@@ -45,10 +45,6 @@ The parsing logic is generally complete.
 
 ### Type analysis
 
-#### Aggregate Initializers
-
-The sub-expressions of such initializers must be validated and tagged with the correct types.
-
 #### Class Name Aliases
 
 The compiler must recognize the construct and appropriately annotate the definitions.
