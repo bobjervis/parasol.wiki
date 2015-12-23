@@ -45,14 +45,6 @@ The parsing logic is generally complete.
 
 ### Type analysis
 
-#### Class Name Aliases
-
-The compiler must recognize the construct and appropriately annotate the definitions.
-Note that class names are regarded as compile-time constants, so aliases cannot be renamed at runtime.
-
-One can imagine some pretty wild dynamic typing that could result if this were allowed.
-These extensions, however, are not in the immediate plan as they stress the runtime in ways that are not the top priority.
-
 #### catch and throw
 
 The compiler must recognize a built-in Exception class (to which all catch and throw operands must belong).
@@ -142,3 +134,7 @@ In addition, there are any number of lame code generation sequences because the 
 There will be no doubt that the prior phases will have to expand on the rather limited runtime currently available.
 There are large numbers of useful functions and classes that are expected of a modern runtime that are missing currently.
 This phase is intended to address that gap.
+
+## Parasol Language Reference (Documentation)
+
+I wrote an extensive language reference manual for the original Parasol and recently began the process of converting it to the new language.
