@@ -89,15 +89,6 @@ While the semantics of **eval** are problematic, the goal is to support some var
 
 ### Code Generation
 
-#### Aggregate Initializers
-
-The code to generate run-time fixups is partially implemented (for string values).
-This must be filled out to handle references to static variables.
-
-Some decision also has to be made about the exact sequence of initializations, since having to copy an aggregate initializer at runtime seems excessively expensive and largely pointless.
-However, the semantics of initialization declare that initializers within a file are carried out in declaration order, so anywhere above an initializer expression in a source file, the value of the variable must behave as if it is not yet initialized.
-Something needs to be done to allow a compiler to hoist compile=time constant initializers above runtime evaluations.
-
 #### try/catch/finally and throw
 
 The basic exception table format and stack walking logic is already implemented for hardware exceptions.
