@@ -138,3 +138,4 @@ This phase is intended to address that gap.
 ## Parasol Language Reference (Documentation)
 
 I wrote an extensive language reference manual for the original Parasol and recently began the process of converting it to the new language.
+Work on the reference manual really doesn't make an enormous amount of sense without completing many of the features awaiting implementation.
