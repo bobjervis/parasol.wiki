@@ -1,3 +1,87 @@
+# January 16th, 2016
+
+Been working on exception handling and managed to make the most trivial program pull in a huge amount of the runtime. 
+Now, the eventual plan is to have the runtime symbol table pre-parsed and fully resident (it is the same information that's needed for reflection), so the problem will simply disappear once reflection is fully implemented.
+
+In the meantime, I will have to get destructors working and get the compiler to manage it's object lifetimes. 
+I have completely ignored that issue up until now. And as a result, it takes somewhere over 50GB of RAM to run the regression tests. 
+I only own an 8GB machine to run them on.
+As a result, they take forever and consume the machine's resource for over 15 minnutes.
+
+On the good side, I just completed some code improvements (basically getting rid of the arrays-returned-by-value I had coded up for the compiler).
+So, compile speeds are around 3.2 million lines per minute.
+It means that running truly massive code bases will require some sort of binary step, or else more lazy compilation.
+A 3.2 LPM rating at this stage of development is quite good, I think.
+
+So, now I am turning to the memory management issue. I am betting that by using the planned no-release allocators for parse trees and symbol tables, I'll get much smaller memory foot print (that 50GB for the regression tests would fall to 40GB or so) and with a properly code destructor for Arena objects, I should also re-use memory much more effectively and remove that horribly large test memory number entirely.
+
+So, the problem in triggering implied constructors and destructors is knowing when to apply them. 
+In either case, a simple call to the default constructor or the destructor needs to be inserted at appropriate places in the code.
+Because of the complexity of call code generation, it is better to insert SEQUENCE and CALL trees into the parse tree before code generation starts.
+
+To begin with, the case of default constructors:
+
+Default constructors must be called for uninitialized instance variables at unit scope or any auto scopes at the point of their declaration.
+Note that temporary variables may require constructors be called, depending on the access pattern of the temporary.
+
+Default constructors also must be called for member variables.
+These calls must be inserted early in the constructors for the member's enclosing class.
+They must be inserted after any calls to super constructors and before any of the code of the constructor itself.
+
+Then, the case of destructors:
+
+In general, destructors must be called at the moment that their variable's lifetime ends.
+
+Destructors must be called for instance variables at unit scope before returning from that scope (but after any main function has been called).
+
+Destructors must be called for member variables in reverse order of declaration at the end of the destructor of the enclosing class.
+If a class contains any member (recursively) that requires a destructor, then if it has none coded, then a default destructor is created to contain the members' destructor calls.
+
+Destructors must be called for auto variables in reverse order of declaration at any point where control flow leaves the scope of the variables.
+Calling other functions is not counted as 'leaving the scope' because the variables' lifetimes span the call.
+There are five circumstances in which control flow triggers destructors:
+
+1. break statements.
+1. continue statements.
+1. return statements.
+1. throw statements.
+1. 'falling through' the bottom of a block.
+
+At each of these points, only those auto variables that have had constructors called (if any were defined) need to have destructors called.
+In other words, declaration sites that appear after the above listed statements will not trigger the call of a destructor in those statements.
+Obviously, at the closing brace of a block all variables in the block should have any destructors run.
+
+In the case of break or continue statements or the end of a block, the destructor calls should be run before transferring control to the appropriate point.
+
+For return or throw statements, the values of these statements must be calculated first, and then destructors must be run.
+
+If a transfer of control 'jumps through' multiple scopes, then the destructors should be run in order from the inner-most scope to the outer-most.
+Return statements always 'jump through' all enclosing scopes of the statement itself.
+
+Throw statements 'jump through' only the scopes between the statement itself and the body of any enclosing try statement.
+The exception must be checked against the catch clauses of that try statemen.
+This is because, if the thrown exception is caught by that try statement, any outer variables must still be usable within the catch calsue (and subsequently).
+
+If a thrown exception reaches a given try statement and matches no catch clauses, that try statement will trigger destructors there.
+
+To guard against inadvertent memory leaks in the presence of thrown exceptions, an implied try statement must be implemented around any scope that contains variables that need destructors.
+An implied try statement has no catch clauses, but does implement a finally clause that calls the appropriate destructors.
+
+Similarly, any explicit try statements must run the destructors for the try statement's body before entering any catch clause.
+In fact, these can be run before running the catch selection logic.
+In order to ensure that an exception runs the correct set of destructors, the compiler must generate distinct implied try statements for each object affected.
+So, there may be multiple entry points that, depending on the exception tables generated, eventually converge on the catch selection code.
+
+If a try statement completes execution of its body without throwing any exceptions, then its destructors must be called before entering any finally clause for the statement itself.
+
+Obviously, a delete statement will run any destructor defined or implied for the object being deleted.
+
+Note that if a destructor throws an exception, memory to be freed after the point of the throw will not be freed.
+
+Yikes, that's a lot of analysis that must be done, a lot of exception tables that must be generated and a lot of injected destructor calls to make it all hang together.
+
+I'm going to start with the happy path and let exceptions cause havoc for now.
+
 # August 30th, 2015
 
 I got simple Linear Regression checked in yesterday. 
