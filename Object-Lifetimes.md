@@ -36,7 +36,13 @@ Destructors for members are run after the class' destructor.
 
 ## Static object lifetimes
 
-Static objects
+Static objects have their memory allocated before any code of the program is run.
+
+Constructors for static objects are run in the order in which they are declared in a source file.
+Constructors for static objects in different files are run in no particular order.
+
+Destructors for static objects are run in the reverse-order in which the constructors were run.
+
 # Constructors
 
 # Destructors
