@@ -10,7 +10,20 @@ In other contexts, the programmer must make that determination and explicitly de
 Note that in languages like Java, object disposal is fully automated and the programmer never needs to write code to control that process.
 Parasol is, in this respect, much more like C++ where the programmer has much greater control over how objects are created and destroyed.
 
+## Phases of an Object Lifetime
 
+1. Allocation. Memory is allocated for the object, memory generally not used by any other object in the program. 
+If you are writing your own memory allocator, the memory you use for a newly allocated object may come from the underlying operating system or it may come from a portion of other objects previously created.
+
+1. Type labeling. Not all objects in a Parasol program have their allocated memory labeled, but some do. 
+An object whose class is polymorphic must be labeled in order for polymorphic methods to behave correctly.
+This type labeling must be done before any code that interacts with the allocated memory of the object executes, including constructors.
+
+1. Construction. If the object's class has a declared constructor, then one of the declared constructors must be used to complete initialization of the object.
+
+## Static object lifetimes
+
+Static objects
 # Constructors
 
 # Destructors
