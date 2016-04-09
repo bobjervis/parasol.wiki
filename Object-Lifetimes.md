@@ -132,3 +132,5 @@ The Parasol compiler also does not currently address the hard problems associate
 In order to minimize data leaks, all destructors for automatic objects alive when an exception is thrown, but whose lifetime is terminated when the stack is unwound, must somehow be run.
 These objects must behave as if a `try` statement enclosed all code from the end of the constructor to the end of the object's lifetime.
 This implicit `try` statement must behave as if it has a `finally` clause attached that ran the object's destructor.
+
+These and other situations currently not supported are bugs and will eventually be fixed.
