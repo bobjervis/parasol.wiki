@@ -122,3 +122,13 @@ In addition, destructors for members of classes are run when the destructor for 
 Members' destructors are called after any code in the enclosing class destructor and before any base-class destructor is called.
 
 Note that classes that have base classes or members with destructors behave as if they had an empty destructor themselves if none is explicitly defined.
+
+## Complicated Situations
+
+Currently, the Parasol compiler does not handle destructors for automatic objects declared inside the body of a switch statement.
+Rules need to be devised to describe how a declaration in one case of a switch interacts when control flows through another case and bypasses any constructor.
+
+The Parasol compiler also does not currently address the hard problems associated with destructors and thrown exceptions.
+In order to minimize data leaks, all destructors for automatic objects alive when an exception is thrown, but whose lifetime is terminated when the stack is unwound, must somehow be run.
+These objects must behave as if a `try` statement enclosed all code from the end of the constructor to the end of the object's lifetime.
+This implicit `try` statement must behave as if it has a `finally` clause attached that ran the object's destructor.
