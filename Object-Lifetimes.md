@@ -41,8 +41,84 @@ Static objects have their memory allocated before any code of the program is run
 Constructors for static objects are run in the order in which they are declared in a source file.
 Constructors for static objects in different files are run in no particular order.
 
+The memory for a static object is labeled at the point when the declaration of the object is executed.
+
 Destructors for static objects are run in the reverse-order in which the constructors were run.
+
+## Automatic object lifetimes
+
+Automatic objects, also called local variables, have their memory allocated no sooner than the function in which they are declared is called.
+Whether the memory for automatic objects is allocated before any statements in the function are executed is unspecified.
+A Parasol compiler is free to use the most efficient mechanism for doing the memory allocation phase of an automatic object's lifetime.
+
+The declaration of an automatic object will be the point in the program where that object's memory is labeled.
+
+Destructors for automatic objects are run in the reverse-order in which the constructors were run.
+Destructors are run as control flows out of the declared scope of the object.
+For example, an automatic object declared in a nested block will have its destructor run not only when control flows through the end of the block, but at each `continue`, `break` or `return` statement within the block (or even within nested blocks inside the object's enclosing scope if control flows from within that nested scope to outside the object's scope).
+
+For example:
+
+    void func() {
+        string s;
+    
+        for (;;) {
+            string sInner;
+    
+            if (...) {
+                break;
+            }
+    
+            if (...) {
+                return;
+            }
+        }
+    }
+
+In this example, the `break` statement will trigger the destructor for `sInner`, but not for `s` (because the break transfers control to the point after the `for` where s is still alive.
+The `return` statement, on the other hand, will trigger first the destructor for `sInner` then the destructor for `s` all before the return from the function will actually occur.
+
+Note that if a `return` statement has an expression value, destructors are run after the value of the expression is computed.
 
 # Constructors
 
+Most constructors are called in direct response to declarations or `new` statements that specifically call them.
+There are a number of circumstances, however, where a default constructor will be called without an explicit parenthesized expression being present.
+
+If a member of a class has a default constructor, that constructor will be called automatically whenever an instance of the class is constructed.
+If the enclosing class also has constructors, then the default constructors for members are called after any base-class constructor but before any other statement of the enclosing class's constructor is executed.
+
+If a derived class constructor does not explicitly call a super class constructor on its first line, then an implied call to the base class's default constructor is made (if there is one).
+In a deeply nested chain of base classes, if there is no default constructor for the immediate base of a given class, but there is a default constructor on some deeper base class, then the implementation behaves as if such a default constructor existed and was called.
+
+For example:
+
+    class Base {
+        public Base() {
+        }
+    }
+    
+    class Derived1 extends Base {
+        Base s;
+    }
+    
+    class Derived2 extends Derived1 {
+        public Derived2(int x) {
+        }
+    }
+
+In this case, the constructor for Derived2 will call the default constructor on Base before executing anything in the Derived2 constructor's body.
+Also, the member `s` will also be constructoed after the base of Derived1 has its constructor run and before any code in the Derived2 constructor is run.
+
 # Destructors
+
+Destructors are almost never explicitly called.
+Instead, they are typically triggered as a by-product of other actions.
+As described above, automatic objects with destructors have them called when those objects go out of scope.
+
+Destructors defined for base classes are run after the last code of the destructor of the derived class.
+
+In addition, destructors for members of classes are run when the destructor for the enclosing class is called.
+Members' destructors are called after any code in the enclosing class destructor and before any base-class destructor is called.
+
+Note that classes that have base classes or members with destructors behave as if they had an empty destructor themselves if none is explicitly defined.
