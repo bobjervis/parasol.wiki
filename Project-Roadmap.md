@@ -45,10 +45,6 @@ The parsing logic is generally complete.
 
 ### Type analysis
 
-#### catch and throw
-
-The compiler must recognize a built-in Exception class (to which all catch and throw operands must belong).
-
 #### Interfaces
 
 The **implements** clauses must be checked for correct references and the **interface** definitions must be validated and tagged.
@@ -83,9 +79,8 @@ While the semantics of **eval** are problematic, the goal is to support some var
 
 #### try/catch/finally and throw
 
-The basic exception table format and stack walking logic is already implemented for hardware exceptions.
-
-What remains is to generate new exception table entries for **try** and **finally** clauses, along with generating the **throw** call.
+The basic exception handling is complete, although there are some known memory leaks.
+The primary missing feature is **finally** support.
 
 #### monitors/destructors
 
