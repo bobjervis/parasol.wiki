@@ -32,6 +32,9 @@ The intention is to extend this in the future, in particular to facilitate the i
 The script **bin\rebuild** will build a new pxi file and test it.
 Try to avoid checking in changes while this script fails.
 
+The rebuild process involves running the full test suite using the newly built binaries.
+This suite takes around 10 minutes, is currently single-threaded, and consumes around 250MB of RAM.
+
 # Testing
 
 The script **bin\regress** will run the full suite of tests based on the current state of the compiler/runtime sources.
