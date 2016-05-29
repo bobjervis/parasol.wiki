@@ -25,6 +25,7 @@ In addition, any declared members of the object's class must also be labeled as 
 If no constructor is declared, a default constructor will be defined for that class and that default constructor will be used to construct the object.
 In addition, any declared members of the object's class must also be constructed using either a declared or implied default constructor.
 Declared members are constructed before the object itself, so any members can be used inside any constructor for the class.
+Note that members and some automatic variables may not be declared with a type that only has constructors that take parameters.
 
 1. Usage. The object can appear as an operand of an expression and be manipulated thereby.
 
@@ -94,6 +95,25 @@ The only way an object can be manipulated correctly in a Parasol program is if i
 
 If we think about a switch statement, this is the only instance in Parasol where control can pass directly from the selection expression at the beginning of the statement to more than one different statement within a single scope.
 Since it is perfectly reasonable to declare variables inside the body of a switch statement.
+Also, a declaration is the preferred way to execute the constructor for an automatic variable, but there can be only one declaration of a variable in a single scope.
+
+C++ disallows the declaration of automatic variables immediately inside a switch statement. 
+You may encapsulate such declarations in an inner block inside a switch but not in the switch body itself.
+
+Parasol relaxes the rules of C++ somewhat.
+They do not allow, yet, for complete flexibility.
+For example, if you have a class that does not have default constructors, you will be dramatically limited in how you declare and use instances of such an object.
+
+Essentially the rule that Parasol uses is to analyze the control flow through a switch statement.
+
+To help, let's call the set of statements between a case or default label and the next break statement or the end of the switch body a _run_.
+A run cannot contain a case or default label.
+
+In the simplest case, if all definitions and references to a variable occur within a single _run_, then it can be declared with any constructor (on the declaration).
+
+If some definitions or references to a variable occur in separate runs within a switch body, then there must be a default constructor for that variable's type.
+The variable is constructed using the default constructor before entering the switch body.
+In addition, any initialization of the variable at its declaration is instead converted to a simple assignment.
 
 ## Allocated object lifetimes
 
