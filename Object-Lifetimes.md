@@ -24,7 +24,7 @@ In addition, any declared members of the object's class must also be labeled as 
 1. Construction. If the object's class has a declared constructor, then one of the declared constructors must be used to complete initialization of the object.
 If no constructor is declared, a default constructor will be defined for that class and that default constructor will be used to construct the object.
 In addition, any declared members of the object's class must also be constructed using either a declared or implied default constructor.
-Delcared members are constructed before the object itself, so any members can be used inside any constructor for the class.
+Declared members are constructed before the object itself, so any members can be used inside any constructor for the class.
 
 1. Usage. The object can appear as an operand of an expression and be manipulated thereby.
 
@@ -87,22 +87,26 @@ Switch statements are perhaps the most difficult of the situations that can aris
 but even some conditional or looping blocks can present some difficulties.
 
 In Parasol, the order of declarations and references to variables almost doesn't matter.
-You will never get an error message just because you have a reference to a variable, c;ass or method before its declaration.
+You will rarely get an error message just because you have a reference to a variable, class or method before its declaration.
 However, it is important that you understand what the precise semantics are if a variable reference does occur before its declaration.
 
-At the beginning of the lifetime of any variable:
+The only way an object can be manipulated correctly in a Parasol program is if it has been constructed.
 
-* if the type is numeric, the value zero is assigned to the variable.
-* if it has a type derived from `address`, the value `null` is assigned to the variable.
-* if an enum or class has no constructors, implicit or explicit, the member values are set recursively according to these rules.
-* 
+If we think about a switch statement, this is the only instance in Parasol where control can pass directly from the selection expression at the beginning of the statement to more than one different statement within a single scope.
+Since it is perfectly reasonable to declare variables inside the body of a switch statement.
 
 ## Allocated object lifetimes
 
-Objects created using a `new` expression 
-## Object Initialization
+Objects created using a `new` expression have allocated object lifetime.
 
+Allocation of the memory is the first step of the `new` operator.
+Type labeling is done next and finally construction.
 
+The object returned by the `new` operator is ready for usage.
+
+The lifetime of an allocated object occurs when the object's address is passed to a `delete` operation.
+
+The `delete` operator carries out destruction and then de-allocation of the object's memory.
 
 # Constructors
 
