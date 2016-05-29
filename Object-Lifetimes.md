@@ -115,6 +115,9 @@ If some definitions or references to a variable occur in separate runs within a 
 The variable is constructed using the default constructor before entering the switch body.
 In addition, any initialization of the variable at its declaration is instead converted to a simple assignment.
 
+In addition, for any variable in any block, if there are definitions and references in the block lexically before the declaration, the same rule applies.
+the variable is constructed on entry to the block using a default constructor and any initialization at the declaration is converted to an assignment.
+
 ## Allocated object lifetimes
 
 Objects created using a `new` expression have allocated object lifetime.
@@ -173,12 +176,16 @@ Note that classes that have base classes or members with destructors behave as i
 
 ## Complicated Situations
 
-Currently, the Parasol compiler does not handle destructors for automatic objects declared inside the body of a switch statement.
-Rules need to be devised to describe how a declaration in one case of a switch interacts when control flows through another case and bypasses any constructor.
-
-The Parasol compiler also does not currently address the hard problems associated with destructors and thrown exceptions.
+The Parasol compiler does not currently address the hard problems associated with destructors and thrown exceptions.
 In order to minimize data leaks, all destructors for automatic objects alive when an exception is thrown, but whose lifetime is terminated when the stack is unwound, must somehow be run.
 These objects must behave as if a `try` statement enclosed all code from the end of the constructor to the end of the object's lifetime.
 This implicit `try` statement must behave as if it has a `finally` clause attached that ran the object's destructor.
 
 These and other situations currently not supported are bugs and will eventually be fixed.
+
+# Default Constructors, Copy Constructors and Copy Methods
+
+The rules for how objects are initialized, especially those for automatic variables, rely on logical consistency between any default constructor, copy constructor and copy method defined for the class.
+If a copy constructor, for example, does not accomplish the same thing as a default constructor followed by a copy method, adding references to a variable in the wrong place can change the semantics of the declaration statement of the variable.
+
+So it is very important when you design your Parasol classes that you maintain consistency between these core methods.
