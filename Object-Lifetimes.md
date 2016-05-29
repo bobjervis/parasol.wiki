@@ -80,6 +80,30 @@ The `return` statement, on the other hand, will trigger first the destructor for
 
 Note that if a `return` statement has an expression value, destructors are run after the value of the expression is computed.
 
+### Complex Automatic Lifetimes
+
+There are several thorny problems associated with object lifetimes in certain complex situations.
+Switch statements are perhaps the most difficult of the situations that can arise, 
+but even some conditional or looping blocks can present some difficulties.
+
+In Parasol, the order of declarations and references to variables almost doesn't matter.
+You will never get an error message just because you have a reference to a variable, c;ass or method before its declaration.
+However, it is important that you understand what the precise semantics are if a variable reference does occur before its declaration.
+
+At the beginning of the lifetime of any variable:
+
+* if the type is numeric, the value zero is assigned to the variable.
+* if it has a type derived from `address`, the value `null` is assigned to the variable.
+* if an enum or class has no constructors, implicit or explicit, the member values are set recursively according to these rules.
+* 
+
+## Allocated object lifetimes
+
+Objects created using a `new` expression 
+## Object Initialization
+
+
+
 # Constructors
 
 Most constructors are called in direct response to declarations or `new` statements that specifically call them.
