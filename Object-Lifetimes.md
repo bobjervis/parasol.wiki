@@ -113,10 +113,52 @@ In the simplest case, if all definitions and references to a variable occur with
 
 If some definitions or references to a variable occur in separate runs within a switch body, then there must be a default constructor for that variable's type.
 The variable is constructed using the default constructor before entering the switch body.
-In addition, any initialization of the variable at its declaration is instead converted to a simple assignment.
+
+No reference to a variable can appear along any execution pathway before a definition (which is either a simple assignment or a declaration containing a constructor or an initializer).
+If switches, conditionals or loops appear in the lifetime of a variable, then all possible paths must provide a definition.
+
+For example:
+
+    int i;
+    if (...) {
+        i = 3;
+    }
+    // You cannot refer to the value of i because if the condition is false, there is no definition.
+    printf("i is %d\n", i);
+
+Even in complex looping situations where the code will never actually do so, the appearance of a reference lexically before an appropriate definition is disallowed.
+
+For example:
+
+    int i;
+    for (int j = 0; j < 2; j++) {
+        if (j == 1)
+            i = 3;
+    }
+    // You cannot refer to the value of i, even though a human can easily tell that i will get initialized. The compiler
+    // is not obligated to do that level of analysis, as it is - in the general case - unsolvable.
+    printf("i is %d\n", i);
+
+If the first definition of a variable along a path is not a declaration with constructor, then that path uses a default constructor at the entry to the block and then a simple assignment at the definition.
+If it is, then no other definition can appear along that path before the declaration. no default constructor is performed on entry to the scope and the constructor in the declaration is used to initialize the variable.
 
 In addition, for any variable in any block, if there are definitions and references in the block lexically before the declaration, the same rule applies.
-the variable is constructed on entry to the block using a default constructor and any initialization at the declaration is converted to an assignment.
+If the first definition is a declaration with constructor, no default constructor is run at the entry of the scope.
+
+In any run containing a declaration with constructor, the variable can have no preceding definition in the run.
+
+The following is not allowed:
+
+    switch (...) {
+    case 1:
+        i = 7;
+        ...
+        int i();
+        ...
+        break;
+
+Obviously, using a constructor like this on a built-in type is quite irregular, it is allowed and qualifies as a declaration with a constructor.
+Thus, the earlier assignment to i is not an allowed definition.
 
 ## Allocated object lifetimes
 
