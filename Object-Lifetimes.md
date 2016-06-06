@@ -124,7 +124,8 @@ For example:
     if (...) {
         i = 3;
     }
-    // You cannot refer to the value of i because if the condition is false, there is no definition.
+    // You cannot refer to the value of i because if the condition 
+    // is false, there is no definition.
     printf("i is %d\n", i);
 
 Even in complex looping situations where the code will never actually do so, the appearance of a reference lexically before an appropriate definition is disallowed.
@@ -136,8 +137,10 @@ For example:
         if (j == 1)
             i = 3;
     }
-    // You cannot refer to the value of i, even though a human can easily tell that i will get initialized. The compiler
-    // is not obligated to do that level of analysis, as it is - in the general case - unsolvable.
+    // You cannot refer to the value of i, even though a human can 
+    // easily tell that i will get initialized. The compiler is not 
+    // obligated to do that level of analysis, as it is - in the 
+    // general case - unsolvable.
     printf("i is %d\n", i);
 
 If the first definition of a variable along a path is not a declaration with constructor, then that path uses a default constructor at the entry to the block and then a simple assignment at the definition.
