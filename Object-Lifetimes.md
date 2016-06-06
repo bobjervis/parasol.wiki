@@ -94,8 +94,9 @@ However, it is important that you understand what the precise semantics are if a
 The only way an object can be manipulated correctly in a Parasol program is if it has been constructed.
 
 If we think about a switch statement, this is the only instance in Parasol where control can pass directly from the selection expression at the beginning of the statement to more than one different statement within a single scope.
-Since it is perfectly reasonable to declare variables inside the body of a switch statement.
-Also, a declaration is the preferred way to execute the constructor for an automatic variable, but there can be only one declaration of a variable in a single scope.
+It is perfectly reasonable to declare variables inside the body of a switch statement.
+There is no reason to compel a programmer to declare their variables in an outer scope as long as the usage can actually be made to make sense.
+A declaration is the preferred way to execute the constructor for an automatic variable, but there can be only one declaration of a variable in a single scope.
 
 C++ disallows the declaration of automatic variables immediately inside a switch statement. 
 You may encapsulate such declarations in an inner block inside a switch but not in the switch body itself.
@@ -159,6 +160,13 @@ The following is not allowed:
 
 Obviously, using a constructor like this on a built-in type is quite irregular, it is allowed and qualifies as a declaration with a constructor.
 Thus, the earlier assignment to i is not an allowed definition.
+
+These rules cannot cover all circumstances.
+Not all classes have default constructors, so you will be somewhat restricted in declaring a variable with that class inside a switch.
+You must limit the variable to a single case of the switch.
+
+If you use highly irregular default constructors, copy method semantics (for simple assignments), and non-default constructors, you may find yourself with some surprising results.
+Working your best to ensure that these various options offer consistent behavior is your best bet to achieving well behaved Parasol code.
 
 ## Allocated object lifetimes
 
