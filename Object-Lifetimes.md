@@ -184,6 +184,40 @@ The lifetime of an allocated object occurs when the object's address is passed t
 
 The `delete` operator carries out destruction and then de-allocation of the object's memory.
 
+# Declarations
+
+## Uninitialized Declarations
+
+The simplest form of a declaration is a type and a name:
+
+    int i;
+
+This statement declares the type of variable i for the entire scope n which it appears, but nothing else.
+The type in a declaration of this form must have a default constructor visible to the declaration.
+But, the constructor is called at the moment an instance of that variable is constructed according to the rules described above.
+So, for a member variable, its constructor is called when the class object of which it is a member is constructed.
+For an automatic variable, its constructor is called, not at the site of the declaration, but at the beginning of the variable's scope, according to the rules described above.
+
+## Initialized Declarations
+
+The next form is an initialized declaration, as in:
+
+    int i = 3;
+
+In this case, the declaration not only binds the type to the name, it also acts as an assignment statement to the variable.
+The type still has to have a default constructor, as in a uninitialized declaration, and the default constructor is called at the start of the variable's lifetime as described above.
+
+## Constructor Declarations
+
+The final form of declaration is the constructor:
+
+    Time t(n);
+
+In this case, the lifetime of the variable, in this case t, begins with the declaration itself and that is where the constructor is called.
+
+A consequence of using this form is that you cannot refer to the variable in any way at a source location before the declaration.
+This is because the object allocated for this variable is not constructed until the declaration and any such reference would manipulate an un-constructed object.
+
 # Constructors
 
 Most constructors are called in direct response to declarations or `new` statements that specifically call them.
