@@ -53,23 +53,19 @@ The classes included in the root objects are:
 * float
 * int
 * long
-* map<class K, class V>
-* pointer<class T>
-* ref<class T>
+* map\<class V, class K\>
+* pointer\<class T\>
+* ref\<class T\>
 * string
 * unsigned
 * var
-* vector<class E>
-* vector<class E, class I>
+* vector\<class E\>
+* vector\<class E, class I\>
 * void
 
 The functions included in the root objects are:
 
-* allocz
 * assert
-* free
-* memcpy
-* memset
 * print
 * printf
 
