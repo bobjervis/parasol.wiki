@@ -80,7 +80,6 @@ While the semantics of **eval** are problematic, the goal is to support some var
 #### try/catch/finally and throw
 
 The basic exception handling is complete, although there are some known memory leaks.
-The primary missing feature is **finally** support.
 
 #### monitors/destructors
 
