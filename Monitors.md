@@ -37,6 +37,8 @@ and
 
     monitor mon;
 
+## Common Methods
+
 In the formal semantics of Parasol, an implementation must define the following methods for each monitor:
 
 * void notify()
@@ -51,3 +53,32 @@ This class is not public, but the compiler automatically declares an anonymous c
 # Lock Statements
 
 # Monitor Methods
+
+You may declare methods inside a monitor.
+Unlike monitor member objects, monitor methods may be declared with public or private visibility (or left anonymous).
+Unlike monitor member objects, public or namespace-private methods may be called from either within a lock statement or outside any lock statement.
+
+Monitor methods called from outside a lock statement will automatically lock the monitor.
+All monitor methods behave as if their outermost block had a lock statement as in:
+
+    monitor a {
+        public int foo() {
+        }
+    }
+
+is equivalent to
+
+    monitor a {
+        public int foo() lock(*this) {
+        }
+    }
+
+## Use of **this** and **super**
+
+You may use both **this** and **super** inside a monitor method exactly as if the method were defined in a class.
+
+The **this** keyword refers to the instance of the monitor enclosing the method itself.
+It has **ref<>** type, so since lock statements require an expression of a monitor type, you will need an indirection operator (**\***).
+
+The **super** keyword is provided so that if you override the definition of any of the common methods (e.g. **notify**), you can still call the base-method.
+Since there are no common member objects defined for monitors, you will have no reason to use **super** otherwise.
