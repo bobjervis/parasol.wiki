@@ -12,6 +12,42 @@ A Parasol monitor is a special form of class with three discrete capabilities:
 
 # Monitor Declarations
 
+A monitor declaration declares a specific object, not a class.
+Future extensions to Parasol may include monitor classes, but for now you declare monitor member objects within another class to create multiple instances of a monitor.
+
+The declaration of a monitor uses syntax similar to a class as follows:
+
+    monitor myMonitor {
+        int sampleMember;
+    }
+
+In this example, the object instance is named 'myMonitor'.
+This monitor protects one **int** object named 'sampleMember'.
+Only code appearing inside a lock statement that names 'myMonitor' can refer to any protected members.
+
+You do not have to use protected members.
+If you declare a monitor without any contents at all, you may still synchronize methods using **lock** statements.
+
+The following declarations are equivalent:
+
+    monitor mon {
+    }
+
+and
+
+    monitor mon;
+
+In the formal semantics of Parasol, an implementation must define the following methods for each monitor:
+
+* void notify()
+* void notifyAll()
+* void wait()
+* void wait(long timeout)
+* void wait(long timeout, int nanos)
+
+In the reference implementation, these methods are defined in a class named **parasol:thread.Monitor**.
+This class is not public, but the compiler automatically declares an anonymous class for each named monitor object that extends this class to provide the methods required for monitors.
+
 # Lock Statements
 
 # Monitor Methods
