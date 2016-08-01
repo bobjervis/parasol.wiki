@@ -52,6 +52,9 @@ This class is not public, but the compiler automatically declares an anonymous c
 
 # Lock Statements
 
+Lock statements in Parasol are very similar to **synchronized** statements in Java.
+Both limit one thread at a time to enter the body of the statement.
+However, where Java allows you to name any Java object in the **synchronized** expression, Parasol requires that you name a **monitor** object there instead.
 # Monitor Methods
 
 You may declare methods inside a monitor.
