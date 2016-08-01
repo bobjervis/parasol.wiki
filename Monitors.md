@@ -55,6 +55,20 @@ This class is not public, but the compiler automatically declares an anonymous c
 Lock statements in Parasol are very similar to **synchronized** statements in Java.
 Both limit one thread at a time to enter the body of the statement.
 However, where Java allows you to name any Java object in the **synchronized** expression, Parasol requires that you name a **monitor** object there instead.
+
+Since locks are never common relative to objects (at least in any reasonable program), Java does not allocate storage for lock references in each object.
+Instead it uses some variation of a lookup to find the associated lock, if any, for an object and creates one as needed.
+Thus, Java trades time for space.
+
+Parasol, by forcing you to create and name the monitors you are going to use, avoids this trade-off at runtime.
+This should not be an excessive burden.
+It also avoids possible confusion since you cannot accidentally lock a random wrong object.
+
+Parasol, like Java, guarantees that no matter how a thread leaves a locked block, the lock will be released.
+So, returning, breaking or continuing from inside a lock statement will all release locks as needed.
+Similarly, if an exception is thrown from inside a lock statement and caught outside, the lock will be released.
+
+
 # Monitor Methods
 
 You may declare methods inside a monitor.
