@@ -98,3 +98,31 @@ Of course, the hope is that the ripples die down, and when the time comes, the s
 
 Of course, this does not exclude a splash context from having enormous ripples and becoming so embedded in the Arena that it cannot effectively be removed.
 Let's hope that the rules of 'safe splashing' are not that bad.
+
+So what goes into a splash context?
+Well, the compiler takes a set of source files, plus whatever the symbol table (i.e. the reflection data) is to create a set of assets.
+These assets include the code, the constants, the static data plus the symbol table describing all of those goodies.
+
+Less obvious are template instances.
+A common template instance, in fact, will be a ref<T>.
+For any class T that gets defined in a code fragment, there is a good likelihood that there will need to be a ref<T> template instance created.
+
+So, how do we decide that a splash context can be harvested?
+Some of those compiled assets implement a particular class, let's say.
+As long as there continues to live any instance of that class, then the class and any potential secondary assets needed for that class must remain alive.
+
+It should be possible to implement an object heap that allows us to browse all allocated objects.
+Since we have a symbol table that identifies all static objects, and we could in principle generate stack code that provides a reliable map of all stack objects.
+
+The term transparent allocator (such as the static, heap and stack allocators) refers to an allocator that creates a browsable map of all allocated objects. 
+In effect, all they have to do is provide an iterator that correctly reports each object with their type.
+An opaque allocator (such as the compiler's no-release allocator) does not do so and may contain any number and type of objects.
+
+Taken together, it should be possible to garbage collect a splash context provided that we can assert these following things:
+
+1. We can assert that all live objects are undamaged. 
+No stray pointers have accidentally scribbled where they shouldn't have.
+
+1. We can assert that there are no opaque memory allocators that contain important references.
+
+1. Eventually all references to the splash context do expire.
