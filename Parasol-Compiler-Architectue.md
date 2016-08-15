@@ -41,3 +41,27 @@ And if you are not careful in your design of both your framework and your plug-i
 
 Part of this project is to explore the ways that frameworks can be built that are manageable, and that may entail language or runtime support to help.
 While it is unfashionable to use a language that requires that you understand your object lifetimes and manage them, I have implemented a leak detector that has proven very useful in understanding exactly those issues.
+
+## Lifetime of a Parasol Program
+
+Because Parasol is designed to eventually support creation of distributed applications, even though those features are still in the future, a number of basic design elements already exist.
+A Parasol program starts with the creation of an Arena.
+
+An Arena represents code and objects running in one or more processes.
+Aside from security implications of having Parasol code from different Arenas sharing a common memory, that is exactly how the existing Parasol compiler works.
+The compiler starts by creating a single-process Arena (the compiler) which then runs to compile and start another Arena (the compiled program).
+Eventually the hope is that the compiler will just extend itself and use the runtime components compiled into the compiler itself as a basis and all subsequent compilations will be incremental on top of this core Arena.
+
+The PXI file format was originally created to support the notion that we could deploy a common binary format across Windows and Linux machines using a common hardware architecture.
+It turns out that Windows and Linux have differences in how C and C++ code is called in modern 64-bit X86 machines (most everything that anybody runs distributed applications on any more).
+Alas, Parasol code must call out to C and C++ libraries to interact with the host operating system and get its work done.
+One of the design tasks of the Linux port is exactly the evaluation of whether that goal is at all obtainable.
+Right now, it looks bleak.
+
+The PXI file for now contains a snapshot of the compiler's compiled code, serialized to disk.
+The process of creating the PXI file requires that the compiler re-compile every runtime function and copy that to the PXI image.
+For convenience, the logic that the compiler uses to compile and run subsequent Arenas will create an image in memory which then passes through essentially the same launch logic as a PXI.
+That has to change.
+
+In the eventual compiler, we have to assume that there is a set of objects, functions and symbol table information describing the currently running Arena.
+Any new compilation must create an extension to those tables that both integrates with them and yet can be separated from them so the extension can be eventually deleted.
