@@ -92,3 +92,9 @@ That design effort lies in the future.
 
 ## Splash Contexts
 
+I began using the idea of a 'splash context' as a way to talk about the unit of information added to an Arena to describe a newly compiled set of objects.
+The image of stuff 'splashing' into the existing Arena with ripples out to the edges seemed apropos.
+Of course, the hope is that the ripples die down, and when the time comes, the splash context is metaphorically a little self-contained boat on the surface of the Arena that can be neatly picked off without destroying the underlying environment.
+
+Of course, this does not exclude a splash context from having enormous ripples and becoming so embedded in the Arena that it cannot effectively be removed.
+Let's hope that the rules of 'safe splashing' are not that bad.
