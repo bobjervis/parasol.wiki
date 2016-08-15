@@ -42,6 +42,25 @@ And if you are not careful in your design of both your framework and your plug-i
 Part of this project is to explore the ways that frameworks can be built that are manageable, and that may entail language or runtime support to help.
 While it is unfashionable to use a language that requires that you understand your object lifetimes and manage them, I have implemented a leak detector that has proven very useful in understanding exactly those issues.
 
+### Extensibility
+
+One of the really difficult aspects of Parasol is how additions to an Arena can potentially affect the behavior of existing code and objects.
+
+For example, Parasol allows you to extend a class and overload methods.
+Code written to call a method that can never be overloaded (because you have seen every bit that will ever be compiled) is faster than code written for a more general future where any existing (non-final) method could be extended.
+Classes that only have non-overloaded methods (and those are many) can not only be faster, but they can consume substantially less memory.
+Core numeric data types, for example, are so small that allowing programmers to extend them and support polymorphism on them will substantially increase their size (by at least double).
+A byte, for example, would have to consume 16 bytes if it had to support sub-classes with overloaded methods.
+
+One could mark a bunch of runtime classes as final as a way to manage performance.
+Figuring out how to generate code that could be efficient while a class has no overloaded methods, but then have that code automatically mutate once a new component is added is daunting.
+How do you avoid going back and re-compiling all the existing call sites that _could_ be polymorphic under the new definitions?
+And what becomes of existing base class objects that have no polymorphic support wired in?
+What happens to impacted functions that are already running?
+
+It does appear that a liberal sprinkling of 'final' keywords around the runtime may be wise, since it is likely that unadorned classes will have to use conservative code sequences and memory layouts.
+
+
 ## Lifetime of a Parasol Program
 
 Because Parasol is designed to eventually support creation of distributed applications, even though those features are still in the future, a number of basic design elements already exist.
@@ -65,3 +84,11 @@ That has to change.
 
 In the eventual compiler, we have to assume that there is a set of objects, functions and symbol table information describing the currently running Arena.
 Any new compilation must create an extension to those tables that both integrates with them and yet can be separated from them so the extension can be eventually deleted.
+
+In a distributed environment, I assume that there is some infrastructure that the compiler can leverage to obtain additional resources (e.g. processes and storage on other machines) and which it will use to ensure that each process in an Arena is running 'the same program'.
+Once obtained, the processes participating in an Arena will need a set of protocols to manage their lifetimes and communicate successfully with each other.
+While essential to having successful distributed applications, for the purposes of the compiler we can again assume that such infrastructure will be created outside the compiler (probably as a combination of library code in each process and supporting services running outside the Arena itself).
+That design effort lies in the future.
+
+## Splash Contexts
+
