@@ -44,12 +44,15 @@ variables are similarly grouped.
 Note that string literals are stored with an int length, so they are aligned with each other on 
 int boundaries, so a few gaps appear in string literal storage. 
 Similarly, functions are stored with a null address preceding the first instruction of the function. 
-This null value is used during a delete operation to discirminate between simple functions and closures.<p>
+This null value is used during a delete operation to discirminate between simple functions and closures.
+
 Memory is arranged as follows: 
 
 1. code, 
-1. built-in addresses (static abstract function references),
+1. exception tables
+1. built-in addresses (static abstract function references + native binding vectors),
 1. vtables, 
+1. run-time type information (reflection data)
 1. 8-aligned static variables, 
 1. literals (string, vector, long), 
 1. 4-aligned static variables,
