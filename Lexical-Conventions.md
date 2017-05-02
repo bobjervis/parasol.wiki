@@ -95,7 +95,7 @@ Token | Description
 |= | Inclusive or assignment
 ^ | Bitwise exclusive or
 ^= | Exclusive or assignment
-+ | Plus
+ + | Plus
 += | Plus assignment
 ++ | Increment
 - | Minus
