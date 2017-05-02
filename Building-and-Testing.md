@@ -4,7 +4,7 @@
 
 Currently, the C++ code of the Parasol runtime host is built using a makefile generated from the the Eclipse IDE. You do not need to use Eclipse to take advantage of the makefile, but you will have to have the GNU C++ compiler and runtime libraries installed.
 
-<More to come>
+{More to come}
 
 This generates the file debug\Parasol.exe as well as some .o files in a few sub-directories under debug. You can delete the directories containing .o files at any time.
 The Eclipse project is set up so that you should not submit any of the .o files, but take care to avoid submitting .o files to the repository.
