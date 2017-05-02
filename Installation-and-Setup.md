@@ -2,6 +2,9 @@
 
 The Git repository includes a built Linux and Windows 7 binary of the Parasol runtime.
 If you simply want to run Parasol programs, just pull the entire repository.
+This will include the C++ source, the Parasol source and the test sources.
+
+Once copied, you can safely delete most of the directories unless you are interested in modifying the Parasol runtime itself. You will only need the **bin**, **lib** and **src** directories.
 
 Currently, on Windows the scripts to run the Parasol compiler are not very flexible.
 There you must set your current working directory to the Parasol sub-directory of the repo.
