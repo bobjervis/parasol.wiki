@@ -59,7 +59,7 @@ Memory is arranged as follows:
 1. 2-aligned static variables,
 1. 1-aligned static variables
 
-The code generator works by packing functions and thunks into the <b>_code</b> array as it finishes the 
+The code generator works by packing functions and thunks into the <b>code</b> array as it finishes the 
 generation of each function. 
 It isn't possible, then, to know the offsets of the various literals and variables when the code is packed in.
 During code generation, a list of fixups is maintained.
