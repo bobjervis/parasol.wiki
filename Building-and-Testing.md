@@ -1,3 +1,14 @@
+# Linux Development
+
+## Building the parasolrt Runtime Host
+
+Currently, the C++ code of the Parasol runtime host is built using a makefile generated from the the Eclipse IDE. You do not need to use Eclipse to take advantage of the makefile, but you will have to have the GNU C++ compiler and runtime libraries installed.
+
+<More to come>
+
+This generates the file debug\Parasol.exe as well as some .o files in a few sub-directories under debug. You can delete the directories containing .o files at any time.
+The Eclipse project is set up so that you should not submit any of the .o files, but take care to avoid submitting .o files to the repository.
+
 # Windows Development
 
 ## Building The Parasol.exe Runtime Host
@@ -5,8 +16,6 @@
 Currently, the C++ code of the Parasol runtime host is built using the Eclipse C++ build process, integrated with mingw-64.
 This generates the file debug\Parasol.exe as well as some .o files in a few sub-directories under debug. You can delete the directories containing .o files at any time.
 The Eclipse project is set up so that you should not submit any of the .o files, but take care to avoid submitting .o files to the repository.
-
-When a port of the runtime to Linux is undertaken (it's one of the outstanding tickets), the build get a little more complicated.
 
 ### SectionType enums
 
