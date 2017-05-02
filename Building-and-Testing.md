@@ -4,10 +4,34 @@
 
 Currently, the C++ code of the Parasol runtime host is built using a makefile generated from the the Eclipse IDE. You do not need to use Eclipse to take advantage of the makefile, but you will have to have the GNU C++ compiler and runtime libraries installed.
 
-{More to come}
+There are two Eclipse projects defined in the Parasol repository. The project in the main directory should be loaded for Windows development, while the project in the z_linux directory should be loaded for Linux development.
 
-This generates the file debug\Parasol.exe as well as some .o files in a few sub-directories under debug. You can delete the directories containing .o files at any time.
+### Setup
+
+You can run the makefile or use Eclipse to build the `parasolrt` binary without additional steps. However, the easiest way to run the built binary without copying it somewhere else is to run the `setup` script in the `z_linux` directory. It will set up some links so that the Linux build directory looks like a complete Parasol runtime installation.
+
 The Eclipse project is set up so that you should not submit any of the .o files, but take care to avoid submitting .o files to the repository.
+
+### SectionType enums
+
+This enum is actually defined in the Parasol sources.
+The corresponding C++ header file (parasol_enums.h) is built from the Parasol sources using the following command:
+
+    genhdr compiler/main.p runtime/Parasol/parasol_enums.h
+
+This **genHeader.p** script will parse the compiler sources, extract declarations marked with the @Header annotation and writes them using C++ syntax. 
+Each enum member is written with a prefix given in the @Header annotation.
+For example, in src/lib/pxi.p, the SectionType declaration looks like:
+
+    @Header("ST_")
+    enum SectionType {
+
+If you omit the argument entirely, each enum member will have the prefix "<null>" attached. 
+This is a bug.
+The @Header annotation with no argument should be equivalent to @Header("").
+
+Currently, you cannot annotate a class declaration with a @Header annotation.
+The intention is to extend this in the future, in particular to facilitate the implementation of exception handling (since at least some exception handling code has to be written in C++).
 
 # Windows Development
 
@@ -19,13 +43,13 @@ The Eclipse project is set up so that you should not submit any of the .o files,
 
 ### SectionType enums
 
-These two enums are actually defined in the Parasol sources.
+This enum is actually defined in the Parasol sources.
 The corresponding C++ header file (parasol_enums.h) is built from the Parasol sources using the following command:
 
     bin\pc src/util/genHeader.p compiler/main.p runtime/Parasol/parasol_enums.h
 
 This **genHeader.p** script will parse the compiler sources, extract declarations marked with the @Header annotation and writes them using C++ syntax. 
-Each enum member is ritten with a prefix given in the @Header annotation.
+Each enum member is written with a prefix given in the @Header annotation.
 For example, in src/lib/pxi.p, the SectionType declaration looks like:
 
     @Header("ST_")
