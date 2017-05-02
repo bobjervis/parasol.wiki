@@ -45,6 +45,19 @@ The process starts by building a series of pxi files, each built using the prior
 The rebuild process involves running the full test suite using the newly built binaries.
 This suite takes around 15-20 minutes, is currently single-threaded, and consumes around 250MB of RAM.
 
+## Testing
+
+The script **regress** will run the full suite of tests based on the current state of the compiler/runtime sources.
+This script will run over 2,000 tests and verify that the compiler successfully builds itself.
+It takes about 15-20 minutes to complete.
+
+If one of the 'run' tests fails, or indeed any of the test files found in test/src, you can run them individually by using the **unit** script, with the base name of the source file.
+For example, if you wanted to run the script test/src/coerce_ops.p, you would use the command line:
+
+`    unit coerce_ops`
+
+Most of these individual tests run almost instantly and none take more than a couple of seconds to complete.
+
 # Windows Development
 
 ## Building The Parasol.exe Runtime Host
@@ -85,8 +98,8 @@ This suite takes around 10 minutes, is currently single-threaded, and consumes a
 ## Testing
 
 The script **bin\regress** will run the full suite of tests based on the current state of the compiler/runtime sources.
-This script will run over 1300 tests and verify that the compiler successfully builds itself.
-It takes about 2 minutes to complete.
+This script will run over 2,000 tests and verify that the compiler successfully builds itself.
+It takes about 15-20 minutes to complete.
 
 If one of the 'run' tests fails, or indeed any of the test files found in test\src, you can run them individually by using the **bin\unit** script, with the base name of the source file.
 For example, if you wanted to run the script test/src/coerce_ops.p, you would use the command line:
