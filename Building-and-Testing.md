@@ -21,7 +21,7 @@ The corresponding C++ header file (parasol_enums.h) is built from the Parasol so
 
     genhdr compiler/main.p runtime/Parasol/parasol_enums.h
 
-This **genHeader.p** script will parse the compiler sources, extract declarations marked with the @Header annotation and writes them using C++ syntax. 
+This **genhdr** script will parse the compiler sources, extract declarations marked with the @Header annotation and writes them using C++ syntax. 
 Each enum member is written with a prefix given in the @Header annotation.
 For example, in src/lib/pxi.p, the SectionType declaration looks like:
 
@@ -34,6 +34,16 @@ The @Header annotation with no argument should be equivalent to @Header("").
 
 Currently, you cannot annotate a class declaration with a @Header annotation.
 The intention is to extend this in the future, in particular to facilitate the implementation of exception handling (since at least some exception handling code has to be written in C++).
+
+### Building the x86_64_lnx.pxi Runtime
+
+The script **rebuild** will build a new pxi file and test it.
+Try to avoid checking in changes while this script fails.
+
+The process starts by building a series of pxi files, each built using the prior one. ormally that process will converge on identical pxi files after two iterations, but recently a set of metadata changes only converged after three iterations.
+
+The rebuild process involves running the full test suite using the newly built binaries.
+This suite takes around 15-20 minutes, is currently single-threaded, and consumes around 250MB of RAM.
 
 # Windows Development
 
