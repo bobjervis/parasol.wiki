@@ -1,20 +1,23 @@
 # Declarations
 
- | Production
----- | ----
+ | Production  
+---- | ----  
 _declaration_: | 	  _object_declaration_  
-    | _class_declaration_
-    | _monitor_declaration_
-    | _enum_declaration_
-    | _flags_declararion_
-    | _function_declaration_
-    | _abstract_function_declaration_
-    | _constructor_
-    | _destructor_
+    | _class_declaration_  
+    | _monitor_declaration_  
+    | _enum_declaration_  
+    | _flags_declararion_  
+    | _function_declaration_  
+    | _abstract_function_declaration_  
+    | _constructor_  
+    | _destructor_  
+
 _parameter_list_: | **(** [ _parameter_ [ **,** _parameter_ ] ... ] **)**
-_qualifiers_: | **final**
+
+_qualifiers_: | **final**  
    | **static**
-_class_name_: | _identifier_
+
+_class_name_: | _identifier_  
 
 ## Visibility
 
