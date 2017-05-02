@@ -1,15 +1,15 @@
 # Requirements
 
-The Git repository includes a built Windows 7 binary of the Parasol runtime in Parasol/debug/Parasol.exe.
+The Git repository includes a built Linux and Windows 7 binary of the Parasol runtime.
 If you simply want to run Parasol programs, just pull the entire repository.
 
-Currently, the scripts to run the Parasol compiler are not very flexible.
-You must set your current working directory to the Parasol sub-directory of the repo.
+Currently, on Windows the scripts to run the Parasol compiler are not very flexible.
+There you must set your current working directory to the Parasol sub-directory of the repo.
+Linux scripts have been written so that you should be able to put the bin directory of the repository in your path and be able to run the Parasol commands from any directory.
 
 ## Rebuilding the Runtime
 
 The Parasol runtime is a C++ program that includes the logic for loading the Parasol compiler and running it.
-The runtime also include a byte-code interpreter intended for us in porting the language to a new operating environment.
 
 You will need the [mingw-w64](http://mingw-w64.org/doku.php) GNU C++ build toolset. The current Parasol product is built with mingw version 3.0.0.
 The mingw project has much newer versions, which will probably work but your mileage may vary.
