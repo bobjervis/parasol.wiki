@@ -2,7 +2,7 @@
 
  | Production
 ---- | ----
-_declaration_: | 	  _object_declaration_
+_declaration_: | 	  _object_declaration_  
     | _class_declaration_
     | _monitor_declaration_
     | _enum_declaration_
