@@ -8,7 +8,9 @@ There are two Eclipse projects defined in the Parasol repository. The project in
 
 ### Setup
 
-You can run the makefile or use Eclipse to build the `parasolrt` binary without additional steps. However, the easiest way to run the built binary without copying it somewhere else is to run the `setup` script in the `z_linux` directory. It will set up some links so that the Linux build directory looks like a complete Parasol runtime installation.
+You can run the makefile or use Eclipse to build the `parasolrt` binary without additional steps. However, the easiest way to run the built binary without copying it somewhere else is to run the following script in the `z_linux` directory. It will set up some links so that the Linux build directory looks like a complete Parasol runtime installation:
+
+    z_linux/setup
 
 The Eclipse project is set up so that you should not submit any of the .o files, but take care to avoid submitting .o files to the repository.
 
