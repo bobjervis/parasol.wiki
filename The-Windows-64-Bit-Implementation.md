@@ -31,8 +31,7 @@ environments feasible.
 
 ## Memory Layout
 
-Since the objects manipulated by a Parasol program are the same, whether they are manipulated using the 
-byte-code interpreter or native code makes no difference. The language provides a variety of ways to  define static data storage:
+The language provides a variety of ways to  define static data storage:
 
 * String literals
 * Vtables
