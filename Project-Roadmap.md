@@ -45,12 +45,6 @@ The parsing logic is generally complete.
 
 ### Type analysis
 
-#### Interfaces
-
-The **implements** clauses must be checked for correct references and the **interface** definitions must be validated and tagged.
-
-Symbol table entries must be created for interfaces.
-
 #### Reductions
 
 Operator-based reductions are partially implemented.
@@ -84,10 +78,6 @@ The basic exception handling is complete, although there are some known memory l
 #### monitors/destructors
 
 In concert with exception handling, the stack management and lifetime arrangements also need to be worked out. This should permit some improved garbage collection from the compiler.
-
-#### Interfaces
-
-The code for interface vtables must be written and code to generate thunks to map interfaces to the underlying class object.
 
 #### Reductions
 
