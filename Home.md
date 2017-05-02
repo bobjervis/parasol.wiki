@@ -29,6 +29,8 @@ Interested developers are invited to participate.
 
 [Language Reference](https://github.com/bobjervis/parasol/wiki/Parasol-Language-Reference)
 
+[The Linux 64-Bit Implementation](https://github.com/bobjervis/parasol/wiki/The-Linux-64-Bit-Implementation)
+
 [The Windows 64-Bit Implementation](https://github.com/bobjervis/parasol/wiki/The-Windows-64-Bit-Implementation)
 
 [Installation and Setup](https://github.com/bobjervis/parasol/wiki/Installation-and-Setup)
