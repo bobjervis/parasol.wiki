@@ -16,7 +16,7 @@ Note that the statements can include executable code expressions as well as decl
 
 ## Statements
 
- | Production
+Rule | Production
 ---- | ----
 _statement_:	| [ _annotation_list_ ] _base_statement_
 _base_statement_: | _empty_statement_  
@@ -31,7 +31,7 @@ The statements of Parasol correspond closely to those of C++, Java and related l
 
 ### Annotations
 
- | Production
+Rule | Production
 ---- | ----
 _annotation_list_: | ( **@** _identifier_ [ **(** _expression_ **)** ] ) ...
 
@@ -44,7 +44,7 @@ Whether annotations will be extended to be allowed on non-definition statements 
 
 ### Empty Statement
 
- | Production
+Rule | Production
 ---- | ----
 _empty_statement_:	|  **;**  
 
@@ -53,7 +53,7 @@ The statement has no effect.
 
 ### Expression Statements
 
- | Production
+Rule | Production
 ---- | ----
 _expression_statement_:	| _expression_ **;**  
 
@@ -62,7 +62,7 @@ When the statement is executed, the expression is evaluated.
 
 ### Blocks
 
- | Production
+Rule | Production
 ---- | ----
 _block_: | [ _lock_prefix_ ] **{** [ _statement_ ] ... **}**
 _lock_prefix_: | **lock** **(** _expression_ **)**
@@ -84,7 +84,7 @@ See [Declarations](https://github.com/bobjervis/parasol/wiki/Parasol-Declaration
 
 ## Control Flow
 
- | Production
+Rule | Production
 ---- | ----
 _control_flow_statement_: | _if_statement_ 
     | _switch_statement_
@@ -97,7 +97,7 @@ _control_flow_statement_: | _if_statement_
 
 ### If Statements
 
- | Production
+Rule | Production
 ---- | ----
 _if_statement_: | **if (** _expression_ **)** _statement_ [ **else** _statement_ ] 
 
@@ -107,7 +107,7 @@ If false, then any else statement that is supplied is performed instead.
 
 ### Switch Statements
 
- | Production
+Rule | Production
 ---- | ----
 _switch_statement_: | **switch (** _expression_ **)** _statement_  
 		| **case** _expression_ **:** _statement_  
@@ -123,7 +123,7 @@ If no default case exists and the control expression value does not match any ca
 
 ### Looping Statements
 
- | Production
+Rule | Production
 ---- | ----
 _looping_statement_:	| **while (** _expression_ **)** _statement_  
 		| **do** _statement_ **while (** _expression_ **) ;**  
@@ -133,14 +133,14 @@ _looping_statement_:	| **while (** _expression_ **)** _statement_
 
 ### Try Statements
 
- | Production
+Rule | Production
 ---- | ----
 _try_statement_:		| **try** _statement_ [ _catch_clause_ ] ... [ **finally** _statement_ ]
 _catch_clause_: | ( **catch (** _expression_ _identifier_ **)** _statement_ ) ...
 
 ## Namespaces
 
- | Production
+Rule | Production
 ---- | ----
 _namespace_statement_:		| **namespace** _namespace_ **;**  
 _import_:	| **import** [ _identifier_ **=** ] _qualified_reference_ **;**
