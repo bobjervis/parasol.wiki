@@ -1,37 +1,37 @@
 # Declarations
 
- | Production  
+| | Production  
 ---- | ----  
 _declaration_: | 	  _object_declaration_  
-    | _class_declaration_  
-    | _monitor_declaration_  
-    | _enum_declaration_  
-    | _flags_declararion_  
-    | _function_declaration_  
-    | _abstract_function_declaration_  
-    | _constructor_  
-    | _destructor_  
+|    | _class_declaration_  
+|    | _monitor_declaration_  
+|    | _enum_declaration_  
+|    | _flags_declararion_  
+|    | _function_declaration_  
+|    | _abstract_function_declaration_  
+|    | _constructor_  
+|    | _destructor_  
 
 _parameter_list_: | **(** [ _parameter_ [ **,** _parameter_ ] ... ] **)**
 
 _qualifiers_: | **final**  
-   | **static**
+|   | **static**
 
 _class_name_: | _identifier_  
 
 ## Visibility
 
- | Production
+| | Production
 ---- | ----
 _visibility_: | **public**
-   | **private**
-   | **protected**
+|   | **private**
+|   | **protected**
 
 If a visibility specifier appears at the beginning of a declaration, then all identifiers defined by that declaration share that visibility.
 
 ## Object Declarations
 
- | Production
+| | Production
 ---- | ----
 _object_declaration_: | 	  [ **static** ] _expression initializer_ [ **,** _initializer_ ] ... **;**
 
@@ -41,11 +41,11 @@ The initial expression declares the type of each initializer identifier.
 
 ## Classes
 
- | Production
+| | Production
 ---- | ----
 _class_declaration_: | 	[ _qualifiers_ ] ... _class_core_declaration_
 _class_core_declaration_: | **class** _identifier_ _class_body_
- | **class** _identifier_ [ **=** _expression_ ] **;**
+| | **class** _identifier_ [ **=** _expression_ ] **;**
 _class_body_: | [ _template_ ] [ _base_ ] [ _implements_list_ ] _block_
 _base_: | **extends** _expression_
 
@@ -66,10 +66,10 @@ It may well be possible to produce better code than **var** variables might, bec
 
 ## Monitors
 
- | Production
+| | Production
 ---- | ----
 _monitor_declaration_: | **monitor** _identifier_ _block_
- | **monitor** _identifier_ **;**
+| | **monitor** _identifier_ **;**
 
 A monitor declaration defines the identifier of a monitor object.
 The optional block may contain declarations of any number of contained member objects.
@@ -79,7 +79,7 @@ In addition, there are methods on the monitor object itself that can be used to 
 
 ## Enums
 
- | Production
+| | Production
 ---- | ----
 _enum_declaration_:	| [ _qualifiers_ ] ... **enum** _identifier_ **{** _enum_body_ **}**
 _enum_body_:		| _enum_ [ **,** _enum_ ] ... [ **,** ] [ **;** [ statement ] ... ]
@@ -91,7 +91,7 @@ If a enumeration declaration includes statements after the list of enumerated va
 
 ## Flags
 
- | Production
+| | Production
 ---- | ----
 _flags_declaration_: | [ _qualifiers_ ] ... **flags** _identifier_ [ _base_ ] **{** [ _flag_ [ **,** _flag_ ] ... ] [ **,** ] **}**
 _flag_: | _identifier_
@@ -103,11 +103,11 @@ Each instance of a flags class contains enough bits to hold all the defined flag
 
 ## Function Definitions
 
- | Production
+| | Production
 ---- | ----
 _function_declaration_: | [ _qualifiers_ ] _expression name parameter_list function_body_
 _function_body_: | _block_
- | **;**
+| | **;**
 
 A function declaration defines the name of a function and provides the specification of the parameters for that function as well as the function implementation.
 
@@ -117,7 +117,7 @@ When a function object is called, the function whose value was most recently ass
 
 ## Abstract Functions
 
- | Production
+| | Production
 ---- | ----
 _abstract_function_declaration_: | **abstract** _expression name parameter_list_ **;**
 
@@ -126,7 +126,7 @@ In this form, there is no function body provided.
 
 ## Constructors
 
- | Production
+| | Production
 ---- | ----
 _constructor_: 	| _class_name parameter_list function_body_
 
@@ -134,7 +134,7 @@ A function declared with just the enclosing class name (and no return type expre
 
 ## Destructors
 
- | Production
+| | Production
 ---- | ----
 _destructor_: | **~** _class_name **()** function_body_
 
