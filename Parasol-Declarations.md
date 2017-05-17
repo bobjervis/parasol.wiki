@@ -11,12 +11,9 @@ _declaration_: | 	  _object_declaration_
 |    | _abstract_function_declaration_  
 |    | _constructor_  
 |    | _destructor_  
-
 _parameter_list_: | **(** [ _parameter_ [ **,** _parameter_ ] ... ] **)**
-
 _qualifiers_: | **final**  
 |   | **static**
-
 _class_name_: | _identifier_  
 
 ## Visibility
