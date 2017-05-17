@@ -1,68 +1,68 @@
 # Expressions
 
- | Production
+| | Production
 ---- | ----
 _expression_:	|  _assignment_
-			| _expression_ **,** _assignment_
+|			| _expression_ **,** _assignment_
 _assignment_:	|  _conditional_
-			| _assignment_ **=** _assignment_
-			| _assignment_ **+=** _assignment_
-			| _assignment_ **-=** _assignment_
-			| _assignment_ **\*=** _assignment_
-			| _assignment_ **/=** _assignment_
-			| _assignment_ **%=**  _assignment_
-			| _assignment_ **&=** _assignment_
-			| _assignment_ **^=** _assignment_
-			| _assignment_ **\|=** _assignment_
-			| _assignment_ **<<=** _assignment_
-			| _assignment_ **>>=** _assignment_
-			| _assignment_ **>>>=** _assignment_
+|			| _assignment_ **=** _assignment_
+|			| _assignment_ **+=** _assignment_
+|			| _assignment_ **-=** _assignment_
+|			| _assignment_ **\*=** _assignment_
+|			| _assignment_ **/=** _assignment_
+|			| _assignment_ **%=**  _assignment_
+|			| _assignment_ **&=** _assignment_
+|			| _assignment_ **^=** _assignment_
+|			| _assignment_ **\|=** _assignment_
+|			| _assignment_ **<<=** _assignment_
+|			| _assignment_ **>>=** _assignment_
+|			| _assignment_ **>>>=** _assignment_
 _conditional_: |  _binary_
-			| _binary_ **?** expression **:** conditional
+|			| _binary_ **?** expression **:** conditional
 _binary_:		|  _unary_
-			| _binary_ * _binary_
-			| _binary_ **/** _binary_
-			| _binary_ **%**  _binary_
-			| _binary_ **+** _binary_
-			| _binary_ **-** _binary_
-			| _binary_ **<<** _binary_
-			| _binary_ **>>** _binary_
-			| _binary_ **>>>** _binary_
-			| _binary_ **..** _binary_
-			| _binary_ **==** _binary_
-			| _binary_ **!=** _binary_
-			| _binary_ **===** _binary_
-			| _binary_ **!==** _binary_
-			| _binary_ **<** _binary_
-			| _binary_ **>** _binary_
-			| _binary_ **>=** _binary_
-			| _binary_ **<=** _binary_
-			| _binary_ **<>** _binary_
-			| _binary_ **<>=** _binary_
-			| _binary_ **!>** _binary_
-			| _binary_ **!<** _binary_
-			| _binary_ **!>=** _binary_
-			| _binary_ **!<=** _binary_
-			| _binary_ **!<>** _binary_
-			| _binary_ **!<>=** _binary_
-			| _binary_ **&** _binary_
-			| _binary_ **^** _binary_
-			| _binary_ **\|** _binary_
-			| _binary_ **&&** _binary_
-			| _binary_ **\|\|** _binary_
-			| _binary_ **new** [ _placement_ ] _binary_
-			| _binary_ **delete** _binary_
+|			| _binary_ * _binary_
+|			| _binary_ **/** _binary_
+|			| _binary_ **%**  _binary_
+|			| _binary_ **+** _binary_
+|			| _binary_ **-** _binary_
+|			| _binary_ **<<** _binary_
+|			| _binary_ **>>** _binary_
+|			| _binary_ **>>>** _binary_
+|			| _binary_ **..** _binary_
+|			| _binary_ **==** _binary_
+|			| _binary_ **!=** _binary_
+|			| _binary_ **===** _binary_
+|			| _binary_ **!==** _binary_
+|			| _binary_ **<** _binary_
+|			| _binary_ **>** _binary_
+|			| _binary_ **>=** _binary_
+|			| _binary_ **<=** _binary_
+|			| _binary_ **<>** _binary_
+|			| _binary_ **<>=** _binary_
+|			| _binary_ **!>** _binary_
+|			| _binary_ **!<** _binary_
+|			| _binary_ **!>=** _binary_
+|			| _binary_ **!<=** _binary_
+|			| _binary_ **!<>** _binary_
+|			| _binary_ **!<>=** _binary_
+|			| _binary_ **&** _binary_
+|			| _binary_ **^** _binary_
+|			| _binary_ **\|** _binary_
+|			| _binary_ **&&** _binary_
+|			| _binary_ **\|\|** _binary_
+|			| _binary_ **new** [ _placement_ ] _binary_
+|			| _binary_ **delete** _binary_
 _unary_:		|  _term_
- | _reduction_
-			| **+** _unary_
-			| **-** _unary_
-			| **~** _unary_
-			| **&** _unary_
-			| **!** _unary_
-			| **++** _unary_
-			| **--**_unary_
-			| **new** [ _placement_ ] _unary_
-			| **delete** _unary_
+| | _reduction_
+|			| **+** _unary_
+|			| **-** _unary_
+|			| **~** _unary_
+|			| **&** _unary_
+|			| **!** _unary_
+|			| **++** _unary_
+|			| **--**_unary_
+|			| **new** [ _placement_ ] _unary_
+|			| **delete** _unary_
 _placement_:		| **(** _expression_ **)**
 _reduction_: | **+=** _unary_
 
@@ -73,7 +73,7 @@ All operators on the same row have the specified associativity.
 
 For operators that are not found in C, special notes provide some indication of what the operators mean.
 
-Operator(s) | Associativity | Special Notes
+| Operator(s) | Associativity | Special Notes
 ---- | ---- | ----
 **\* /** **%**  | left
 **+** **-** | left
@@ -95,58 +95,58 @@ For an explanation of how types are assigned to expressions, see:
 
 # Terms
 
- | Production
+| | Production
 ---- | ----
 _term_:	|	  _atom_
-			| _term_ **++**
-			| _term_ **--**
-			| _term_ **(** [ _parameter_list_ ] **)**
-			| _term_ **[** [ _expression_ ] **]** [ _value_initializer_list_ ]
-			| _term_ **[** _expression_ **:** [ _expression_ ] **]**
-			| _term_ **...**
-			| _term_ **.** _identifier_
-			| _term_ **. bytes**
+|			| _term_ **++**
+|			| _term_ **--**
+|			| _term_ **(** [ _parameter_list_ ] **)**
+|			| _term_ **[** [ _expression_ ] **]** [ _value_initializer_list_ ]
+|			| _term_ **[** _expression_ **:** [ _expression_ ] **]**
+|			| _term_ **...**
+|			| _term_ **.** _identifier_
+|			| _term_ **. bytes**
 _value_initializer_list_: | **{** [ _value_initializer_ [ **,** _value_initializer_ ] ... ] **}**
 _value_initializer_: |	  _assignment_
 
 # Atoms
 
- | Production
+| | Production
 ---- | ----
 _atom_: |		  _identifier_
-			| _integer_
-			| _character_
-			| _string_
-			| _floating_point_
-			| **this**
-			| **super**
-			| **true**
-			| **false**
-			| **null**
-			| **(** _expression_ **)**
-			| **class** _class_body_
-			| **function** _term_ [ _block_ ]
+|			| _integer_
+|			| _character_
+|			| _string_
+|			| _floating_point_
+|			| **this**
+|			| **super**
+|			| **true**
+|			| **false**
+|			| **null**
+|			| **(** _expression_ **)**
+|			| **class** _class_body_
+|			| **function** _term_ [ _block_ ]
 _integer_: | _nonzero_ [ _digit_ ] ...
- | **0** [ _octal_ ] ...
- | **0x** _hex_digit_ [ _hex_digit_ ] ...
+| | **0** [ _octal_ ] ...
+| | **0x** _hex_digit_ [ _hex_digit_ ] ...
 _nonzero_: | **1** \| **2** \| **3** \| **4** \| **5** \| **6** \| **7** \| **8** \| **9**
 _digit_: | _nonzero_
-| **0**
+| | **0**
 _octal_: | **0** \| **1** \| **2** \| **3** \| **4** \| **5** \| **6** \| **7**
 _hex_digit_: | _digit_
- | **a** \| **b** \| **c** \| **d** \| **e** \| **f** \| **A** \| **B** \| **C** \| **D** \| **E** \| **F**
+| | **a** \| **b** \| **c** \| **d** \| **e** \| **f** \| **A** \| **B** \| **C** \| **D** \| **E** \| **F**
 _character_: | **'** _any_character_ **'**
- | **'** _escape_ **'**
+| | **'** _escape_ **'**
 _string_: | **"** [ _any_character_ \| _escape_ ] ... **"**
 _escape_: | **\\a**
- | **\\b**
- | **\\f**
- | **\\n**
- | **\\r**
- | **\\t**
- | **\\v**
- | **\\0** _octal_
- | **\\0x** _hex_digit_ [ _hex_digit_ ] ...
- | **\\0X** _hex_digit_ [ _hex_digit_ ] ...
- | **\\u** _hex_digit_ [ _hex_digit_ ] ...
- | **\\U** _hex_digit_ [ _hex_digit_ ] ...
+| | **\\b**
+| | **\\f**
+| | **\\n**
+| | **\\r**
+| | **\\t**
+| | **\\v**
+| | **\\0** _octal_
+| | **\\x** _hex_digit_ [ _hex_digit_ ] ...
+| | **\\X** _hex_digit_ [ _hex_digit_ ] ...
+| | **\\u** _hex_digit_ [ _hex_digit_ ] ...
+| | **\\U** _hex_digit_ [ _hex_digit_ ] ...
