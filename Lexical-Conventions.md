@@ -93,7 +93,7 @@ Token | Description
 && | Logical And
 &= | And assignment
 \| | Bitwise inclusive or
-|= | Inclusive or assignment
+\|= | Inclusive or assignment
 ^ | Bitwise exclusive or
 ^= | Exclusive or assignment
  + | Plus
