@@ -16,13 +16,13 @@ Note that the statements can include executable code expressions as well as decl
 
 ## Statements
 
-__ | Production |
+_ _ | Production |
 ---- | ---- |
 _statement_:	| [ _annotation_list_ ] _base_statement_ |
 _base_statement_: | _empty_statement_  |
-__		| _expression_statement_ | 
-__		| _block_  |
-__		| [ _visibility_ ]  _declaration_ |
+| 		| _expression_statement_ | 
+_ _		| _block_  |
+_ _		| [ _visibility_ ]  _declaration_ |
 __    | _control_flow_statement_ |
 __		| _import_  |
 __    | _namespace_statement_ |
