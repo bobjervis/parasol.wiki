@@ -22,6 +22,7 @@ It isn't exactly agile, since I am in a number of cases only partially implement
 The intention is to have substantially all of the features currently described under the syntax implemented as part of the next 'release' of the language.
 Until then, each committed build has passed the full Parasol test suite.
 
+Recently, a Linux port has been completed so Parasol programs canbe written for either Windows or Linux.
 
 Interested developers are invited to participate.
 
