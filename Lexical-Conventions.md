@@ -99,8 +99,8 @@ Token | Description
  \+ | Plus
 \+= | Plus assignment
 \+\+ | Increment
-- | Minus
--= | Minus assignment
+\- | Minus
+\-= | Minus assignment
 \-\- | Decrement
 / | Division
 /= | Divide assignment
