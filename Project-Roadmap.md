@@ -29,12 +29,12 @@ This phase used the byte-code compiler to create a native Intel 64-bit code gene
 From the beginning I've wanted Parasol to support vector operations natively.
 The initial implementation is intended to be functional, but not especially performant.
 
-## Linux
+## Linux (Implementation)
 
 The base for development has shifted from Windows to Linux.
 A Linux port is fully operational and is under active development.
 
-## Web Infrastructure
+## Web Infrastructure (Runtime)
 
 The Parasol runtime has been expanded to include a working HTTP server with support for WebSockets.
 There is also a JSON parser and the start of bindings for the openssl crypto library.
