@@ -6,7 +6,7 @@ When a left-side rule expands to multiple alternatives, each alternative is writ
 
 ## File Structure
 
-| | Production
+| | Production ||
 ------ | ------
 _file_:   |  ( _statement_ ) ...
 			
@@ -16,7 +16,7 @@ Note that the statements can include executable code expressions as well as decl
 
 ## Statements
 
-| | Production |
+| | Production ||
 ---- | ---- |
 _statement_:	| [ _annotation_list_ ] _base_statement_ |
 _base_statement_: | _empty_statement_  |
@@ -31,7 +31,7 @@ The statements of Parasol correspond closely to those of C++, Java and related l
 
 ### Annotations
 
-Rule | Production
+| | Production ||
 ---- | ----
 _annotation_list_: | ( **@** _identifier_ [ **(** _expression_ **)** ] ) ...
 
@@ -44,7 +44,7 @@ Whether annotations will be extended to be allowed on non-definition statements 
 
 ### Empty Statement
 
-Rule | Production
+| | Production ||
 ---- | ----
 _empty_statement_:	|  **;**  
 
@@ -53,7 +53,7 @@ The statement has no effect.
 
 ### Expression Statements
 
-Rule | Production
+| | Production ||
 ---- | ----
 _expression_statement_:	| _expression_ **;**  
 
