@@ -121,8 +121,8 @@ Token | Description
 <= | Less than or equal
 <> | Less than or greater than
 <>= | Less than, greater than or equal (not a NaN)
-> | Greater than
->= | Greater than or equal
+\> | Greater than
+\>= | Greater than or equal
 ! | Logical Not
 != | Not equal
 !== | Not identical
