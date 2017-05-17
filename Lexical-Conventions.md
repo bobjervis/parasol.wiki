@@ -69,6 +69,7 @@ The following identifiers are treated as keywords and may not appear as normal i
 * protected
 * public
 * return
+* self
 * static
 * super
 * switch
