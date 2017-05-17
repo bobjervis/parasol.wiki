@@ -6,7 +6,7 @@ When a left-side rule expands to multiple alternatives, each alternative is writ
 
 ## File Structure
 
-| | Production ||
+| | Production 
 ------ | ------
 _file_:   |  ( _statement_ ) ...
 			
@@ -16,7 +16,7 @@ Note that the statements can include executable code expressions as well as decl
 
 ## Statements
 
-| | Production ||
+| | Production 
 ---- | ---- |
 _statement_:	| [ _annotation_list_ ] _base_statement_ |
 _base_statement_: | _empty_statement_  |
@@ -31,7 +31,7 @@ The statements of Parasol correspond closely to those of C++, Java and related l
 
 ### Annotations
 
-| | Production ||
+| | Production 
 ---- | ----
 _annotation_list_: | ( **@** _identifier_ [ **(** _expression_ **)** ] ) ...
 
@@ -44,7 +44,7 @@ Whether annotations will be extended to be allowed on non-definition statements 
 
 ### Empty Statement
 
-| | Production ||
+| | Production 
 ---- | ----
 _empty_statement_:	|  **;**  
 
@@ -53,7 +53,7 @@ The statement has no effect.
 
 ### Expression Statements
 
-| | Production ||
+| | Production 
 ---- | ----
 _expression_statement_:	| _expression_ **;**  
 
@@ -62,7 +62,7 @@ When the statement is executed, the expression is evaluated.
 
 ### Blocks
 
-Rule | Production
+| | Production
 ---- | ----
 _block_: | [ _lock_prefix_ ] **{** [ _statement_ ] ... **}**
 _lock_prefix_: | **lock** **(** _expression_ **)**
@@ -84,20 +84,20 @@ See [Declarations](https://github.com/bobjervis/parasol/wiki/Parasol-Declaration
 
 ## Control Flow
 
-Rule | Production
+| | Production
 ---- | ----
 _control_flow_statement_: | _if_statement_ 
-    | _switch_statement_
-     | _looping_statement_
-  | **break ;**  
-		| **continue ;**  
-		| **return** [ _expression_ ] **;**  
-		| **throw** _expression_ **;**  
- | _try_statement_
+|    | _switch_statement_
+|     | _looping_statement_
+|  | **break ;**  
+|		| **continue ;**  
+|		| **return** [ _expression_ ] **;**  
+|		| **throw** _expression_ **;**  
+| | _try_statement_
 
 ### If Statements
 
-Rule | Production
+| | Production
 ---- | ----
 _if_statement_: | **if (** _expression_ **)** _statement_ [ **else** _statement_ ] 
 
@@ -107,11 +107,11 @@ If false, then any else statement that is supplied is performed instead.
 
 ### Switch Statements
 
-Rule | Production
+| | Production
 ---- | ----
 _switch_statement_: | **switch (** _expression_ **)** _statement_  
-		| **case** _expression_ **:** _statement_  
-		| **default :** _statement_  
+|		| **case** _expression_ **:** _statement_  
+|		| **default :** _statement_  
 
 A switch statement evaluates the control expression which must have integral or enum type.
 The statement following the controlling expression generally includes one or more case and default statements.
@@ -123,32 +123,32 @@ If no default case exists and the control expression value does not match any ca
 
 ### Looping Statements
 
-Rule | Production
+| | Production
 ---- | ----
 _looping_statement_:	| **while (** _expression_ **)** _statement_  
-		| **do** _statement_ **while (** _expression_ **) ;**  
-		| **for (** [ _expression_ ] **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
-		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
-		| **for (** _expression identifier_ **=** _expression_ **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
+|		| **do** _statement_ **while (** _expression_ **) ;**  
+|		| **for (** [ _expression_ ] **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
+|		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
+|		| **for (** _expression identifier_ **=** _expression_ **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
 
 ### Try Statements
 
-Rule | Production
+| | Production
 ---- | ----
 _try_statement_:		| **try** _statement_ [ _catch_clause_ ] ... [ **finally** _statement_ ]
 _catch_clause_: | ( **catch (** _expression_ _identifier_ **)** _statement_ ) ...
 
 ## Namespaces
 
-Rule | Production
+| | Production
 ---- | ----
 _namespace_statement_:		| **namespace** _namespace_ **;**  
 _import_:	| **import** [ _identifier_ **=** ] _qualified_reference_ **;**
 _namespace_:	| _dotted_name_ **:** _dotted_name_
 _qualified_reference_:	| _namespace_
-   | _namespace_ **.** _identifier_
+|   | _namespace_ **.** _identifier_
 _dotted_name_: | _identifier_
-  | _dotted_name_ **.** _identifier_
+|  | _dotted_name_ **.** _identifier_
 
 A _namespace statement_ may occur at the file level only.
 All objects in the file belong to the named namespace.
