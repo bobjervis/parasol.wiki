@@ -232,10 +232,10 @@ Any token containing an invalid escape sequence or a sequence whose value is out
 Text beginning with a // sequence up to the end of the same line is a _single-line comment_.
 All text on the line following the // pair is ignored.
 
-Text beginning with a /* and ending with an */, possibly spanning multiple lines, is a _block comment_ and all enclosed text is ignored, except for nested block comments within.
-If a /* sequence appears within a block comment, it is treated as a nested comment and must be followed by a corresponding */ pair within the comment.
+Text beginning with a /* and ending with an \*/, possibly spanning multiple lines, is a _block comment_ and all enclosed text is ignored, except for nested block comments within.
+If a /* sequence appears within a block comment, it is treated as a nested comment and must be followed by a corresponding \*/ pair within the comment.
 
-A block comment without a closing */ pair within the same file is an error.
+A block comment without a closing \*/ pair within the same file is an error.
 
 ## White Space
 
