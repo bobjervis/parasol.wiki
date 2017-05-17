@@ -6,7 +6,7 @@ When a left-side rule expands to multiple alternatives, each alternative is writ
 
 ## File Structure
 
- | Production
+Rule | Production
 ------ | ------
 _file_:   |  ( _statement_ ) ...
 			
