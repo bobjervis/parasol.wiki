@@ -6,7 +6,7 @@ When a left-side rule expands to multiple alternatives, each alternative is writ
 
 ## File Structure
 
-Rule | Production
+| | Production
 ------ | ------
 _file_:   |  ( _statement_ ) ...
 			
@@ -16,16 +16,16 @@ Note that the statements can include executable code expressions as well as decl
 
 ## Statements
 
-_ _ | Production |
+| | Production |
 ---- | ---- |
 _statement_:	| [ _annotation_list_ ] _base_statement_ |
 _base_statement_: | _empty_statement_  |
 | 		| _expression_statement_ | 
-_ _		| _block_  |
-_ _		| [ _visibility_ ]  _declaration_ |
-__    | _control_flow_statement_ |
-__		| _import_  |
-__    | _namespace_statement_ |
+|		| _block_  |
+|		| [ _visibility_ ]  _declaration_ |
+|    | _control_flow_statement_ |
+|		| _import_  |
+|    | _namespace_statement_ |
 
 The statements of Parasol correspond closely to those of C++, Java and related languages.
 
