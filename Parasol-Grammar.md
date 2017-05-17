@@ -16,7 +16,7 @@ Note that the statements can include executable code expressions as well as decl
 
 ## Statements
 
-Rule | Production |
+| Production |
 ---- | ---- |
 _statement_:	| [ _annotation_list_ ] _base_statement_ |
 _base_statement_: | _empty_statement_  |
