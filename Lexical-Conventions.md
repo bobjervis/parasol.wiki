@@ -202,8 +202,8 @@ The following are the defined two-character escape sequences (and their equivale
 * \r Carriage Return
 * \t Horizontal Tab
 * \v Vertical Tab
-* \" Quotation Mark
-* \' Apostrophe
+* \\" Quotation Mark
+* \\' Apostrophe
 * \\` Grave Accent
 
 Longer escape sequences begin with the following pair:
