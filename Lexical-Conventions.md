@@ -96,9 +96,9 @@ Token | Description
 \|= | Inclusive or assignment
 ^ | Bitwise exclusive or
 ^= | Exclusive or assignment
- + | Plus
-+= | Plus assignment
-++ | Increment
+ \+ | Plus
+\+= | Plus assignment
+\+\+ | Increment
 - | Minus
 -= | Minus assignment
 \-\- | Decrement
