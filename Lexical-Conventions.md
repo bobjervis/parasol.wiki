@@ -106,8 +106,8 @@ Token | Description
 /= | Divide assignment
 % | Remainder
 %= | Remainder assignment
-* | Asterisk - either Indirection or multiplication
-*= | Multiply assignment
+\* | Asterisk - either Indirection or multiplication
+\*= | Multiply assignment
 , | Comma
 ; | Semi-colon
 : | Colon
