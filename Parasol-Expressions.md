@@ -100,12 +100,14 @@ For an explanation of how types are assigned to expressions, see:
 _term_:	|	  _atom_
 |			| _term_ **++**
 |			| _term_ **--**
-|			| _term_ **(** [ _parameter_list_ ] **)**
+|			| _term_ **(** [ _argument_list_ ] **)**
 |			| _term_ **[** [ _expression_ ] **]** [ _value_initializer_list_ ]
 |			| _term_ **[** _expression_ **:** [ _expression_ ] **]**
 |			| _term_ **...**
 |			| _term_ **.** _identifier_
 |			| _term_ **. bytes**
+_argument_list_: | _expression_ [ **,** _expression_ ] ...
+
 _value_initializer_list_: | **{** [ _value_initializer_ [ **,** _value_initializer_ ] ... ] **}**
 _value_initializer_: |	  _assignment_
 
