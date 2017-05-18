@@ -22,7 +22,7 @@ _statement_:	| [ _annotation_list_ ] _base_statement_ |
 _base_statement_: | _empty_statement_  |
 | 		| _expression_statement_ | 
 |		| _block_  |
-|		| [ _visibility_ ]  _declaration_ |
+|		| _declaration_ |
 |    | _control_flow_statement_ |
 |		| _import_  |
 |    | _namespace_statement_ |
