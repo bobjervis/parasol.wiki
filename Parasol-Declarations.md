@@ -29,6 +29,9 @@ If a visibility specifier appears at the beginning of a declaration, then all id
 | | Production
 ---- | ----
 _object_declaration_: | 	  _expression initializer_ [ **,** _initializer_ ] ... **;**
+_initializer_: | _identifier_
+| | _identifier_ **=** _expression_
+| | _identifier_ _argument_list_
 
 An object declaration define one or more object instances.
 Each initializer defines an identifier (and optionally includes an initial value).
