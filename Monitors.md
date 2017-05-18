@@ -68,6 +68,21 @@ Parasol, like Java, guarantees that no matter how a thread leaves a locked block
 So, returning, breaking or continuing from inside a lock statement will all release locks as needed.
 Similarly, if an exception is thrown from inside a lock statement and caught outside, the lock will be released.
 
+## Anonymous Locks
+
+**_This feature is not yet implemented. Using an anonymous lock will trigger an assertion failure in the compiler. _**
+
+You may write a lock statement that does not name a monitor. For example, the following statement is valid:
+
+`lock {
+    logFile.write("Some text");
+}`
+
+In this case, the call to logFile.write will occur atomically with respect to other threads in the same process. In effect, a hidden monitor is used that is unique to this statement. 
+If more than one anonymous lock statement occurs in a program, each lock is independent of all others. 
+If you wish to coordinate multiple patches of code you must use a named monitor to do so.
+
+You may not call monitor methods inside an anonymous lock statement.
 
 # Monitor Methods
 
