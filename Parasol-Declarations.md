@@ -2,19 +2,17 @@
 
 | | Production  
 ---- | ----  
-_declaration_: | 	  _object_declaration_  
-|    | _class_declaration_  
+_declaration_: | 	  [ **static** ] _object_declaration_  
+|    | [ _qualifiers_ ... ] _class_declaration_  
+|    | [ _qualifiers_ ... ] _enum_declaration_  
 |    | _monitor_declaration_  
-|    | _enum_declaration_  
 |    | _flags_declararion_  
 |    | _function_declaration_  
 |    | _abstract_function_declaration_  
 |    | _constructor_  
 |    | _destructor_  
-_parameter_list_: | **(** [ _parameter_ [ **,** _parameter_ ] ... ] **)**
 _qualifiers_: | **final**  
 |   | **static**
-_class_name_: | _identifier_  
 
 ## Visibility
 
@@ -30,7 +28,7 @@ If a visibility specifier appears at the beginning of a declaration, then all id
 
 | | Production
 ---- | ----
-_object_declaration_: | 	  [ **static** ] _expression initializer_ [ **,** _initializer_ ] ... **;**
+_object_declaration_: | 	  _expression initializer_ [ **,** _initializer_ ] ... **;**
 
 An object declaration define one or more object instances.
 Each initializer defines an identifier (and optionally includes an initial value).
@@ -40,10 +38,11 @@ The initial expression declares the type of each initializer identifier.
 
 | | Production
 ---- | ----
-_class_declaration_: | 	[ _qualifiers_ ] ... _class_core_declaration_
+_class_declaration_: | 	_class_core_declaration_
 _class_core_declaration_: | **class** _identifier_ _class_body_
 | | **class** _identifier_ [ **=** _expression_ ] **;**
 _class_body_: | [ _template_ ] [ _base_ ] [ _implements_list_ ] _block_
+_template_: | **<** [ _parameter_ [ **,** _parameter_ ] ... ] **>**
 _base_: | **extends** _expression_
 _implements_list_: | **implements** _expression_ [ **,** _expression_ ] ...
 
@@ -79,10 +78,11 @@ In addition, there are methods on the monitor object itself that can be used to 
 
 | | Production
 ---- | ----
-_enum_declaration_:	| [ _qualifiers_ ] ... **enum** _identifier_ **{** _enum_body_ **}**
+_enum_declaration_:	| **enum** _identifier_ **{** _enum_body_ **}**
 _enum_body_:		| _enum_ [ **,** _enum_ ] ... [ **,** ] [ **;** [ statement ] ... ]
 _enum_:	|	 _identifier_ [ _parameter_list_ ]
 			
+_**Enum declarations that include class members are not yet implemented.**_
 
 An enum declaration defines the identifier of an enum class.
 If a enumeration declaration includes statements after the list of enumerated values, those statements define the members and methods of the enum class.
@@ -91,7 +91,7 @@ If a enumeration declaration includes statements after the list of enumerated va
 
 | | Production
 ---- | ----
-_flags_declaration_: | [ _qualifiers_ ] ... **flags** _identifier_ [ _base_ ] **{** [ _flag_ [ **,** _flag_ ] ... ] [ **,** ] **}**
+_flags_declaration_: | **flags** _identifier_ [ _base_ ] **{** [ _flag_ [ **,** _flag_ ] ... ] [ **,** ] **}**
 _flag_: | _identifier_
 
 A flags declaration defines the identifier of a flags class.
@@ -103,7 +103,9 @@ Each instance of a flags class contains enough bits to hold all the defined flag
 
 | | Production
 ---- | ----
-_function_declaration_: | [ _qualifiers_ ] _expression name parameter_list function_body_
+_function_declaration_: | _expression name parameter_list function_body_
+_parameter_list_: | **(** [ _parameter_ [ **,** _parameter_ ] ... ] **)**
+_parameter_: |
 _function_body_: | _block_
 | | **;**
 
