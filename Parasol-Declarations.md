@@ -8,7 +8,7 @@ _entity_declaration_: |	  [ **static** ] _object_declaration_
 |    | [ _qualifiers_ ... ] _enum_declaration_  
 |    | _monitor_declaration_  
 |    | _flags_declararion_  
-|    | _function_declaration_  
+|    | [ **static** ] _function_declaration_  
 |    | _abstract_function_declaration_  
 |    | _constructor_  
 |    | _destructor_  
