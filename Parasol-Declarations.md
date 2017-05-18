@@ -109,7 +109,7 @@ Each instance of a flags class contains enough bits to hold all the defined flag
 ---- | ----
 _function_declaration_: | _expression name parameter_list function_body_
 _parameter_list_: | **(** [ _parameter_ [ **,** _parameter_ ] ... ] **)**
-_parameter_: |
+_parameter_: | _expression_ [ **...** ] _identifier_
 _function_body_: | _block_
 | | **;**
 
