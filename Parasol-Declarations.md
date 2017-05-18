@@ -4,9 +4,9 @@
 ---- | ----  
 _declaration_: | [ _visibility_ ] _entity_declaration_
 _entity_declaration_: |	  [ **static** ] _object_declaration_  
+|    | [ **static** ] _monitor_declaration_  
 |    | [ _qualifiers_ ... ] _class_declaration_  
 |    | [ _qualifiers_ ... ] _enum_declaration_  
-|    | [ **static** ] _monitor_declaration_  
 |    | _flags_declararion_  
 |    | [ **static** ] _function_declaration_  
 |    | _abstract_function_declaration_  
