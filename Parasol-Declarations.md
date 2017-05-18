@@ -119,6 +119,21 @@ Note that if a function declaration has a semi-colon instead of a block as the f
 Unlike a function supplied with a block body at compile time, a function object can be modified at runtime.
 When a function object is called, the function whose value was most recently assigned to the object is called.
 
+Only the last parameter in a parameter list may include an ellipsis (**...**). That parameter is defined as a _variable argument list_ parameter.
+The type of the parameter is an array of the type declared in the expression preceding the ellipsis.
+Thus, the following:
+
+`void func(int... a) {
+}`
+
+The type of `a` is array of int.
+
+All references to a variable argument list parameter inside the function behave exactly the saem as if the parameter had been declared as an array.
+
+Calls to a function declared with a variable argument list parameter may pass an appropriately typed array expression to that parameter as if it had been declared as an array object. 
+Such a function may be called with a list that includes zero or more arguments in the final position, each of which can be coerced to the element type of the variable argument list parameter.
+
+
 ## Abstract Functions
 
 | | Production
