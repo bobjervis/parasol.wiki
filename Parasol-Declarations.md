@@ -128,7 +128,7 @@ Thus, the following:
 
 The type of `a` is array of int.
 
-All references to a variable argument list parameter inside the function behave exactly the saem as if the parameter had been declared as an array.
+All references to a variable argument list parameter inside the function behave exactly the same as if the parameter had been declared as an array.
 
 Calls to a function declared with a variable argument list parameter may pass an appropriately typed array expression to that parameter as if it had been declared as an array object. 
 Such a function may be called with a list that includes zero or more arguments in the final position, each of which can be coerced to the element type of the variable argument list parameter.
