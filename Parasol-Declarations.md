@@ -45,6 +45,7 @@ _class_core_declaration_: | **class** _identifier_ _class_body_
 | | **class** _identifier_ [ **=** _expression_ ] **;**
 _class_body_: | [ _template_ ] [ _base_ ] [ _implements_list_ ] _block_
 _base_: | **extends** _expression_
+_implements_list_: | **implements** _expression_ [ **,** _expression_ ] ...
 
 A class declaration defines the identifier as a class name.
 The class body includes whether the class is a template class (if the template part is included), has a base class (if the base part is included) or implements any interfaces (if the interfaces list is included).
