@@ -70,7 +70,7 @@ Similarly, if an exception is thrown from inside a lock statement and caught out
 
 ## Anonymous Locks
 
-**_This feature is not yet implemented. Using an anonymous lock will trigger an assertion failure in the compiler. _**
+_**This feature is not yet implemented. Using an anonymous lock will trigger an assertion failure in the compiler. **_
 
 You may write a lock statement that does not name a monitor. For example, the following statement is valid:
 
