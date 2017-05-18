@@ -83,6 +83,10 @@ The following identifiers are treated as keywords and may not appear as normal i
 
 An unescaped identifier preceded by an at-sign (@) is an annotation.
 
+For example:
+
+`@Constant`
+
 ## Special Tokens
 
 These tokens are composed of one or more printable non-alphanumeric characters (the name of the token follows each character sequence):
