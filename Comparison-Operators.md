@@ -1,5 +1,7 @@
 # Overview
 
+_**This has not been implemented. It is a design note that represents the best thinking about how class comparison could be implemented.**_
+
 Parasol supports comparison operators for all of the scalar types, but also allows a programmer to create custom comparators for classes.
 
 In general, a Parasol class can define three alternative custom comparators, depending on the distinctions the comparator can make. In each case, the comparator method must be named **compare** and must take a single argument of the same class type. The category of comparator is determiend by the return type. The options are:
