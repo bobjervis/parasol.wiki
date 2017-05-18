@@ -2,7 +2,8 @@
 
 | | Production  
 ---- | ----  
-_declaration_: | 	  [ **static** ] _object_declaration_  
+_declaration_: | [ _visibility_ ] _entity_declaration_
+_entity_declaration_: |	  [ **static** ] _object_declaration_  
 |    | [ _qualifiers_ ... ] _class_declaration_  
 |    | [ _qualifiers_ ... ] _enum_declaration_  
 |    | _monitor_declaration_  
