@@ -42,6 +42,8 @@ If the method is not referenced, for a particular template class instance, then 
 An example of this is the `sort` method for vectors.
 Clearly, having a sort method is useful for vectors of numeric values, for example.
 But for element classes that are not ordered, such as a flags type, it makes no sense to allow a sort.
+The body of the sort method calls a `compare` method on the elements of the vector. 
+Vectors that do not call sort can be declared with an element type that does not contain a `compare` method.
 
 ### Contingent Methods on 'Built-in' Parasol Template Classes
 
