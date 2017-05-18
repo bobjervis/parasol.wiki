@@ -21,7 +21,7 @@ An object whose class is polymorphic must be labeled in order for polymorphic me
 This type labeling must be done before any code that interacts with the allocated memory of the object executes, including constructors.
 In addition, any declared members of the object's class must also be labeled as necessary.
 
-_**Some statements below about when type labeling occurs for automatic objects is inaccurate. While some issues with the behavior of declarations inside switch statements remain unsettled, this discussion should not be completely relid upon.**_
+_**Some statements below about when type labeling occurs for automatic objects is inaccurate. While some issues with the behavior of declarations inside switch statements remain unsettled, this discussion should not be completely relied upon.**_
 
 1. Construction. If the object's class has a declared constructor, then one of the declared constructors must be used to complete initialization of the object.
 If no constructor is declared, a default constructor will be defined for that class and that default constructor will be used to construct the object.
