@@ -1,3 +1,7 @@
+**This section describes the monitor feature that is currently implemented.
+Experince using this feature has shown that it requires significant revision.
+As a result, any code written using this specification will require changes.**
+
 # Introduction
 
 A monitor is a synchronization primitive (see the [Wikipedia article](https://en.wikipedia.org/wiki/Monitor_(synchronization))) first developed in the early 1970's that is quite versatile. 
