@@ -59,6 +59,7 @@ The following identifiers are treated as keywords and may not appear as normal i
 * if
 * implements
 * import
+* in
 * interface
 * lock
 * monitor
