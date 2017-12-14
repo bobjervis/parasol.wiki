@@ -1,6 +1,3 @@
-**This section describes the monitor feature that is currently implemented.
-Experince using this feature has shown that it requires significant revision.
-As a result, any code written using this specification will require changes.**
 
 # Introduction
 
