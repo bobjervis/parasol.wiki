@@ -16,30 +16,51 @@ A Parasol monitor is a special form of class with three discrete capabilities:
 
 # Monitor Declarations
 
-A monitor declaration declares a specific object, not a class.
-Future extensions to Parasol may include monitor classes, but for now you declare monitor member objects within another class to create multiple instances of a monitor.
+A globally defined class named **Monitor** implements the synchronization primitives of the wait and notify methods as well as the support for the lock statement itself.
 
-The declaration of a monitor uses syntax similar to a class as follows:
+You can declare objects of type Monitor or dynamically allocate one using a **new** expression. It is an object like any other.
 
-    monitor myMonitor {
-        int sampleMember;
-    }
+You may also declare a special kind of class called a 'monitor class'.
+A monitor class declaration has the same syntax as a normal class declaration except that the keyword **monitor** appears immediately before the **class** keyowrd.
+Example:
 
-In this example, the object instance is named 'myMonitor'.
-This monitor protects one **int** object named 'sampleMember'.
-Only code appearing inside a lock statement that names 'myMonitor' can refer to any protected members.
+`monitor class F {
+    int m;
+}`
 
-You do not have to use protected members.
-If you declare a monitor without any contents at all, you may still synchronize methods using **lock** statements.
+A monitor class declaration declares a class, not an object.
+A monitor class may extend another class or implement any number of interfaces.
+There are limitations on the classes that a monitor class can extend.
 
 The following declarations are equivalent:
 
-    monitor mon {
-    }
+`monitor class M { ... }`
 
 and
 
-    monitor mon;
+`monitor class M extends Monitor { ... }`
+
+In other words, a monitor class has an implied base class of Monitor.
+A monitor class may extend another class T only if T <= Monitor.
+
+Member objects declared inside a monitor class are _guarded_ by that monitor.
+Member objects of a monitor class may only be accessed inside a lock statement for that monitor.
+
+Methods in a monitor class may be called from anywhere that the method is visible.
+Calling a monitor method from outside a lock of that monitor implicitly locks the monitor for the duration of the method call.
+
+You do not have to use members.
+If you declare a monitor without any contents at all, you may still synchronize methods using **lock** statements and even **wait** or **notify** methods..
+
+The following declarations are equivalent:
+
+`monitor class M {
+}
+M mon;`
+
+and
+
+`Monitor mon;`
 
 ## Common Methods
 
@@ -51,14 +72,11 @@ In the formal semantics of Parasol, an implementation must define the following 
 * void wait(long timeout)
 * void wait(long timeout, int nanos)
 
-In the reference implementation, these methods are defined in a class named **parasol:thread.Monitor**.
-This class is not public, but the compiler automatically declares an anonymous class for each named monitor object that extends this class to provide the methods required for monitors.
-
 # Lock Statements
 
 Lock statements in Parasol are very similar to **synchronized** statements in Java.
 Both limit one thread at a time to enter the body of the statement.
-However, where Java allows you to name any Java object in the **synchronized** expression, Parasol requires that you name a **monitor** object there instead.
+However, where Java allows you to name any Java object in the **synchronized** expression, Parasol requires that you name a **Monitor** object there instead.
 
 Since locks are never common relative to objects (at least in any reasonable program), Java does not allocate storage for lock references in each object.
 Instead it uses some variation of a lookup to find the associated lock, if any, for an object and creates one as needed.
@@ -97,17 +115,17 @@ Unlike monitor member objects, public or namespace-private methods may be called
 Monitor methods called from outside a lock statement will automatically lock the monitor.
 All monitor methods behave as if their outermost block had a lock statement as in:
 
-    monitor a {
-        public int foo() {
-        }
+`monitor class a {
+    public int foo() {
     }
+}`
 
 is equivalent to
 
-    monitor a {
-        public int foo() lock(*this) {
-        }
+`monitor class a {
+    public int foo() lock(*this) {
     }
+}`
 
 ## Use of **this** and **super**
 
@@ -117,4 +135,3 @@ The **this** keyword refers to the instance of the monitor enclosing the method 
 It has **ref<>** type, so since lock statements require an expression of a monitor type, you will need an indirection operator (**\***).
 
 The **super** keyword is provided so that if you override the definition of any of the common methods (e.g. **notify**), you can still call the base-method.
-Since there are no common member objects defined for monitors, you will have no reason to use **super** otherwise.
