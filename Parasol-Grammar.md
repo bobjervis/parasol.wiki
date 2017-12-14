@@ -128,8 +128,14 @@ If no default case exists and the control expression value does not match any ca
 _looping_statement_:	| **while (** _expression_ **)** _statement_  
 |		| **do** _statement_ **while (** _expression_ **) ;**  
 |		| **for (** [ _expression_ ] **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
-|		| **for (** _expression identifier_ **:** _expression_ **)** _statement_  
+|		| **for (** _identifier_ **in** _expression_ **)** _statement_  
 |		| **for (** _expression identifier_ **=** _expression_ **;** [ _expression_ ] **;** [ _expression_ ] **)** _statement_  
+
+A **for** statement using the **in** syntax variation declares a variable with the name **identifier** in a special scope that encloses the for statement, just like the multi-part for statement that has a declaration as its first part.
+
+The expression in a **for**-**in** statement names a shape object, either a vector or map.
+The statement iterates over all elements of the shaped object.
+In each iteration, the variable named in the statement is assigned the index of the next element in the object.
 
 ### Try Statements
 
