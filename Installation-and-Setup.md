@@ -10,7 +10,7 @@ Once copied, you can install Parasol to /usr/local/bin (if it exists) using this
 
 `    sudo <repo-dir>/install.sh`
 
-This installs two command 'pc' (the Parasol compiler) and 'paradoc' in /usr/local/bin if that directory exists.
+This installs two commands, 'pc' (the Parasol compiler) and 'paradoc' (Parasol API documentation generator), in /usr/local/bin if that directory exists.
 
 Currently, on Windows the scripts to run the Parasol compiler are not very flexible.
 There you must set your current working directory to the Parasol sub-directory of the repo.
