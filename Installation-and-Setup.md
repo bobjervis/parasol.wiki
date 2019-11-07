@@ -4,9 +4,13 @@ The Git repository includes a built Linux and Windows 7 binary of the Parasol ru
 If you simply want to run Parasol programs, just pull the entire repository.
 This will include the C++ source, the Parasol source and the test sources.
 
-Once copied, you can safely delete most of the directories unless you are interested in modifying the Parasol runtime itself. You will only need the **bin**, **lib** and **src** directories.
+NOTE: The Windows port is obsolete and should not be used as is. The Linux version is current and working.
 
-Note that you will need the **src** directory because Parasol compiles from source code directly, without using intermediate binary output files. As a result, the compiler needs the sources available for your compiles.
+Once copied, you can install Parasol to /usr/local/bin (if it exists) using this command line:
+
+`    sudo <repo-dir>/install.sh`
+
+This installs two command 'pc' (the Parasol compiler) and 'paradoc' in /usr/local/bin if that directory exists.
 
 Currently, on Windows the scripts to run the Parasol compiler are not very flexible.
 There you must set your current working directory to the Parasol sub-directory of the repo.
