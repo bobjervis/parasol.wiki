@@ -18,11 +18,12 @@ The goal of the release was to create a performant self-hosted compiler so that 
 Since that release a number of new features have been added. For example, treatment of extended Unicode characters has been refined to provide for appropriate treatment of non-ASCII letters, digits and white-space. In the original release, all non-ASCII characters were treated as identifier characters, which is really not in the spirit of Unicode. The current implementation is much more careful.
 
 Some of vector arithmetic has been implemented and at least the parsing of a number of smaller features have been implemented. 
-It isn't exactly agile, since I am in a number of cases only partially implementing a feature such as vector arithmetic or exception handling.
+It isn't exactly agile, since I am in a number of cases only partially implementing a feature such as vector arithmetic.
 The intention is to have substantially all of the features currently described under the syntax implemented as part of the next 'release' of the language.
 Until then, each committed build has passed the full Parasol test suite.
 
 Recently, a Linux port has been completed so Parasol programs can be written for either Windows or Linux.
+Since then, the Windows version has not been maintained and should not be considered operational.
 
 Interested developers are invited to participate.
 
