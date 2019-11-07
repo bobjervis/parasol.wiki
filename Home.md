@@ -39,3 +39,6 @@ Interested developers are invited to participate.
 [Building and Testing](https://github.com/bobjervis/parasol/wiki/Building-and-Testing)
 
 [Project Diary](https://github.com/bobjervis/parasol/wiki/Project-Diary)
+
+[API Documentation](https://github.com/bobjervis/parasol/wiki/API-Documentation)
+
