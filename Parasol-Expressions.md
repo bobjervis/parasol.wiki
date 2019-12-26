@@ -101,14 +101,15 @@ _term_:	|	  _atom_
 |			| _term_ **++**
 |			| _term_ **--**
 |			| _term_ **(** [ _argument_list_ ] **)**
-|			| _term_ **[** [ _expression_ ] **]** [ _value_initializer_list_ ]
+|			| _term_ **[** [ _expression_ ] **]**
 |			| _term_ **[** _expression_ **:** [ _expression_ ] **]**
 |			| _term_ **...**
 |			| _term_ **.** _identifier_
 |			| _term_ **. bytes**
+|   | **[** [ _value_initializer_ [ **,** _value_initializer_ ] ... ] **]**
+|   | **{** [ _value_initializer_ [ **,** _value_initializer_ ] ... ] **}**
 _argument_list_: | _expression_ [ **,** _expression_ ] ...
-_value_initializer_list_: | **{** [ _value_initializer_ [ **,** _value_initializer_ ] ... ] **}**
-_value_initializer_: |	  _assignment_
+_value_initializer_: |	  [ _assignment_ **:** ] _assignment_
 
 # Atoms
 
