@@ -106,9 +106,6 @@ _term_:	|	  _atom_
 |			| _term_ **...**
 |			| _term_ **.** _identifier_
 |			| _term_ **. bytes**
-|   | **[** [ _value_initializer_ [ **,** _value_initializer_ ] ... [ **,** ] ] **]**
-|   | **{** [ _value_initializer_ [ **,** _value_initializer_ ] ... [ **,** ] ] **}**
-_value_initializer_: |	  [ _assignment_ **:** ] _assignment_
 
 # Atoms
 
@@ -125,8 +122,11 @@ _atom_: |		  _identifier_
 |			| **false**
 |			| **null**
 |			| **(** _expression_ **)**
+|			| **[** [ _value_initializer_ [ **,** _value_initializer_ ] ... [ **,** ] ] **]**
+|			| **{** [ _value_initializer_ [ **,** _value_initializer_ ] ... [ **,** ] ] **}**
 |			| **class** _class_body_
 |			| **function** _term_ [ _block_ ]
+_value_initializer_: |	  [ _assignment_ **:** ] _assignment_
 _integer_: | _nonzero_ [ _digit_ ] ...
 | | **0** [ _octal_ ] ...
 | | **0x** _hex_digit_ [ _hex_digit_ ] ...
