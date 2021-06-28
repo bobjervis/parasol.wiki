@@ -22,8 +22,10 @@ It isn't exactly versatile, since I am in a number of cases only partially imple
 The intention is to have substantially all of the features currently described under the syntax implemented as part of the next 'release' of the language.
 Until then, each committed build has passed the full Parasol test suite.
 
-Recently, a Linux port has been completed so Parasol programs can be written for either Windows or Linux.
+A Linux port has been completed so Parasol programs can be written for Linux.
 Since then, the Windows version has not been maintained and should not be considered operational.
+
+Recent development has focused on dccumenting and filling out the runtime. String classes are far more thoroughly implemented and most memory leaks have been plugged. The bindings for Linux are more complete, including the entire Linux C math library.
 
 Interested developers are invited to participate.
 
