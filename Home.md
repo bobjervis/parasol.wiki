@@ -27,6 +27,8 @@ Since then, the Windows version has not been maintained and should not be consid
 
 Recent development has focused on dccumenting and filling out the runtime. String classes are far more thoroughly implemented and most memory leaks have been plugged. The bindings for Linux are more complete, including the entire Linux C math library.
 
+The **pararef** application has been written to generate a set of HTML pages from the inline documentation of the API's.
+
 Interested developers are invited to participate.
 
 [Project Roadmap](https://github.com/bobjervis/parasol/wiki/Project-Roadmap)
